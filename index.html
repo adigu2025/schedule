@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='4' width='7' height='24' rx='2' fill='%236B4C9A'/%3E%3Crect x='12.5' y='4' width='7' height='13' rx='2' fill='%232A6FB0'/%3E%3Crect x='22' y='12' width='7' height='16' rx='2' fill='%23F2C230'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#1D3038;--muted:#4F636C;--line:#D3DDDD;--soft:#EDF2F1;--open:#E7EEED;--work:#22485A;--ask:#C94A3F;--shut:#A6AFB1;--free:#FFFFFF;--edge:#82959D;--paper:#fff;--teal:#3E6A7C;--teal-d:#2F5565;--gold:#BC7F30;--bad:#B3261E;--bad-bg:#FCECEA;--good:#2C6B45;--c:var(--work);--t:#fff}
+:root{--ink:#1D3038;--muted:#4F636C;--line:#D3DDDD;--soft:#EDF2F1;--open:#E7EEED;--work:#22485A;--ask:#C94A3F;--shut:#A6AFB1;--free:#FFFFFF;--edge:#82959D;--paper:#fff;--teal:#3E6A7C;--teal-d:#2F5565;--gold:#BC7F30;--bad:#B3261E;--good:#2C6B45;--c:var(--work);--t:#fff}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
@@ -37,7 +37,7 @@ h1,h2,h3,p{margin:0}
 .switch button{height:30px;padding:0 12px;border-radius:5px;white-space:nowrap;font-weight:600;color:#33474F}
 .switch button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #15283133}
 /* 工具列 */
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:4px 18px 9px;background:#fff;border-bottom:1px solid var(--line);min-height:53px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:4px 18px 9px;background:#fff;border-bottom:1px solid var(--line);min-height:58px}
 .toolset button{display:flex;align-items:center;gap:6px}
 .toolset i{width:12px;height:12px;border-radius:3px;flex:none}
 .i-swap{background:linear-gradient(90deg,var(--teal) 45%,#0000 45% 55%,var(--gold) 55%)}
@@ -52,7 +52,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 336px;min-height:0}
 #board{padding:10px 6px 6px 18px;overflow:auto;min-width:0;display:flex;flex-direction:column}
 #panel{display:flex;flex-direction:column;min-height:0;padding:10px 0 0 8px}
 .tabs{margin:0 14px 8px 0}.tabs button{flex:1}
-#foot{display:flex;gap:8px;padding:9px 14px 9px 0;border-top:1px solid var(--line)}#foot .main{flex:1;height:42px;font-size:16px}#foot .btn{height:42px}
+#foot{display:flex;gap:8px;padding:9px 14px 9px 0;border-top:1px solid var(--line)}#foot .main{flex:1;height:42px;font-size:16px}#foot .btn{height:42px}#foot.two{flex-wrap:wrap}#foot.two .main{flex:1 0 100%}#foot.two .btn:not(.main){flex:1;padding:0 8px}
 #side{flex:1;min-height:0;padding:0 6px 10px 0;overflow:auto;scrollbar-gutter:stable;scrollbar-width:thin}
 footer{padding:0 18px 5px;font-size:12px;color:var(--muted)}footer button{border-radius:4px;padding:2px 4px;margin-left:-4px;text-decoration:underline;text-decoration-color:#9FB0B8;text-underline-offset:3px}footer button:hover{color:var(--ink)}
 /* 月曆 */
@@ -248,7 +248,7 @@ button.bal:hover{border-color:var(--teal)}
 .wk td select{appearance:none;background:#fff;color:var(--ink);text-align-last:center;padding:0;cursor:pointer}
 .wk td select.req{box-shadow:inset 0 0 0 1.5px var(--gold);font-weight:700}
 .wk td i{font-style:normal;font-size:13px}
-.wk.posts{table-layout:auto}.wk.posts tr>th:first-child{width:76px;white-space:nowrap}.wk.posts th,.wk.posts td{text-align:left;height:30px}.wk.posts td{font-size:14px}.wk.posts td select{width:auto;padding:0 10px}
+.wk.posts{table-layout:auto}.wk.posts tr>th:first-child{width:76px;white-space:nowrap}.wk.posts th,.wk.posts td{text-align:left;height:30px}.wk.posts td{font-size:14px;white-space:nowrap}.wk.posts td select{appearance:auto;width:auto;margin-left:8px;padding:0 4px;border-color:#9FB0B8;text-align-last:left}
 .step .row.nn{display:grid;grid-template-columns:14px minmax(0,1fr) 128px 26px;gap:6px}.step .row.nn span{font-size:13px;color:var(--muted)}.step .row.nn input{padding:0 6px;width:100%;font-size:14px}.nn label{white-space:nowrap;font-size:14px}
 .step .row.last{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.last b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.last .switch button{width:27px;padding:0}.last .switch button[aria-pressed=true]{background:var(--teal);color:#fff}.nn .ic{width:26px;height:30px;color:var(--muted)}.nn .ic:hover{background:var(--soft)!important}
 .opt{display:flex;gap:9px;align-items:center;padding:6px 0;cursor:pointer;font-weight:600}
@@ -730,7 +730,8 @@ function whyNot(p, r, i, d, s){
   const b = 1 << s;
   if(r[i][d] & b) return '已經在班';
   if(p.off[i][d] & b) return '休假';
-  const st = stats(p, r)[i];
+  const st = stats(p, r)[i], today = maskHours(p, r[i][d] | b);
+  if(today > MAX_DAY) return `當天會到 ${today} 小時，最多 ${MAX_DAY} 小時`;
   if(d < CYCLE && st.h28 + p.hours[s] > cycleMax(p, i)) return `1 至 28 日已排 ${st.h28} 小時，再加會超過 ${cycleMax(p, i)} 小時`;
   if(!r[i][d]){
     let a = 1; for(let k = d - 1; k >= 0 && r[i][k]; k--) a++; if(a === d + 1) a += p.prev[i] || 0;
@@ -836,12 +837,14 @@ function leaveIn(hire, y, m, taken, adjust){
      {kind: 'week', w, from: 'YYYY-MM'}         每週星期 w（0 是週日），from 之前的月份不排，可以不填
      {kind: 'month', n, k, w, from: 'YYYY-MM'}  每 n 個月，第 k 個星期 w（k 是 5 代表最後一個）
      {kind: 'date', n, day, from: 'YYYY-MM'}    每 n 個月的 day 號，那個月沒有這一天就用月底
-   休診就順延到下一個開診日；每週與每月的項目不會跨到下一週、下個月，後面都休診才提前。
+   星期六一律不排打掃，和休診一樣順延到下一個開診日；每週與每月的項目不會跨到下一週、下個月，後面都不能排才提前。
    open(y, m, d) 那天有沒有開診；fix(y, m) 手動調整 {日: 0 拿掉｜其他 加上}。 */
-function choreDays(c, y, m, open, fix){
+const noChore = (y, m, d) => new Date(y, m - 1, d).getDay() === 6;   // 星期六不排打掃
+function choreDays(c, y, m, isOpen, fix){
+  const open = (a, b, d) => !noChore(a, b, d) && isOpen(a, b, d);
   const r = c.rule, N = inMonth(y, m), mine = fix(y, m) || {}, set = new Set();
   const near = (list, at) => list.slice(at).concat(list.slice(0, at).reverse()).find(([a, b, d]) => open(a, b, d)), all = Array.from({length: N}, (_, d) => [y, m, d + 1]);
-  /* 手動加的：那天後來改成休診，就順延到下一個開診日 */
+  /* 手動加的：那天後來改成休診或是星期六，就順延到下一個可以排的日子 */
   const added = () => { for(const d in mine) if(mine[d] && +d <= N){ const g = near(all, d - 1); if(g) set.add(g[2]); } };
   if(r.kind === 'day'){
     const last = day(iso(y, m, N)), first = day(r.from.slice(0, 8) + '01'); let due = day(r.from), a = 0, b = 0, f = {};
@@ -902,46 +905,61 @@ function choreWho(plan, roster, ids, turn, tidy, open, last){
 }
 
 /* ───── 上班位置：櫃台、跟診、流動 ───── */
-const POSTS = ['desk', 'follow', 'float'];
-/* 同一診有 n 個人上班時要排哪些位置。third 是三個人上班時第三個人的位置，空字串是不排 */
-const postNeed = (n, third) => ['desk', 'follow', ...(n === 3 ? [third] : Array(Math.max(0, n - 2)).fill('float'))].slice(0, n);
-/* 每人每天一個位置。先求每一診的位置都有人，再求同一段連續上班不換位置，最後才是下一段換一個位置。
-   set：{third, who: {位置: 可以排的人}}；fix[人][日]：手動指定；was[人][日]：排好班時記下的，人沒有變的那幾天照舊；last[人]：上個月最後一天的位置 */
+const POSTS = ['desk', 'float', 'follow'];
+/* 當天有 n 個人上班時要排的位置：第 1 位固定櫃台，第 2 位起照 next 的順序，空字串是不排，null 是還沒選過。
+   沒選過的先補前面還沒排到的流動、跟診，都有了就是流動：所以預設是櫃台、流動、跟診、流動……，把第 2 位改成跟診，第 3 位就自動換成流動，不會無意間重複 */
+const NEXT = ['float', 'follow'], usual = l => NEXT.find(p => !l.includes(p)) || 'float';
+const postNeed = (n, next) => { const l = []; for(let i = 0; i < n; i++) l.push(!i ? 'desk' : next[i - 1] == null ? usual(l) : next[i - 1]); return l; };
+/* 和預設一樣的選擇不另外記 */
+const cleanNext = next => { const l = ['desk'], out = next.map(p => { const u = usual(l); l.push(p == null ? u : p); return p === u || p == null ? null : p; }); while(out.length && out[out.length - 1] == null) out.pop(); return out; };
+/* 手動指定的位置哪些算數。on 是當天上班的人，pick(id) 是他被指定的位置（空字串是不排，沒有指定是 undefined），able(位置, id) 能不能排。
+   只有一個人上班時固定櫃台。兩個人以上時照指定的，可以重複；但是每天至少一位櫃台：能顧櫃台的人全部被指定到別的位置，就放掉最後面那一位 */
+function postFix(on, pick, able){
+  const ok = {}, desk = on.filter(id => able('desk', id));
+  for(const id of on){ const p = pick(id); if(p == null || p && !able(p, id) || on.length < 2 && p !== 'desk') continue; ok[id] = p; }
+  if(desk.length && desk.every(id => ok[id] != null && ok[id] !== 'desk')) delete ok[desk[desk.length - 1]];
+  return ok;
+}
+/* 每人每天一個位置，看當天總共幾個人上班。先求每個位置都有人（不夠時先顧到順序在前面的），再求同一段連續上班不換位置，再求缺櫃台與缺第二種位置的診次最少，最後才是下一段換一個位置。
+   set：{next, who: {位置: 可以排的人}}；fix[人][日]：手動指定；was[人][日]：排好班時記下的，人沒有變的那幾天照舊；last[人]：上個月最後一天的位置 */
 function postWho(roster, ids, open, set, {fix = {}, was = {}, last = {}, turn = 0} = {}){
-  const n = ids.length, N = roster && n ? roster[0].length : 0, seat = ids.map(() => Array(N).fill(null)), miss = [], CAP = 300, at = (o, i, d) => (o[ids[i]] || {})[d + 1];
-  const LACK = [100, 40, 10, 1], EXTRA = [4, 3, 1, 5], num = p => p ? POSTS.indexOf(p) : 3, run = Array(n).fill(0), days = [];   // 3 是空白
+  const n = ids.length, N = roster && n ? roster[0].length : 0, seat = ids.map(() => Array(N).fill(null)), miss = [], at = (o, i, d) => (o[ids[i]] || {})[d + 1];
+  const LACK = [1e4, 4e3, 1e3], AGAIN = 300, SPARE = [40, 10, 30, 50], num = p => p ? POSTS.indexOf(p) : 3, run = Array(n).fill(0), days = [];   // 3 是空白
   for(let d = 0; d < N; d++){
-    const here = i => atWork(roster[i][d], open && open[d]), on = ids.map((_, i) => i).filter(here), old = i => { const x = at(was, i, d); return x == null ? -1 : num(x); };
-    const slots = [0, 1, 2].filter(s => !open || !open[d] || open[d][s]).map(s => { const need = [0, 0, 0, 0]; postNeed(on.filter(i => roster[i][d] >> s & 1).length, set.third).forEach(p => need[num(p)]++); return {s, need, have: [0, 0, 0, 0]}; });
+    const on = ids.map((_, i) => i).filter(i => atWork(roster[i][d], open && open[d])), old = i => { const x = at(was, i, d); return x == null ? -1 : num(x); };
+    const need = [0, 0, 0, 0], have = [0, 0, 0, 0], todo = postNeed(on.length, set.next).map(num), rank = [...new Set(todo)].filter(p => p < 3); todo.forEach(p => need[p]++);   // rank：位置的先後，櫃台一定在最前面
     on.forEach(i => { if(d && !atWork(roster[i][d - 1], open && open[d - 1])) run[i]++; });
-    const can = on.map(i => { const f = at(fix, i, d); if(POSTS.includes(f) && canDo(set.who[f], ids[i])) return [num(f)]; const l = [0, 1, 2].filter(p => canDo(set.who[POSTS[p]], ids[i])); return l.length ? l.concat(3) : [3]; });
-    const same = on.length > 0 && ids.every((_, i) => old(i) >= 0 === on.includes(i)), now = Array(n).fill(-1); let best = Infinity, list = [];
-    /* 一個一個試，多出來的已經比目前最好的差就不往下試 */
-    const go = (x, over) => {
-      if(over > best) return;
-      if(x === on.length){
-        const cost = over + slots.reduce((a, q) => a + q.need.reduce((b, v, p) => b + Math.max(0, v - q.have[p]) * LACK[p], 0), 0); if(cost > best) return;
-        if(cost < best){ best = cost; list = []; }
-        list.push({at: now.slice(), own: on.reduce((a, i) => a + (old(i) >= 0 && old(i) !== now[i] ? same ? 1e11 : 1e3 : 0) + (now[i] !== (i + run[i] + turn) % 3 ? 1 : 0), 0)}); return;
-      }
-      const i = on[x], mine = slots.filter(q => roster[i][d] >> q.s & 1);
-      for(const p of can[x]){ let more = 0; for(const q of mine) if(++q.have[p] > q.need[p]) more += EXTRA[p]; now[i] = p; go(x + 1, over + more); for(const q of mine) q.have[p]--; }
-      now[i] = -1;
+    const slots = [0, 1, 2].filter(s => !open || !open[d] || open[d][s]).map(s => on.filter(i => roster[i][d] >> s & 1)).filter(l => l.length);
+    const same = on.length > 0 && ids.every((_, i) => old(i) >= 0 === on.includes(i)), now = Array(n).fill(-1), free = []; let best = Infinity, list = [];
+    const hold = postFix(on.map(i => ids[i]), id => (fix[id] || {})[d + 1], (p, id) => canDo(set.who[p], id));
+    for(const i of on){ const f = hold[ids[i]]; if(f != null) have[now[i] = num(f)]++; else free.push(i); }
+    /* 一個一個試。同一個位置不超過要排的人數，不缺的位置最多補一個人 */
+    const go = x => {
+      if(x < free.length){ const i = free[x]; for(let p = 0; p < 4; p++) if(p === 3 || have[p] < Math.max(1, need[p]) && canDo(set.who[POSTS[p]], ids[i])){ have[p]++; now[i] = p; go(x + 1); have[p]--; } now[i] = -1; return; }
+      let cost = 0; for(let p = 0; p < 4; p++){ const k = need[p] - have[p]; cost += k < 0 ? -k * SPARE[p] : k && p < 3 ? k * AGAIN + (have[p] ? 0 : LACK[rank.indexOf(p)]) : 0; }
+      if(cost > best) return; if(cost < best){ best = cost; list = []; }
+      let own = 0; for(const l of slots) own += (l.some(i => now[i] === 0) ? 0 : 400) + (l.length < 2 || rank.length < 2 || l.some(i => now[i] === rank[1]) ? 0 : 200);
+      for(const i of on) own += (old(i) >= 0 && old(i) !== now[i] ? same ? 1e11 : 1e5 : 0) + (now[i] !== (i + run[i] + turn) % 3 ? 1 : 0);
+      list.push({at: now.slice(), own});
     };
-    go(0, 0); if(list.length > CAP) list = list.sort((a, b) => a.own - b.own).slice(0, CAP);
+    go(0);
     const prev = days[d - 1] || [{at: ids.map(id => last[id] == null ? -1 : num(last[id])), sum: 0}];
-    for(const q of list){ q.sum = Infinity; for(const p of prev){ let v = p.sum + q.own; for(const i of on) if(p.at[i] >= 0 && p.at[i] !== q.at[i]) v += 1e7; if(v < q.sum){ q.sum = v; q.from = p; } } }
-    days.push(list); days[d].need = slots;
+    for(const q of list){ q.sum = Infinity; for(const p of prev){ let v = p.sum + q.own; for(const i of on) if(p.at[i] >= 0 && p.at[i] !== q.at[i]) v += 1e8; if(v < q.sum){ q.sum = v; q.from = p; } } }
+    days.push(list); list.need = need; list.hold = hold;
   }
   let q = N ? days[N - 1].reduce((a, b) => b.sum < a.sum ? b : a) : null;
   for(let d = N - 1; d >= 0; d--, q = q.from){
     q.at.forEach((p, i) => { if(p >= 0) seat[i][d] = POSTS[p] || ''; });
-    POSTS.forEach((post, p) => { const ss = days[d].need.filter(t => q.at.filter((x, i) => x === p && roster[i][d] >> t.s & 1).length < t.need[p]).map(t => t.s); if(ss.length) miss.unshift({d, post, ss}); });
+    /* more：已經有一個人，只是要重複的排不到；hand：有人可以排，只是被手動指定到別的位置 */
+    POSTS.forEach((post, p) => { const {need, hold} = days[d], have = q.at.filter(x => x === p).length; if(have < need[p]) miss.push({d, post, more: have > 0, ...(ids.some((id, i) => hold[id] != null && q.at[i] !== p && canDo(set.who[post], id)) ? {hand: true} : {})}); });
   }
   return {seat, miss: miss.sort((a, b) => a.d - b.d || POSTS.indexOf(a.post) - POSTS.indexOf(b.post))};
 }
-/* 位置設定的內容對不對：讀備份與輸出檔時用 */
-const isPosts = s => !!s && ['float', 'follow', ''].includes(s.third) && !!s.who && typeof s.who === 'object' && !Array.isArray(s.who) && Object.keys(s.who).every(p => POSTS.includes(p) && isStaff(s.who[p]));
+/* 位置設定的內容對不對：讀備份與輸出檔時用。以前存的格式：third 是第 7 版，extra 是第 4 位起的選擇，那時前三位固定，順序改用現在的 */
+const isPosts = s => !!s && Array.isArray(s.next) && s.next.length <= 29 && s.next.every(p => p == null || p === '' || POSTS.includes(p)) && !!s.who && typeof s.who === 'object' && !Array.isArray(s.who) && Object.keys(s.who).every(p => POSTS.includes(p) && isStaff(s.who[p]));
+const toPosts = s => { const q = !s || s.next ? s : Array.isArray(s.extra) ? {next: s.extra.length ? [...NEXT, ...s.extra] : [], who: s.who} : ['float', 'follow', ''].includes(s.third) ? {next: [], who: s.who} : s; return isPosts(q) ? {next: cleanNext(q.next), who: q.who} : null; };
+/* 以前可以把打掃設在星期六，讀進來改成星期五 */
+const offSat = r => r && r.w === 6 && (r.kind === 'week' || r.kind === 'month') ? {...r, w: 5} : r;
 
 /* ───── 輸出檔：班表與排班條件跟著試算表、圖檔一起存，讀回來就能接著改 ───── */
 const APP = '護理師排班', NOT = '這個檔案不是這個工具輸出的班表', RAW = '這張圖裡沒有班表資料，要用工具存成的圖檔原檔。用通訊軟體當成照片傳過，或是截圖，資料就不在了';
@@ -962,7 +980,7 @@ function unpack(text){
   const byDay = (o, good) => { const q = {}; for(const d in o || {}) if(whole(+d, 1, N) && good(o[d])) q[+d] = o[d]; return q; };
   const byKey = (o, good) => { const q = {}; for(const k in o || {}) if(isId(k)){ const x = byDay(o[k], good); if(Object.keys(x).length) q[k] = x; } return q; };
   const three = good => x => Array.isArray(x) && x.length === 3 && x.every(good), bool = x => typeof x === 'boolean', num = x => x == null || whole(x, 0, 6);
-  for(const [key, v] of [['off', byKey(src.off, x => whole(x, 1, 7))], ['on', byKey(src.on, x => whole(x, 1, 7))], ['al', byKey(src.al, x => x === 1)], ['tidy', byKey(src.tidy, x => x === 0 || x === 1 || isId(x))], ['duty', byKey(src.duty, isId)], ['post', byKey(src.post, x => POSTS.includes(x))], ['seat', byKey(src.seat, x => POSTS.includes(x))], ['open', byDay(src.open, three(bool))], ['need', byDay(src.need, three(num))]]) if(Object.keys(v).length) data[key] = v;
+  for(const [key, v] of [['off', byKey(src.off, x => whole(x, 1, 7))], ['on', byKey(src.on, x => whole(x, 1, 7))], ['al', byKey(src.al, x => x === 1)], ['tidy', byKey(src.tidy, x => x === 0 || x === 1 || isId(x))], ['duty', byKey(src.duty, isId)], ['post', byKey(src.post, x => x === '' || POSTS.includes(x))], ['seat', src.cfg && src.cfg.posts && src.cfg.posts.next ? byKey(src.seat, x => x === '' || POSTS.includes(x)) : {}], ['open', byDay(src.open, three(bool))], ['need', byDay(src.need, three(num))]]) if(Object.keys(v).length) data[key] = v;
   { const q = {}; for(const n of ns) if(src.prev && whole(src.prev[n.id], 0, 6)) q[n.id] = src.prev[n.id]; if(Object.keys(q).length) data.prev = q; }
   if(Array.isArray(src.over) && src.over.length && src.over.every(isId)) data.over = src.over;
   if(src.std != null && whole(src.std, 0, 31)) data.std = src.std;
@@ -970,7 +988,7 @@ function unpack(text){
   const c = src.cfg, time = x => /^([01]\d|2[0-3]):[0-5]\d$/.test(x);
   if(c && whole(c.min, 1, 6) && whole(c.plus, 0, 5) && ['full', 'short', 'none'].includes(c.mode) && Array.isArray(c.week) && c.week.length === 7 && c.week.every(three(bool)) && Array.isArray(c.wneed) && c.wneed.length === 7 && c.wneed.every(three(num))
     && three(x => Array.isArray(x) && x.length === 2 && x.every(time) && x[0] < x[1])(c.times) && Array.isArray(c.ids) && c.ids.length && c.ids.every(isId))
-    data.cfg = {min: c.min, plus: c.plus, mode: c.mode, noSplit: !!c.noSplit, week: c.week, wneed: c.wneed, times: c.times, ids: c.ids, ...(Array.isArray(c.chores) ? {chores: c.chores.filter(isChore).slice(0, 12).map(({id, name, short, color, rule, staff}) => ({id, name, short, color, rule, ...(staff ? {staff} : {})})), assign: c.assign !== false} : {}), ...(isPosts(c.posts) ? {posts: {third: c.posts.third, who: c.posts.who}} : {})};
+    data.cfg = {min: c.min, plus: c.plus, mode: c.mode, noSplit: !!c.noSplit, week: c.week, wneed: c.wneed, times: c.times, ids: c.ids, ...(Array.isArray(c.chores) ? {chores: c.chores.filter(isChore).slice(0, 12).map(({id, name, short, color, rule, staff}) => ({id, name, short, color, rule: offSat(rule), ...(staff ? {staff} : {})})), assign: c.assign !== false} : {}), ...(toPosts(c.posts) ? {posts: toPosts(c.posts)} : {})};
   return {month: f.month, at: typeof f.at === 'string' && /^\d{4}-\d\d-\d\dT[\d:.Z]+$/.test(f.at) ? f.at : null, nurses: ns.map(n => ({id: n.id, name: n.name.trim().slice(0, 12)})), data};
 }
 /* 試算表最後一列：整份資料放在一格，右邊再放一個字，長長的內容才不會蓋過整張表 */
@@ -1086,7 +1104,7 @@ function matchNurses(file, mine){
   pass((f, n) => f.name.trim() === n.name.trim()); pass((f, n) => f.id === n.id && (plain(n.name) || plain(f.name))); pass((f, n) => plain(n.name));
   return out;
 }
-const api = {hireOk, leaveAt, leaveIn, choreDays, choreMove, atWork, canDo, choreWho, isChore, POSTS, postWho, isPosts, pack, unpack, keepRow, pngAdd, readFile, matchNurses, iso};
+const api = {hireOk, leaveAt, leaveIn, choreDays, choreMove, noChore, offSat, atWork, canDo, choreWho, isChore, POSTS, postNeed, cleanNext, postWho, postFix, isPosts, toPosts, pack, unpack, keepRow, pngAdd, readFile, matchNurses, iso};
 if(typeof module !== 'undefined' && module.exports) module.exports = api; else root.Of = api;
 })(typeof self !== 'undefined' ? self : globalThis);
 </script>
@@ -1100,9 +1118,9 @@ const KEY = 'nurse-schedule-v1', E = window.Engine, Cal = window.Cal, O = window
 /* 顏色只用來標示打掃，護理師不分顏色。底色淺的配深字、底色深的配白字，由 inkOn 決定 */
 const COLORS = ['#6B4C9A', '#2A6FB0', '#F2C230', '#E08A2E', '#4C7F35', '#C03F6B', '#0B7A66', '#8A4B34', '#6CB8E6', '#A6CE6B', '#F2A0B5', '#C3A6E0'];
 const CNAME = ['紫色', '藍色', '黃色', '橘色', '綠色', '莓紅', '松石綠', '磚褐', '天藍', '嫩綠', '粉紅', '淺紫'];
-const VERSION = 7, CHANGES = [   // 只留最新兩次
-  [7, '2026-12-23', ['班表改成上下兩大橫列：上面是班別（A 早診、B 午診、C 晚診），下面是上班位置。日期只寫一次，放在兩大橫列中間', '新增上班位置：櫃台、跟診、流動由工具安排，同一個人連續上班時盡量排同一個位置。每個位置都可以選由哪些人負責，也可以點格子修改', '每一項打掃都可以選由哪些護理師負責，並由這些人輪流', '「休」和「off」合併成「預假」，寫紅底的 off。排班後沒有上班的日子是「排休」，寫白底的 off。特休照樣另外累計', '統計表和班表放在同一頁', '原本的月曆還在，按上方的「月曆」就能切換', '輸出的試算表改寫 A、B、C。以前輸出的檔案照樣可以讀回來']],
-  [6, '2026-12-23', ['顏色改成代表打掃工作，拿掉每個人的代表色。打掃的項目、頻率、顏色都可以自己改，工具會自動輪流安排人', '上班是深藍綠色，休診是灰色，有開診但沒有上班是白色', '沒有上班的日子也會寫名字和休息的記號', '「休」「off」「特休」是三個不同的標記按鈕。前兩個在排班上相同，特休另外算進特休累計', '打掃的預設日期可以修改，也可以在月曆上直接拖到別天', '可以填到職日，自動算出特休天數；特休累計，以及每一項打掃的本月與累計次數，都會列在輸出的班表，也都可以手動修改', '排班設定多一項「上個月底連上天數」，月初的連續上班天數會接著算', '輸出過的試算表與圖檔可以讀回來，接著修改']]];
+const VERSION = 8, CHANGES = [   // 只留最新兩次
+  [8, '2026-12-23', ['所有打掃都不排在星期六，遇到就順延到下一個開診日。原本設在每週六的項目，改成每週五', '上班位置看當天總共幾個人上班。第 1 位固定是櫃台，第 2 位起由護理長在「排班設定」第 8 項選：櫃台、流動、跟診或不排。預設 2 人是櫃台、流動，3 人是櫃台、流動、跟診', '護理師姓名、到職日與排班設定，填好就自動記住，不用按儲存。打掃與上班位置會沿用到之後的月份', '清除排班設定時，可以選擇保留或清除護理師姓名與到職日。按錯了可以復原', '單日視窗的位置可以選「不排」，也可以讓兩個人排同一個位置；每天至少會有一位櫃台', '存檔有一部分壞掉時，會救回還能用的姓名、到職日、設定與班表，不會整份變成空白', '修正：補人的名單會列出當天已經上滿 10 小時的人', '修正：改過打掃項目以後再換班，整個月的打掃會重新分配', '修正：匯入備份以後按「復原」，暫存的班表與儲存的條件會不見', '修正：讀回輸出過的班表，打掃與位置可能和輸出時不同', '修正：跨月連續上班的人，月初有時沒有接著上個月底的位置', '排班進行中，班表的版面不再跳動。存了很多個月以後，畫面、修改與輸出都比較快']],
+  [7, '2026-12-23', ['班表改成上下兩大橫列：上面是班別（A 早診、B 午診、C 晚診），下面是上班位置。日期只寫一次，放在兩大橫列中間', '新增上班位置：櫃台、跟診、流動由工具安排，同一個人連續上班時盡量排同一個位置。每個位置都可以選由哪些人負責，也可以點格子修改', '每一項打掃都可以選由哪些護理師負責，並由這些人輪流', '「休」和「off」合併成「預假」，寫紅底的 off。排班後沒有上班的日子是「排休」，寫白底的 off。特休照樣另外累計', '統計表和班表放在同一頁', '原本的月曆還在，按上方的「月曆」就能切換', '輸出的試算表改寫 A、B、C。以前輸出的檔案照樣可以讀回來']]];
 const WD = ['日', '一', '二', '三', '四', '五', '六'], SN = ['早', '午', '晚'];
 const TOOLS = [['swap', '換班'], ['off', '預約休假'], ['on', '指定上班'], ['close', '休診'], ['need', '人數'], ['tidy', '打掃']];
 /* 點選工具時，工具列旁邊的一行說明：每一個都要有 */
@@ -1127,29 +1145,52 @@ const CHORES = k => [
 /* 上班位置。順序就是補位的順序：先有人顧櫃台，再來跟診 */
 const PN = {desk: '櫃台', follow: '跟診', float: '流動'};
 /* 預設：週一至週五早午晚、週六早上開診，每診 2 人，以整日班為主。week 與 wneed 的第一層是星期（0 是週日） */
-const DEF = () => ({min: 2, plus: 0, mode: 'full', noSplit: false, week: [0, 1, 2, 3, 4, 5, 6].map(w => [w > 0, w > 0 && w < 6, w > 0 && w < 6]), wneed: [0, 1, 2, 3, 4, 5, 6].map(() => [null, null, null]), chores: CHORES((q => keyOf(q.y, q.m))(startMonth())), assign: true, posts: {third: 'float', who: {}}});
+const DEF = () => ({min: 2, plus: 0, mode: 'full', noSplit: false, week: [0, 1, 2, 3, 4, 5, 6].map(w => [w > 0, w > 0 && w < 6, w > 0 && w < 6]), wneed: [0, 1, 2, 3, 4, 5, 6].map(() => [null, null, null]), chores: CHORES((q => keyOf(q.y, q.m))(startMonth())), assign: true, posts: {next: [], who: {}}});
 const fresh = () => ({v: 1, saves: {}, conds: {}, settings: {...DEF(), times: [['08:00', '12:00'], ['14:30', '17:30'], ['18:00', '21:00']]},
   nurses: ['護理師 1', '護理師 2', '護理師 3'].map((name, i) => ({id: 'n' + (i + 1), name, color: i, from: '', to: '', hire: ''})), months: {}, ledger: [], cal: {}});
+let broken = false, hiring = null, hireT = 0, hireWas = null;   // 要在讀存檔之前宣告
+const LONG = ['chores', 'assign', 'posts'];   // 長期的設定
 let state = load(), undo = [], redo = [];
 const ui = Object.assign({view: 'sheet', tool: 'swap', scope: 'day', who: null, chore: null, leave: 'rest', focus: null, busy: null, report: null}, startMonth());
 
-function valid(s){ return s && s.v === 1 && Array.isArray(s.nurses) && s.nurses.length && s.nurses.every(n => n && typeof n.id === 'string' && /^\w+$/.test(n.id) && typeof n.name === 'string' && (!n.hire || O.hireOk(n.hire))) && s.settings && Array.isArray(s.settings.times) && s.settings.times.length === 3 && s.months && typeof s.months === 'object' && Array.isArray(s.ledger) && [s.settings, ...Object.values(s.months).map(m => m && m.cfg || {})].every(q => (!q.chores || Array.isArray(q.chores) && q.chores.every(O.isChore)) && (!q.posts || O.isPosts(q.posts))); }
-/* 第一版的資料沒有每週開診表與排法，補上預設值；第 3 版以前的代號是 A 至 F，換成 1 至 6；第 5 版以前每人有代表色，拿掉；第 6 版的「off」（2）和「休」併成預假 */
+function valid(s){ return s && s.v === 1 && Array.isArray(s.nurses) && s.nurses.length && s.nurses.every(n => n && typeof n.id === 'string' && /^\w+$/.test(n.id) && typeof n.name === 'string' && (!n.hire || O.hireOk(n.hire))) && s.settings && Array.isArray(s.settings.times) && s.settings.times.length === 3 && s.months && typeof s.months === 'object' && Array.isArray(s.ledger) && [s.settings, ...Object.values(s.months).map(m => m && m.cfg || {})].every(q => (!q.chores || Array.isArray(q.chores) && q.chores.every(O.isChore)) && (!q.posts || O.toPosts(q.posts))); }
+/* 第一版的資料沒有每週開診表與排法，補上預設值；第 3 版以前的代號是 A 至 F，換成 1 至 6；第 5 版以前每人有代表色，拿掉；第 6 版的「off」（2）和「休」併成預假；第 7 版的上班位置照每一診的人數排，改成看當天總共幾個人，位置重新安排，手動改過的保留；第 8 版起星期六不排打掃，設在星期六的項目改成星期五 */
 function upgrade(s){
   s = Object.assign({cal: {}, saves: {}, conds: {}}, s); s.settings = Object.assign(DEF(), s.settings);
-  const no = x => 'ABCDEF'.indexOf(x) + 1;
-  for(const md of [...Object.values(s.months), ...Object.values(s.conds).map(q => q.data), ...Object.values(s.saves).flat().map(q => q.md)]){ const al = md && md.al; if(!al) continue; for(const id in al){ for(const d in al[id]) if(al[id][d] !== 1) delete al[id][d]; if(!Object.keys(al[id]).length) delete al[id]; } if(!Object.keys(al).length) delete md.al; }
+  const no = x => 'ABCDEF'.indexOf(x) + 1, all = [...Object.values(s.months), ...Object.values(s.conds).map(q => q.data), ...Object.values(s.saves).flat().map(q => q.md)];
+  for(const q of [{cfg: s.settings}, ...all]) if(q && q.cfg){ if(q.cfg.chores) for(const t of q.cfg.chores) t.rule = O.offSat(t.rule); if(q.cfg.posts && !q.cfg.posts.next){ q.cfg.posts = O.toPosts(q.cfg.posts) || DEF().posts; delete q.seat; } }
+  for(const md of all){ const al = md && md.al; if(!al) continue; for(const id in al){ for(const d in al[id]) if(al[id][d] !== 1) delete al[id][d]; if(!Object.keys(al[id]).length) delete al[id]; } if(!Object.keys(al).length) delete md.al; }
   for(const n of s.nurses){ delete n.tint; n.hire = n.hire || ''; }
   for(const n of s.nurses) n.name = n.name.replace(/^護理師 ([A-F])$/, (_, x) => '護理師 ' + no(x));
   for(const list of Object.values(s.saves)) for(const q of list) if(typeof q.sum === 'string') q.sum = q.sum.replace(/(^|[，、])([A-F])(?= [+−±])/g, (_, a, x) => a + no(x) + ' 號');
   return s;
 }
-function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if(valid(s)) return upgrade(s); } catch(e){} return fresh(); }
+/* 讀存檔。內容壞掉時，原始資料另外留一份，能用的一項一項放回來 */
+function parse(raw){ try { const s = JSON.parse(raw); if(valid(s)) return upgrade(s); } catch(e){} return null; }
+function load(){
+  let raw = null; try { raw = localStorage.getItem(KEY); } catch(e){} if(!raw) return fresh();
+  const s = parse(raw); if(s) return s;
+  try { localStorage.setItem(KEY + '-bad', raw); } catch(e){} broken = true; return rescue(raw);
+}
+function rescue(raw){
+  let q = null, s = fresh(); try { q = JSON.parse(raw); } catch(e){} if(!q || typeof q !== 'object') return s;
+  const put = fn => { const t = clone(s); try { fn(t); if(valid(t)){ upgrade(clone(t)); s = t; } } catch(e){} }, each = (o, fn) => { for(const k of Object.keys(Object(o))) put(t => fn(t, k, o[k])); };
+  const text = x => typeof x === 'string' ? x : '', cut = g => { const r = {...g}; if(Array.isArray(r.chores)) r.chores = r.chores.filter(t => { try { return O.isChore(t); } catch(e){ return false; } }); else delete r.chores; if(!O.toPosts(Object(r.posts))) delete r.posts; return r; };
+  const men = (Array.isArray(q.nurses) ? q.nurses : []).filter(n => n && /^\w+$/.test(n.id)).map((n, i) => ({...n, id: String(n.id), name: text(n.name) || '護理師 ' + (i + 1), color: Number.isInteger(n.color) ? n.color : i, from: text(n.from), to: text(n.to), hire: text(n.hire) && O.hireOk(n.hire) ? n.hire : ''}));
+  if(men.length) put(t => { t.nurses = men; });
+  each(cut(Object(q.settings)), (t, k, v) => { t.settings[k] = v; });
+  each(q.months, (t, k, m) => { t.months[k] = Object(m.cfg) === m.cfg ? {...m, cfg: cut(m.cfg)} : m; });
+  for(const x of ['conds', 'saves', 'cal']) each(q[x], (t, k, v) => { t[x][k] = v; });
+  if(Array.isArray(q.ledger)) each(q.ledger, (t, k, v) => { if(Object(v) !== v) throw 0; t.ledger.push(v); });
+  return upgrade(s);
+}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch(e){ toast('存不進這台電腦的瀏覽器，請到「其他設定」匯出備份'); return false; } }
 function startMonth(){ const t = new Date(), d = new Date(t.getFullYear(), t.getMonth() + (t.getDate() >= 15 ? 1 : 0), 1); return {y: d.getFullYear(), m: d.getMonth() + 1}; }
-/* 所有會改資料的動作都走這裡，才能復原 */
-function change(fn){ const before = JSON.stringify(state); fn(); if(JSON.stringify(state) === before) return false; undo.push(before); if(undo.length > 60) undo.shift(); redo = []; save(); render(); return true; }
-function travel(a, b){ if(!a.length || ui.busy) return; b.push(JSON.stringify(state)); const {saves, conds} = state; state = Object.assign(JSON.parse(a.pop()), {saves, conds}); ui.report = null; hideToast(); save(); render(); }
+/* 所有會改資料的動作都走這裡，才能復原。暫存的排法與儲存的條件不跟著復原；whole 是整份資料都換掉（匯入備份），復原時才連那兩樣一起換回來 */
+function change(fn, whole){ if(hiring) hireDone(); const before = JSON.stringify(state); fn(); memo.clear(); if(JSON.stringify(state) === before) return false; undo.push(whole ? {all: before} : before); if(undo.length > 60) undo.shift(); redo = []; save(); holdOn(); render(); return true; }
+/* 請瀏覽器不要在空間不夠時清掉這份資料；不支援的瀏覽器就略過 */
+let held = false; function holdOn(){ if(held) return; held = true; try { navigator.storage.persist().catch(() => {}); } catch(e){} }
+function travel(a, b){ if(hiring) hireDone(); if(!a.length || ui.busy) return; const q = a.pop(), now = JSON.stringify(state), {saves, conds} = state; b.push(q.all ? {all: now} : now); state = JSON.parse(q.all || q); if(!q.all) Object.assign(state, {saves, conds}); ui.report = null; hideToast(); save(); render(); }
 
 const hoursOf = times => times.map(([a, b]) => { const f = t => { const [h, m] = t.split(':').map(Number); return h + m / 60; }; return Math.round((f(b) - f(a)) * 100) / 100; });
 const curKey = () => keyOf(ui.y, ui.m);
@@ -1160,16 +1201,18 @@ function cfgOf(k){
   // 第一版排好的月份：週一至週五開診，補班人數照當時的上限
   if(c && c.week && c.chores && c.posts) return c;
   if(c) return Object.assign(DEF(), {chores: g.chores, assign: g.assign, posts: g.posts}, c.week ? {} : {plus: Math.max(0, c.max - c.min), week: DEF().week.map((x, w) => w === 6 ? [false, false, false] : x)}, c);
-  return {min: g.min, plus: g.plus, mode: g.mode, noSplit: g.noSplit, week: g.week, wneed: g.wneed, chores: g.chores, assign: g.assign, posts: g.posts, times: g.times, ids: state.nurses.filter(n => (!n.from || n.from <= k) && (!n.to || n.to >= k)).map(n => n.id)};
+  /* 打掃與位置的負責人如果都不在這個月的名單裡，改回全部的人 */
+  const ids = state.nurses.filter(n => (!n.from || n.from <= k) && (!n.to || n.to >= k)).map(n => n.id), gone = l => l && !l.some(id => ids.includes(id));
+  return {min: g.min, plus: g.plus, mode: g.mode, noSplit: g.noSplit, week: g.week, wneed: g.wneed, chores: g.chores.map(t => { if(!gone(t.staff)) return t; const {staff, ...q} = t; return q; }), assign: g.assign, posts: {next: g.posts.next, who: Object.fromEntries(Object.entries(g.posts.who).filter(([, l]) => !gone(l)))}, times: g.times, ids};
 }
-/* 改設定：套用到這個月，以及之後還沒排的月份；其他已經排好的月份不變 */
+/* 改設定：套用到這個月，以及之後還沒排的月份；其他已經排好的月份不變。打掃與上班位置一律記住，新的月份都從最後一次的設定開始 */
 function configure(patch, more){
   const c = ctx(); ui.report = null;
   return change(() => {
     const later = Object.keys(state.months).some(k => k > c.k && state.months[k].roster), md = editMonth(c.k), {ids, ...rest} = patch;
     if(later || md.cfg) md.cfg = Object.assign(clone(c.cfg), clone(patch));
-    if(!later) Object.assign(state.settings, clone(rest));
-    if(more) more(md, later); if(!Object.keys(patch).every(q => ['chores', 'assign', 'posts'].includes(q))) touched(md);   // 改打掃與上班位置不影響誰上班，不必重排
+    for(const x in rest) if(!later || !ids && LONG.includes(x)) state.settings[x] = clone(rest[x]);
+    if(more) more(md, later); if(!Object.keys(patch).every(q => LONG.includes(q))) touched(md);   // 改打掃與上班位置不影響誰上班，不必重排
   });
 }
 const nurse = id => state.nurses.find(n => n.id === id) || {id, name: '（已移除）', color: 0};
@@ -1202,8 +1245,8 @@ function jobsFor(k, md, cfg, days, roster, open){
 /* 每一天每個人的位置。seat 是排班當時記下的，換班只動那一天；post 是手動指定，優先。上個月最後一天的位置接著排 */
 function seatsFor(k, md, cfg, roster, open){
   if(!roster) return {seat: null, miss: []};
-  const [y, m] = k.split('-').map(Number), q = monthData(before(k)), last = {};
-  if(q.roster && q.seat) for(const id in q.seat){ const row = q.roster[id] || [], n = row.length, at = o => ((o || {})[id] || {})[n]; if(n && row[n - 1]) last[id] = at(q.post) || at(q.seat); }
+  const [y, m] = k.split('-').map(Number), q = before(k), last = {};
+  if(monthData(q).roster){ const c = ctx(q); c.nurses.forEach((n, i) => { const p = c.seat[i][c.p.days - 1]; if(p) last[n.id] = p; }); }
   return O.postWho(roster, cfg.ids, open, cfg.posts, {fix: md.post, was: md.seat, last, turn: (y * 12 + m) % 3});
 }
 /* 特休：標成特休的日期由班表算，工具以外的天數與加給由手動調整算 */
@@ -1229,18 +1272,24 @@ function ctxOf(k){
   return {k, y, m, pk, md, cfg, cal, usual, p, nurses, names: nurses.map(n => n.name), roster, stats: roster ? E.stats(p, roster) : null, last, lastAuto: !!pr && nurses.some(n => pr[n.id] && !(md.prev && md.prev[n.id] != null)), tag, jobs, ...seatsFor(k, md, cfg, roster, open),
     done: nurses.map(n => { const o = {}; for(const l of jobs) for(const t of l) if(t.who === n.id) o[t.id] = (o[t.id] || 0) + 1; return o; }), leave: nurses.map(n => leaveOf(n, y, m))};
 }
-function ctx(k){ k = k || curKey(); const s = JSON.stringify(state); if(s !== memoFor){ memo.clear(); memoFor = s; } if(!memo.has(k)) memo.set(k, ctxOf(k)); return memo.get(k); }
+/* 整理過的月份先留著，資料變了才重算。整份資料比對一次要不少時間，所以重畫、算累計、做輸出檔時（資料不會變）用 steady 只比對一次 */
+let still = false;
+function steady(fn){
+  if(still) return fn();
+  const s = JSON.stringify(state); if(s !== memoFor){ memo.clear(); memoFor = s; }
+  still = true; try { return fn(); } finally { still = false; }
+}
+function ctx(k){ k = k || curKey(); return steady(() => { if(!memo.has(k)) memo.set(k, ctxOf(k)); return memo.get(k); }); }
 /* 累計＝到這個月為止，每個已排月份的正負，加上手動調整 */
+const eachMonth = (id, k, fn) => steady(() => { for(const q of Object.keys(state.months)) if(q <= k && state.months[q].roster){ const c = ctx(q), i = c.nurses.findIndex(n => n.id === id); if(i >= 0) fn(c, i); } });
 function balance(id, k){
-  let t = 0;
-  for(const q of Object.keys(state.months)) if(q <= k && state.months[q].roster){ const c = ctx(q), i = c.nurses.findIndex(n => n.id === id); if(i >= 0) t += c.stats[i].diff; }
+  let t = 0; eachMonth(id, k, (c, i) => { t += c.stats[i].diff; });
   for(const l of state.ledger) if(l.id === id && !l.kind && l.month <= k) t += l.after - l.before;
   return Math.round(t * 100) / 100;
 }
 /* 院務累計：每一項打掃分開算，到這個月為止做過幾次，加上手動調整 */
 function dutyTotal(id, k, job){
-  let t = 0;
-  for(const q of Object.keys(state.months)) if(q <= k && state.months[q].roster){ const c = ctx(q), i = c.nurses.findIndex(n => n.id === id); if(i >= 0) t += c.done[i][job] || 0; }
+  let t = 0; eachMonth(id, k, (c, i) => { t += c.done[i][job] || 0; });
   for(const l of state.ledger) if(l.id === id && l.kind === 'duty' && l.job === job && l.month <= k) t += l.after - l.before;
   return t;
 }
@@ -1354,9 +1403,9 @@ const shutName = (c, d) => openMask(c, d) || (c.roster && c.roster.some(r => r[d
 function sheetHTML(c, pm){
   const days = [...Array(c.p.days).keys()], one = ui.scope !== 'day', wd = d => new Date(c.y, c.m - 1, d + 1).getDay(), dim = n => ui.focus && ui.focus !== n.id ? ' dim' : '';
   const cls = d => (openMask(c, d) ? '' : ' shut') + ([0, 6].includes(wd(d)) ? ' we' : '') + (wd(d) === 1 && d ? ' mon' : '');
-  const head = () => `<div class="axis">${c.seat ? '<span>▲ 班別</span><span>▼ 位置</span>' : '<span>班別</span>'}</div>` + days.map(d => `<button class="ph${cls(d)}" id="d${d}" data-act="day" data-d="${d}" aria-label="編輯 ${dayName(c, d)}"><span>${WD[wd(d)]}</span><b>${d + 1}</b></button>`).join('');   // 日期只有一列：排好後放在班別與位置中間，和輸出的班表相同
+  const two = !!(c.seat || c.live), head = () => `<div class="axis">${two ? '<span>▲ 班別</span><span>▼ 位置</span>' : '<span>班別</span>'}</div>` + days.map(d => `<button class="ph${cls(d)}" id="d${d}" data-act="day" data-d="${d}" aria-label="編輯 ${dayName(c, d)}"><span>${WD[wd(d)]}</span><b>${d + 1}</b></button>`).join('');   // 日期只有一列：排好後放在班別與位置中間，和輸出的班表相同
   const tall = d => { const t = shutName(c, d); return t ? `<i class="shutname" style="--k:${c.p.n}">${esc(t)}</i>` : ''; };
-  let h = `<div class="sheet${one ? ' one' : ''}${c.p.n > 5 ? ' many' : ''}" style="--n:${c.p.days}">` + (c.seat ? '' : head());
+  let h = `<div class="sheet${one ? ' one' : ''}${c.p.n > 5 ? ' many' : ''}" style="--n:${c.p.days}">` + (two ? '' : head());
   c.nurses.forEach((n, i) => {
     h += `<div class="who${dim(n)}">${esc(n.name)}</div>` + days.map(d => {
       const [k, t] = markOf(c, d, i), m = c.roster ? c.roster[i][d] : 0, om = openMask(c, d);
@@ -1365,16 +1414,16 @@ function sheetHTML(c, pm){
     }).join('');
   });
   for(let s = 0; s < 3; s++) h += `<div class="lab">${ABC[s]}（${SN[s]}診）人數</div>` + days.map(d => { const q = countInfo(c, d, s, pm); return `<div class="cn${cls(d)}${q.open ? '' : ' x'} ${q.bad ? 'bad' : q.req ? 'req' : ''}">${q.text}</div>`; }).join('');
-  if(c.seat){
+  if(two){
     h += head();
     c.nurses.forEach((n, i) => {
       h += `<div class="who${dim(n)}">${esc(n.name)}</div>` + days.map(d => {
-        const p = c.seat[i][d], l = jobsOf(c, d, i), k = markOf(c, d, i)[0];
+        const p = c.seat && c.seat[i][d], l = jobsOf(c, d, i), k = markOf(c, d, i)[0];
         if(p == null) return `<div class="pos ${k === 'x' ? 'k-x' : 'k-rest'}${cls(d)}${dim(n)}">${i ? '' : tall(d)}</div>`;
-        return `<button class="pos k-w${PN[p] ? '' : ' none'}${l.length ? ' job' : ''}${l.length > 1 ? ' two' : ''}${cls(d)}${dim(n)}" data-act="seat" data-d="${d}" data-i="${i}"${l.length ? ` style="${paintOf(l)}"` : ''} aria-label="${dayName(c, d)}${esc(n.name)}${PN[p] || '沒有位置'}${l.map(t => '，' + esc(t.name)).join('')}，改位置"><span>${PN[p] || '未排'}${l.length ? `<em>${esc(stack(l))}</em>` : ''}</span></button>`;
+        return `<button class="pos k-w${seatText(c, d, i) === '未排' ? ' none' : ''}${l.length ? ' job' : ''}${l.length > 1 ? ' two' : ''}${cls(d)}${dim(n)}" data-act="seat" data-d="${d}" data-i="${i}"${l.length ? ` style="${paintOf(l)}"` : ''} aria-label="${dayName(c, d)}${esc(n.name)}${seatText(c, d, i)}${l.map(t => '，' + esc(t.name)).join('')}，改位置"><span>${seatText(c, d, i)}${l.length ? `<em>${esc(stack(l))}</em>` : ''}</span></button>`;
       }).join('');
     });
-    if(days.some(d => loose(c, d).length)) h += '<div class="lab">打掃</div>' + days.map(d => `<div class="cn loose${cls(d)}${openMask(c, d) ? '' : ' x'}">${loose(c, d).map(t => `<em class="chip" style="background:${t.color};color:${inkOn(t.color)}">${esc(t.short)}</em>`).join('')}</div>`).join('');
+    if(c.seat && days.some(d => loose(c, d).length)) h += '<div class="lab">打掃</div>' + days.map(d => `<div class="cn loose${cls(d)}${openMask(c, d) ? '' : ' x'}">${loose(c, d).map(t => `<em class="chip" style="background:${t.color};color:${inkOn(t.color)}">${esc(t.short)}</em>`).join('')}</div>`).join('');
   }
   return h + '</div>' + statHTML(c);
 }
@@ -1427,13 +1476,14 @@ function editHTML(c){
 }
 /* 打掃月曆：先選項目，點日期加減；當天每一項列出負責的人，點名字換下一位 */
 const choreAt = c => c.cfg.chores.find(t => t.id === ui.chore) || c.cfg.chores[0];
+const satOff = (c, d) => O.noChore(c.y, c.m, d + 1);
 function tidyHTML(c){
   const first = (new Date(c.y, c.m - 1, 1).getDay() + 6) % 7, me = choreAt(c);
   let h = '<div class="cal ed">' + [1, 2, 3, 4, 5, 6, 0].map(w => `<div class="wd">${WD[w]}</div>`).join('');
   for(let x = 0; x < Math.ceil((first + c.p.days) / 7) * 7; x++){
     const d = x - first; if(d < 0 || d >= c.p.days){ h += '<div class="day out"></div>'; continue; }
     const on = me && c.jobs[d].some(t => t.id === me.id);
-    h += `<div class="day${openMask(c, d) ? '' : ' shut'}" data-d="${d}" id="d${d}"><button class="dh" id="t${d}" data-act="tidy-day" data-d="${d}" aria-label="${dayName(c, d)}${me ? me.name : ''}" aria-pressed="${!!on}"><b>${d + 1}</b><i class="mw">${WD[(x + 1) % 7]}</i><span>${esc(c.cal.days[d].name || '')}</span></button><div class="cells">`
+    h += `<div class="day${openMask(c, d) && !satOff(c, d) ? '' : ' shut'}" data-d="${d}" id="d${d}"><button class="dh" id="t${d}" data-act="tidy-day" data-d="${d}" aria-label="${dayName(c, d)}${me ? me.name : ''}" aria-pressed="${!!on}"><b>${d + 1}</b><i class="mw">${WD[(x + 1) % 7]}</i><span>${esc(c.cal.days[d].name || (satOff(c, d) && openMask(c, d) ? '不排打掃' : ''))}</span></button><div class="cells">`
       + c.jobs[d].map(t => `<button class="cell job" id="j${d}-${t.id}" data-act="tidy-who" data-d="${d}" data-id="${t.id}" data-job="${t.id}" style="background:${t.color};color:${inkOn(t.color)}" aria-label="${dayName(c, d)}${esc(t.name)}，點一下換人，拖到別天改日期"><i>${esc(t.short)}</i><b>${t.who ? esc(short(nurse(t.who).name)) : ''}</b></button>`).join('') + '</div></div>';
   }
   return h + '</div>';
@@ -1441,7 +1491,7 @@ function tidyHTML(c){
 /* 加一次或拿掉一次：先還原手動改過的，還是不對才記成手動 */
 function tidyDay(d){
   const c = ctx(), t = choreAt(c); if(!t) return;
-  if(!openMask(c, d)) return toast(`${d + 1} 日休診，請選有開診的日子`);
+  if(!openMask(c, d)) return toast(`${d + 1} 日休診，請選有開診的日子`); if(satOff(c, d)) return toast(`${d + 1} 日是星期六，不排打掃，請選別天`);
   const has = () => ctxOf(c.k).jobs[d].some(q => q.id === t.id), was = has(), key = d + 1;
   if(!was && c.roster && !onDuty(c, d, t.staff).length) return toast(`${d + 1} 日沒有負責這一項的人上班，請選別天，或在排班設定的「打掃」加上負責的人`);
   change(() => {
@@ -1459,7 +1509,7 @@ const staffText = (c, list) => { const l = staffOf(c, list); return l.length ===
 const staffFlip = (c, list, id) => { const all = c.nurses.map(n => n.id), now = (list || all).slice(), i = now.indexOf(id); if(i < 0) now.push(id); else now.splice(i, 1); return all.every(q => now.includes(q)) ? null : state.nurses.map(n => n.id).filter(q => now.includes(q)); };
 const staffHTML = (c, list, act, x, what) => `<div class="staff">${c.nurses.map(n => `<button class="btn" id="${act}${x}-${n.id}" data-act="${act}" data-x="${x}" data-id="${n.id}" aria-label="${what}，${esc(n.name)}" aria-pressed="${O.canDo(list, n.id)}">${esc(n.name)}</button>`).join('')}</div>`;
 /* 改到別天：原本負責的人那天有上班就跟著過去，沒有就重新輪。每幾天一次的項目，後面從新的日期重新算 */
-const jobStop = (c, id, b) => !openMask(c, b) ? '這一天休診' : c.roster && !onDuty(c, b, (c.cfg.chores.find(q => q.id === id) || {}).staff).length ? '這一天沒有負責這一項的人上班' : c.jobs[b].some(q => q.id === id) ? '這一天已經有這一項' : '';
+const jobStop = (c, id, b) => !openMask(c, b) ? '這一天休診' : satOff(c, b) ? '這一天是星期六，不排打掃' : c.roster && !onDuty(c, b, (c.cfg.chores.find(q => q.id === id) || {}).staff).length ? '這一天沒有負責這一項的人上班' : c.jobs[b].some(q => q.id === id) ? '這一天已經有這一項' : '';
 function moveJob(id, a, b){
   const c = ctx(), t = c.cfg.chores.find(q => q.id === id), now = c.jobs[a].find(q => q.id === id); if(!t || !now || a === b) return;
   const no = jobStop(c, id, b); if(no) return toast(`沒有改日期：${b + 1} 日${no.slice(3)}${no.startsWith('這一天休') ? '，請放在有開診的日子' : ''}`);
@@ -1519,7 +1569,7 @@ function brief(c){
   for(const w of WEEK){ const t = SN.filter((_, s) => g.week[w][s]).join(''), l = runs[runs.length - 1]; if(l && l.t === t && t) l.z = w; else runs.push({a: w, z: w, t}); }
   const open = runs.filter(r => r.t).map(r => `週${WD[r.a]}${r.z === r.a ? '' : '至週' + WD[r.z]}${r.t}`).join('、') || '全部休診', more = days(c.md.open), some = days(c.md.need) || g.wneed.flat().some(Boolean);
   const marks = c.nurses.map((n, i) => { const num = t => c.p.off[i].filter((x, d) => x && c.tag[i][d] === t).length, b = days((c.md.on || {})[n.id]), l = TAGS.map(q => num(q[1]) ? `${TAG[q[1]]} ${num(q[1])} 天` : '').concat(b ? `指定 ${b} 天` : '').filter(Boolean); return l.length ? `${call(n.name)} ${l.join('、')}` : ''; }).filter(Boolean).join('；');
-  return [open + (more ? `，單日調整 ${more} 天` : ''), `${c.p.n} 位：${c.names.map(call).join('、')}`, `每診 ${g.min} 人${some ? '，部分診次不同' : ''}`, marks || '沒有預約', [g.mode === 'full' ? '整日班為主' : g.mode === 'short' ? '盡量避免整日班' : '', g.noSplit ? '盡量避免早晚班' : '', g.plus ? '不足時多排 1 人' : ''].filter(Boolean).join('、') || '不指定', g.chores.map(t => t.short + often(t.rule)).join('；') || '沒有打掃項目', lastText(c), O.POSTS.map(p => PN[p] + '：' + staffText(c, g.posts.who[p])).filter(t => !t.endsWith('全部的人')).join('；') || '每個位置都排全部的人'];
+  return [open + (more ? `，單日調整 ${more} 天` : ''), `${c.p.n} 位：${c.names.map(call).join('、')}`, `每診 ${g.min} 人${some ? '，部分診次不同' : ''}`, marks || '沒有預約', [g.mode === 'full' ? '整日班為主' : g.mode === 'short' ? '盡量避免整日班' : '', g.noSplit ? '盡量避免早晚班' : '', g.plus ? '不足時多排 1 人' : ''].filter(Boolean).join('、') || '不指定', g.chores.map(t => t.short + often(t.rule)).join('；') || '沒有打掃項目', lastText(c), [O.postNeed(c.nurses.length, g.posts.next).map(v => PN[v] || '不排').join('、'), ...O.POSTS.filter(p => g.posts.who[p]).map(p => PN[p] + '：' + staffText(c, g.posts.who[p]))].join('；')];
 }
 const lastDay = c => { const [y, m] = c.pk.split('-').map(Number); return `${m} 月 ${new Date(y, m, 0).getDate()} 日`; };
 const lastText = c => { const no = c.last.filter(x => x == null).length; return no ? `還有 ${no} 位沒填` : c.last.every(x => !x) ? '全部 0 天' : c.names.map((n, i) => `${call(n)} ${c.last[i]} 天`).join('、'); };
@@ -1553,7 +1603,7 @@ function setupHTML(c){
   const box = (k, on, t) => `<label class="opt" for="pf-${k}"><input type="checkbox" id="pf-${k}" data-pref="${k}" ${on ? 'checked' : ''}><span>${t}</span></label>`;
   const lack = []; for(let d = 0; d < c.p.days; d++) for(let s = 0; s < 3; s++) if(thin(c, d, s)) lack.push({d, s, msg: `少 ${loOf(c, d, s) - freeOf(c, d, s)} 人`});
   const lacks = groupList(lack);
-  return `<div class="cond"><span>${!cond ? '本月條件還沒儲存' : cond.same ? '本月條件已儲存' : '條件改過，還沒儲存'}</span>${cond && !cond.same ? '<button class="btn" data-act="cond-back">還原</button>' : ''}<button class="btn" data-act="fold-all">${f.length === 8 ? '全部展開' : '全部收起'}</button></div>${c.roster ? '' : '<div class="cond"><span>已經有輸出過的班表</span><button class="btn" data-act="import-final">讀回來接著改</button></div>'}`
+  return `<div class="cond"><span>${!cond ? '姓名、到職日與設定會自動記住' : cond.same ? '本月條件已儲存' : '和儲存的本月條件不同'}</span>${cond && !cond.same ? '<button class="btn" data-act="cond-back">還原</button>' : ''}<button class="btn" data-act="fold-all">${f.length === 8 ? '全部展開' : '全部收起'}</button></div>${c.roster ? '' : '<div class="cond"><span>已經有輸出過的班表</span><button class="btn" data-act="import-final">讀回來接著改</button></div>'}`
     + (lacks.length ? `<div class="chk bad"><h2>${ICON.bad}<span>可以上班的人不夠</span></h2><ul>${lacks.slice(0, 6).map(q => `<li>${goto(c, q)} ${q.msg}</li>`).join('')}${lacks.length > 6 ? `<li>還有 ${lacks.length - 6} 項</li>` : ''}</ul></div>` : '')
     + sec(1, '開診時段', `<table class="wk">${head(w => `<th><button id="wkd${w}" data-act="wkday" data-w="${w}" aria-label="週${WD[w]}整天切換">${WD[w]}</button></th>`)}${[0, 1, 2].map(s => `<tr><th>${SN[s]}</th>${WEEK.map(w => `<td><button id="wk${w}${s}" data-act="wk" data-w="${w}" data-s="${s}" aria-pressed="${g.week[w][s]}" aria-label="週${WD[w]}${SN[s]}診">${g.week[w][s] ? '開' : '休'}</button></td>`).join('')}</tr>`).join('')}</table>
       <div class="row"><button class="btn" data-act="pick" data-x="close">單日休診</button>${opened ? `<button class="btn" data-act="open-reset">還原 ${opened} 天調整</button>` : ''}</div>`)
@@ -1567,23 +1617,29 @@ function setupHTML(c){
     + sec(4, '預約休假與指定上班', c.nurses.map(q => { const t = list(q.id); return `<div class="book"><div><b data-nm="${q.id}">${esc(q.name)}</b>${t ? `<span>${esc(t)}</span>` : ''}</div>${[['off', '休假'], ['on', '指定']].map(([k, w]) => `<button class="btn" data-act="pick" data-x="${k}" data-id="${q.id}" aria-label="${esc(q.name)}${k === 'off' ? '預約休假' : '指定上班'}" aria-pressed="${ui.tool === k && c.cfg.ids[whoAt(c)] === q.id}">${w}</button>`).join('')}</div>`; }).join(''))
     + sec(5, '排法', box('full', g.mode === 'full', '整日班為主') + box('short', g.mode === 'short', '盡量避免整日班') + box('split', g.noSplit, '盡量避免早晚班') + box('plus', g.plus > 0, '時數不足時多排 1 人'))
     + sec(6, '打掃', g.chores.map(t => `<button class="chore" data-act="chore" data-id="${t.id}" aria-label="修改${esc(t.name)}"><em class="chip" style="background:${t.color};color:${inkOn(t.color)}">${esc(t.short)}</em><b>${esc(t.name)}</b><span>${often(t.rule)}${t.staff ? `<br>${esc(staffText(c, t.staff))}` : ''}</span></button>`).join('')
-      + `<div class="row"><button class="btn" data-act="chore" data-id="">新增打掃項目</button>${g.chores.length ? '<button class="btn" data-act="pick" data-x="tidy">單日調整</button>' : ''}${Object.keys(md.tidy || {}).length ? '<button class="btn" data-act="tidy-reset">還原調整</button>' : ''}</div>` + box('assign', g.assign, '自動輪流安排打掃的人'))
-    + sec(8, '上班位置', `<table class="wk posts"><tr><th>上班人數</th><th>安排的位置</th></tr><tr><th>1 人</th><td>櫃台</td></tr><tr><th>2 人</th><td>櫃台、跟診</td></tr><tr><th><label for="third">3 人</label></th><td>櫃台、跟診、<select id="third" data-cfg="third">${[['float', '流動'], ['follow', '跟診'], ['', '第 3 位不排']].map(([v, t]) => `<option value="${v}" ${g.posts.third === v ? 'selected' : ''}>${t}</option>`).join('')}</select></td></tr><tr><th>4 人以上</th><td>櫃台、跟診、流動、流動</td></tr></table>`
+      + `<div class="row"><button class="btn" data-act="chore" data-id="">新增打掃項目</button>${g.chores.length ? '<button class="btn" data-act="pick" data-x="tidy">單日調整</button>' : ''}${Object.keys(md.tidy || {}).length ? '<button class="btn" data-act="tidy-reset">還原調整</button>' : ''}</div>` + box('assign', g.assign, '自動輪流安排打掃的人') + '<p>星期六不排打掃，遇到就順延到下一個開診日。</p>')
+    + sec(8, '上班位置', `<table class="wk posts"><tr><th>上班人數</th><th>排的位置</th></tr><tr><th>1 人</th><td>櫃台（固定）</td></tr>${c.nurses.slice(1).map((_, i) => { const x = i + 1; return `<tr><th>${x + 1} 人</th><td><label for="next${x}">再加</label><select id="next${x}" data-cfg="next" data-x="${x}" aria-label="第 ${x + 1} 位的位置">${[...O.POSTS, ''].map(v => `<option value="${v}" ${nextAt(g, x) === v ? 'selected' : ''}>${PN[v] || '不排'}</option>`).join('')}</select></td></tr>`; }).join('')}</table>`
       + O.POSTS.map(p => `<h3>${PN[p]}由哪些護理師負責</h3>` + staffHTML(c, g.posts.who[p], 'post-staff', p, PN[p])).join('') + (Object.keys(md.post || {}).length ? '<div class="row"><button class="btn" data-act="post-reset">還原手動改過的位置</button></div>' : ''));
 }
 /* 位置的設定：改了就重新安排位置，班次與打掃不變。人選照位置的順序存，前後比對才不會誤判成改過 */
-function setPosts(q){ const now = {...ctx().cfg.posts, ...q}, who = {}; for(const p of O.POSTS) if(now.who[p]) who[p] = now.who[p]; configure({posts: {third: now.third, who}}, md => reseat(md, curKey())); }
+function setPosts(q){ const now = {...ctx().cfg.posts, ...q}, who = {}; for(const p of O.POSTS) if(now.who[p]) who[p] = now.who[p]; configure({posts: {next: O.cleanNext(now.next), who}}, md => reseat(md, curKey())); }
+/* 第 x + 1 位排的位置，x 從 1 起；第 1 位固定櫃台 */
+const nextAt = (g, x) => O.postNeed(x + 1, g.posts.next)[x];
+function setNext(x, v){ const l = ctx().cfg.posts.next; setPosts({next: Array.from({length: Math.max(l.length, x)}, (_, i) => i === x - 1 ? v : l[i] == null ? null : l[i])}); }
+/* 不排的人寫「不排」；當天有位置排不到人，才寫「未排」 */
+const seatText = (c, d, i) => PN[c.seat[i][d]] || (((c.md.post || {})[c.nurses[i].id] || {})[d + 1] === '' || !c.miss.some(q => q.d === d && !q.hand) ? '不排' : '未排');
 function postStaff(p, id){
   const c = ctx(), l = staffFlip(c, c.cfg.posts.who[p], id); if(l && !staffOf(c, l).length) return toast(PN[p] + '至少要有一位護理師');
   setPosts({who: {...c.cfg.posts.who, [p]: l}});
 }
-function postReset(){ change(() => { delete editMonth(curKey()).post; }); toast('位置已還原成自動安排', true); }
+/* 手動改過的那幾天連同記錄一起拿掉，重新安排；其他天不變 */
+function postReset(){ change(() => { const md = editMonth(curKey()); for(const o of Object.values(md.post || {})) for(const d in o) for(const q of Object.values(md.seat || {})) delete q[d]; delete md.post; settle(md, curKey()); }); toast('位置已還原成自動安排', true); }
 /* 位置或打掃沒有人可以排的日期。不影響班表是否符合規則，只提醒 */
 function blankHTML(c){
   if(!c.roster) return ''; const l = [], put = (t, ds) => { if(ds.length) l.push(`<li>${ds.map(d => `<button data-act="goto" data-d="${d}">${d + 1} 日</button>`).join('、')} ${t}</li>`); };
-  for(const p of O.POSTS) put(`沒有人可以排${PN[p]}`, c.miss.filter(q => q.post === p).map(q => q.d));
+  for(const p of O.POSTS) for(const more of [false, true]) put(`沒有人可以${more ? '再' : ''}排${PN[p]}`, c.miss.filter(q => q.post === p && q.more === more && !q.hand).map(q => q.d));
   if(c.cfg.assign) for(const t of c.cfg.chores) put(`沒有人可以做「${esc(t.name)}」`, c.jobs.map((q, d) => q.some(x => x.id === t.id && !x.who) ? d : -1).filter(d => d >= 0));
-  return l.length ? `<div class="chk"><h2>${ICON.info}<span>有位置或打掃排不到人</span></h2><p>那一天沒有負責的人上班，可以在排班設定多選幾位。</p><ul>${l.join('')}</ul></div>` : '';
+  return l.length ? `<div class="chk"><h2>${ICON.info}<span>有位置或打掃排不到人</span></h2><p>那一天可以負責的人不夠，可以在排班設定多選幾位。</p><ul>${l.join('')}</ul></div>` : '';
 }
 
 /* ───── 儲存本月排班條件：開診、人數、預約、排法都記著，不受復原影響 ───── */
@@ -1599,20 +1655,36 @@ const nowText = () => { const t = new Date(); return `${t.getMonth() + 1} 月 ${
 function condSave(){ const c = ctx(); state.conds[c.k] = {at: nowText(), data: condData(c)}; if(save()) toast(`已儲存 ${c.m} 月的排班條件`); render(); }
 function condBack(){
   const c = ctx(), q = clone(state.conds[c.k].data), ids = q.cfg.ids.filter(id => state.nurses.some(n => n.id === id)); q.cfg.ids = ids.length ? ids : c.cfg.ids;
-  configure(q.cfg, md => { for(const k of ['cfg', 'open', 'need', 'off', 'on', 'std', 'al', 'tidy', 'post', 'prev']) if(q[k] == null) delete md[k]; else md[k] = q[k]; reseat(md, c.k); });   // 走 configure，之後還沒排的月份才會一起回來
+  configure(q.cfg, (md, later) => {   // 走 configure，之後還沒排的月份才會一起回來
+    for(const k of ['cfg', 'open', 'need', 'off', 'on', 'std', 'al', 'tidy', 'post', 'prev']) if(q[k] == null) delete md[k]; else md[k] = q[k]; reseat(md, c.k);
+    if(!later) for(const n of state.nurses) if(q.cfg.ids.includes(n.id)){ n.to = ''; delete n.gone; if(n.from > c.k) n.from = c.k; } else if(c.cfg.ids.includes(n.id)) n.to = before(c.k);
+  });
   toast('已還原成儲存的條件', true);
 }
 
-/* ───── 清除班表 ───── */
+/* ───── 清除班表與排班設定 ───── */
 function clearDlg(){
-  const c = ctx(); if(!c.roster) return;
-  openDlg(`<h2>清除 ${c.y} 年 ${c.m} 月的班表</h2><div class="pick2"><button class="btn main" data-act="clear" data-x="keep">保留排班條件</button><button class="btn" data-act="clear" data-x="reset">重新設定排班條件</button></div><div class="act"><button class="btn" data-act="close">取消</button></div>`);
+  const c = ctx(), b = (x, t, main) => `<button class="btn${main ? ' main' : ''}" data-act="clear" data-x="${x}">${t}</button>`;
+  openDlg(`<h2>清除 ${c.y} 年 ${c.m} 月</h2>` + (c.roster ? `<h3>班表</h3><p>清掉這個月排好的班。排班設定、護理師姓名與到職日都留著。</p><div class="pick2">${b('keep', '只清除班表', true)}</div>` : '')
+    + `<h3>排班設定</h3><p>開診、人數、休假、打掃與上班位置都回到預設${c.roster ? '，班表也一起清除' : ''}。其他已經排好的月份不變。護理師姓名與到職日要不要留？</p><div class="pick2">${b('reset', '保留姓名與到職日')}${b('all', '姓名與到職日也清除')}</div><div class="act"><button class="btn" data-act="close">取消</button></div>`);
 }
-function clearRoster(reset){
-  const k = curKey(), wipe = md => { for(const q of ['roster', 'state', 'relax', 'over', 'duty', 'seat']) delete md[q]; if(reset) for(const q of ['open', 'need', 'off', 'on', 'std', 'al', 'tidy', 'post', 'prev']) delete md[q]; }, {chores, assign, posts, ...plain} = DEF();   // 打掃項目與上班位置是長期的設定，不跟著清掉
-  dlg.close(); ui.report = null; ui.tried = null; ui.side = 'setup'; ui.tool = 'swap'; if(reset) setFold([]);
-  if(reset) configure(plain, wipe); else change(() => wipe(editMonth(k)));
-  toast(reset ? '班表與排班條件都清除了' : '班表已清除，排班條件還在', true);
+/* keep 只清班表；reset 連排班設定；all 再加上姓名與到職日 */
+function clearRoster(how){
+  const c = ctx(), all = how === 'all', reset = all || how === 'reset';
+  dlg.close(); Object.assign(ui, {report: null, tried: null, focus: null, side: 'setup', tool: 'swap'}); if(reset) setFold([]);
+  change(() => {
+    const md = editMonth(c.k), def = DEF(); for(const q of ['roster', 'state', 'relax', 'over', 'duty', 'seat', ...(reset ? ['open', 'need', 'off', 'on', 'std', 'al', 'tidy', 'post', 'prev'] : [])]) delete md[q];
+    if(reset){ Object.assign(state.settings, clone(def)); if(md.cfg) Object.assign(md.cfg, clone(def)); } if(all) blankNurses(c, md);
+  });
+  toast(all ? '排班設定、姓名與到職日都清除了' : reset ? '排班設定已清除，姓名與到職日留著' : '班表已清除，排班設定都留著', true);
+}
+/* 換成沒有姓名與到職日的新名單，人數不變。其他月份、儲存的條件或暫存的排法還用到的人留著，只是不再出現在之後的月份 */
+function blankNurses(c, md){
+  for(const [k, m] of Object.entries(state.months)) if(k > c.k && !m.roster) for(const q of ['cfg', 'off', 'on', 'al', 'tidy', 'post', 'prev']) delete m[q];
+  const text = JSON.stringify([Object.entries(state.months).filter(([k]) => k !== c.k), state.conds, state.saves]), old = state.nurses.filter(n => text.includes(`"${n.id}"`)), last = before(c.k);
+  for(const n of old){ n.gone = true; if(!n.to || n.to > last) n.to = last; }
+  const list = c.nurses.map((_, i) => { const n = {id: newId(), color: i, from: old.length ? c.k : '', to: '', hire: ''}; n.name = codeName(n); return n; });
+  state.nurses = [...old, ...list]; state.ledger = state.ledger.filter(l => old.some(n => n.id === l.id)); if(md.cfg) md.cfg.ids = list.map(n => n.id);
 }
 
 /* ───── 排不出來時的替代排法 ───── */
@@ -1703,8 +1775,9 @@ function sideHTML(c, pm){
 const setHTML = (el, h) => { if(el.__h !== h){ el.innerHTML = h; el.__h = h; return true; } return false; };
 function tidy(){ if(typeof window.keepWords !== 'function') return; for(const el of document.querySelectorAll('#side p, #side small, #dlg p, #dlg li, #dlg dd, #dlg th, #dlg td:not(:has(select))')) try { window.keepWords(el); } catch(e){} }
 window.tidy = tidy;
-function render(live){
-  const c = ctx(), v = live ? Object.assign({}, c, {roster: live, seat: null, miss: [], jobs: c.jobs.map(l => l.map(t => ({...t, who: null})))}) : c, pm = live ? {list: [], err: new Set(), cnt: new Set()} : problemsMap(c);
+const render = live => steady(() => draw(live));
+function draw(live){
+  const c = ctx(), v = live ? Object.assign({}, c, {roster: live, live: true, seat: null, stats: null, miss: [], jobs: c.jobs.map(l => l.map(t => ({...t, who: null})))}) : c, pm = live ? {list: [], err: new Set(), cnt: new Set()} : problemsMap(c);
   $('#ym').textContent = `${c.y} 年 ${c.m} 月`;
   const at = document.activeElement && document.activeElement.id, side = $('#side'), edit = editing();
   if(setHTML($('#board'), boardHTML(v, pm)) && at && !live && document.activeElement === document.body){ const x = document.getElementById(at); if(x) x.focus({preventScroll: true}); }
@@ -1713,7 +1786,7 @@ function render(live){
   side.querySelectorAll('[data-hire]').forEach(x => { const v = nurse(x.dataset.hire).hire || ''; if(x !== hiring && x.value !== v) x.value = v; });   // 日期另外填，存檔時欄位不會重畫，打到一半不會跳掉
   side.inert = !!ui.busy; document.querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === ui.side));
   const setup = ui.side === 'setup', stale = c.md.state === 'stale', busy = !!ui.busy;
-  $('#again').hidden = !c.roster || setup || busy || stale; $('#keep').hidden = $('#clear').hidden = !c.roster || setup || busy; $('#cond').hidden = !setup || busy; $('#go').hidden = !setup && !!c.roster && !busy && !stale;
+  $('#again').hidden = !c.roster || setup || busy || stale; $('#keep').hidden = !c.roster || setup || busy; $('#clear').hidden = busy; $('#clear').textContent = c.roster && !setup ? '清除班表' : '清除排班設定'; $('#cond').hidden = !setup || busy; $('#foot').className = setup && !busy ? 'two' : ''; $('#go').hidden = !setup && !!c.roster && !busy && !stale;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === ui.view));
   setHTML($('#toolset'), TOOLS.map(([k, t]) => `<button data-tool="${k}"><i class="i-${k}"></i>${t}</button>`).join(''));
   document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === ui.tool));
@@ -1722,14 +1795,22 @@ function render(live){
   $('#whos').hidden = !marking() && ui.tool !== 'tidy'; $('#scope').hidden = edit; $('#done').hidden = !edit; document.body.classList.toggle('editing', edit);
   $('[data-act=undo]').disabled = !undo.length || !!ui.busy; $('[data-act=redo]').disabled = !redo.length || !!ui.busy;
   for(const b of [$('#solve'), $('#go')]) b.textContent = ui.busy ? '停止' : '開始排班';
-  $('#hint').innerHTML = (busy ? '排班中' : HINTS[ui.tool]()).split(/(?<=[，；])/).map(t => `<span class="nb">${esc(t)}</span>`).join(''); tidy();
+  const hint = $('#hint'); hint.style.minHeight = busy ? hint.getBoundingClientRect().height + 'px' : '';   // 排班中文字變短，高度留著，班表才不會往上跳
+  hint.innerHTML = (busy ? '排班中' : HINTS[ui.tool]()).split(/(?<=[，；])/).map(t => `<span class="nb">${esc(t)}</span>`).join(''); tidy();
 }
-/* 把目前的打掃分配記下來，之後換班只動那一天 */
-function freeze(md, k, {duty, seat} = {}){
-  delete md.duty; delete md.seat; const o = {}, c = ctxOf(k); c.jobs.forEach((l, d) => l.forEach(t => { if(t.who) (o[t.id] || (o[t.id] = {}))[d + 1] = t.who; }));
-  md.duty = duty || o; md.seat = seat || seatMap(c);
+/* 把畫面上的打掃與位置記下來，之後換班只動那一天。next 是換班後的班表：有換班的那幾天留著原本的記錄，換回來時才會是原來的人 */
+function keep(md, c, next){
+  if(!c.roster) return; const duty = md.duty || (md.duty = {}), seat = md.seat || (md.seat = {}), put = (o, id, d, v) => { (o[id] || (o[id] = {}))[d] = v; };
+  for(let d = 0; d < c.p.days; d++){
+    const x = d + 1, moved = !!next && c.roster.some((r, i) => r[d] !== next[i][d]);
+    for(const t of c.jobs[d]) if(t.who && !(moved && (duty[t.id] || {})[x])) put(duty, t.id, x, t.who);
+    if(moved && Object.values(seat).some(o => o[x] != null)) continue;
+    for(const o of Object.values(seat)) delete o[x]; c.nurses.forEach((n, i) => { if(c.seat[i][d] != null) put(seat, n.id, x, c.seat[i][d]); });
+  }
 }
-const seatMap = c => { const o = {}; c.nurses.forEach((n, i) => { o[n.id] = {}; c.seat[i].forEach((p, d) => { if(p != null) o[n.id][d + 1] = p; }); }); return o; };
+/* 改了設定以後，把新的安排記下來 */
+const settle = (md, k) => { memo.clear(); if(md.roster) keep(md, ctxOf(k)); };
+function freeze(md, k, {duty, seat} = {}){ md.duty = duty || {}; md.seat = seat || {}; settle(md, k); }
 /* 改了位置的設定：重新安排位置再記下來，打掃的人不變 */
 function reseat(md, k){ if(md.roster) freeze(md, k, {duty: md.duty}); else delete md.seat; }
 let toastT; function hideToast(){ $('#toast').hidden = true; }
@@ -1832,7 +1913,7 @@ function tapSwap(t){
   r[t.i][t.d] = ui.scope === 'day' ? (cur ? 0 : (bits & ~c.p.off[t.i][t.d]) || bits) : cur ^ (1 << t.s);
   askRoster(c, r, `${dayName(c, t.d)}${c.names[t.i]}${r[t.i][t.d] > cur ? '加班' : '拿掉班'}`);
 }
-function commitRoster(c, r, msg, over){ ui.report = null; if(change(() => { const md = editMonth(c.k); if(!md.seat) md.seat = seatMap(c); setRoster(c, r); md.state = 'manual'; if(over) md.over = over; })) toast(msg, true); }
+function commitRoster(c, r, msg, over){ ui.report = null; if(change(() => { const md = editMonth(c.k); keep(md, c, r); setRoster(c, r); md.state = 'manual'; if(over) md.over = over; })) toast(msg, true); }
 /* 這樣改會多出哪些違規 */
 function freshBad(c, r){ const key = v => [v.rule, v.d, v.s, v.i, v.msg].join('|'), old = new Set(E.verify(c.p, c.roster, c.names).map(key)); return groupList(E.verify(c.p, r, c.names).filter(v => !old.has(key(v)))); }
 const badText = v => (v.d != null && v.ss.length ? `${v.d + 1} 日${v.ss.map(s => SN[s]).join('、')}診` : '') + v.msg;
@@ -1962,19 +2043,23 @@ function dayDlg(d){
   c.nurses.forEach((n, i) => { h += `<tr><td><b>${esc(n.name)}</b><div class="tags">${TAGS.map(([, t]) => `<button class="btn" data-day="tag" data-x="${t}" data-d="${d}" data-i="${i}" aria-label="${esc(n.name)}整天${TAG[t]}" aria-pressed="${c.p.off[i][d] === 7 && c.tag[i][d] === t}" ${openMask(c, d) ? '' : 'disabled'}>${TAG[t]}</button>`).join('')}</div></td>${[0, 1, 2].map(s => { const b = 1 << s, w = !!(c.roster && c.roster[i][d] & b), o = c.p.open[d][s], mk = c.p.off[i][d] & b ? String(c.tag[i][d]) : c.p.on[i][d] & b ? 'on' : '';
     return `<td><button class="btn" aria-label="${esc(n.name)}${SN[s]}診" aria-pressed="${w}" data-day="work" data-d="${d}" data-s="${s}" data-i="${i}" ${c.roster && (o || w) ? '' : 'disabled'}>${w ? '上班' : '沒有班'}</button><br><select aria-label="${esc(n.name)}${SN[s]}診標示" data-day="mark" data-d="${d}" data-s="${s}" data-i="${i}" ${o ? '' : 'disabled'}><option value="">沒有標示</option>${TAGS.filter(q => q[1] !== 1 || mk === '1').map(([, t]) => `<option value="${t}" ${mk === String(t) ? 'selected' : ''}>${TAG[t]}</option>`).join('')}<option value="on" ${mk === 'on' ? 'selected' : ''}>指定上班</option></select></td>`; }).join('')}</tr>`; });
   /* 位置：自動安排的寫在「自動」後面；只列這個人可以排的位置 */
-  const seats = c.seat ? c.nurses.map((n, i) => { const p = c.seat[i][d], fix = ((c.md.post || {})[n.id] || {})[d + 1]; if(p == null) return ''; const can = O.POSTS.filter(q => O.canDo(c.cfg.posts.who[q], n.id));
-    return `<div class="row"><label for="post-${i}">${esc(n.name)}</label><select id="post-${i}" data-day="post" data-d="${d}" data-i="${i}"><option value="">自動${can.includes(fix) ? '安排' : `（${PN[p] || '沒有位置'}）`}</option>${can.map(q => `<option value="${q}" ${fix === q ? 'selected' : ''}>${PN[q]}</option>`).join('')}</select></div>`; }).join('') : '';
-  const lack = c.miss.filter(q => q.d === d).map(q => PN[q.post]);
-  openDlg(h + `</table>${seats ? '<h3>上班位置</h3>' + seats : ''}${lack.length ? `<p>沒有人可以排${[...new Set(lack)].join('、')}。</p>` : ''}${c.jobs[d].length ? '<h3>打掃</h3>' + c.jobs[d].map(t => { const on = onDuty(c, d, t.staff); return `<div class="row"><em class="chip" style="background:${t.color};color:${inkOn(t.color)}">${esc(t.short)}</em><label for="job-${t.id}">${esc(t.name)}</label><select id="job-${t.id}" data-day="job" data-d="${d}" data-job="${t.id}" ${c.cfg.assign && on.length ? '' : 'disabled'}>${t.who ? '' : `<option value="">${c.roster && !on.length ? '沒有人可以排' : '還沒安排'}</option>`}${on.map(n => `<option value="${n.id}" ${t.who === n.id ? 'selected' : ''}>${esc(n.name)}</option>`).join('')}</select><select aria-label="${esc(t.name)}改到哪一天" data-day="move" data-d="${d}" data-job="${t.id}"><option value="">改到別天</option>${c.jobs.map((_, b) => b === d || jobStop(c, t.id, b) ? '' : `<option value="${b}">改到 ${dayName(c, b)}</option>`).join('')}</select></div>`; }).join('') : ''}<div class="act"><button class="btn main" data-act="close">完成</button></div>`);
+  const many = c.seat && c.seat.filter(r => r[d] != null).length > 1, seats = c.seat ? c.nurses.map((n, i) => { const p = c.seat[i][d], f = ((c.md.post || {})[n.id] || {})[d + 1]; if(p == null) return ''; const can = (many ? O.POSTS : ['desk']).filter(q => O.canDo(c.cfg.posts.who[q], n.id)), none = many && f === '', fix = none || f === p && can.includes(f);
+    return `<div class="row"><label for="post-${i}">${esc(n.name)}</label><select id="post-${i}" data-day="post" data-d="${d}" data-i="${i}"><option value="">自動${fix ? '安排' : `（${seatText(c, d, i)}）`}</option>${can.map(q => `<option value="${q}" ${fix && f === q ? 'selected' : ''}>${PN[q]}</option>`).join('')}${many ? `<option value="none" ${none ? 'selected' : ''}>不排</option>` : ''}</select></div>`; }).join('') : '';
+  const lack = c.miss.filter(q => q.d === d).map(q => (q.hand ? '手動指定以後少了' : q.more ? '沒有人可以再排' : '沒有人可以排') + PN[q.post]);
+  openDlg(h + `</table>${seats ? '<h3>上班位置</h3>' + seats : ''}${lack.length ? `<p>${lack.join('，')}。</p>` : ''}${c.jobs[d].length ? '<h3>打掃</h3>' + c.jobs[d].map(t => { const on = onDuty(c, d, t.staff); return `<div class="row"><em class="chip" style="background:${t.color};color:${inkOn(t.color)}">${esc(t.short)}</em><label for="job-${t.id}">${esc(t.name)}</label><select id="job-${t.id}" data-day="job" data-d="${d}" data-job="${t.id}" ${c.cfg.assign && on.length ? '' : 'disabled'}>${t.who ? '' : `<option value="">${c.roster && !on.length ? '沒有人可以排' : '還沒安排'}</option>`}${on.map(n => `<option value="${n.id}" ${t.who === n.id ? 'selected' : ''}>${esc(n.name)}</option>`).join('')}</select><select aria-label="${esc(t.name)}改到哪一天" data-day="move" data-d="${d}" data-job="${t.id}"><option value="">改到別天</option>${c.jobs.map((_, b) => b === d || jobStop(c, t.id, b) ? '' : `<option value="${b}">改到 ${dayName(c, b)}</option>`).join('')}</select></div>`; }).join('') : ''}<div class="act"><button class="btn main" data-act="close">完成</button></div>`);
 }
 function dayEdit(el){
-  const {day, d: D, s: S, i: I, x: X, job} = el.dataset, d = +D, s = +S, i = +I, b = 1 << s, c = ctx(); ui.report = null;
+  const {day, d: D, s: S, i: I, x: X, job} = el.dataset, d = +D, s = +S, i = +I, b = 1 << s, c = ctx(); let alone = false; ui.report = null;
   const back = () => { dayDlg(d); const x = dlg.querySelector(`[data-day="${day}"]${S != null ? `[data-s="${S}"]` : ''}${job ? `[data-job="${job}"]` : ''}${I != null ? `[data-i="${I}"]` : ''}${X != null ? `[data-x="${X}"]` : ''}`); if(x) x.focus(); };
   if(day === 'move'){ dlg.close(); return moveJob(job, d, +el.value); }
   if(day === 'work'){ const r = clone(c.roster); r[i][d] ^= b; askRoster(c, r, `${dayName(c, d)}${c.names[i]}${r[i][d] & b ? '加上' : '拿掉'}${SN[s]}診`, back); return; }
   change(() => {
     const md = editMonth(c.k);
-    if(day === 'post'){ if(!md.seat) md.seat = seatMap(c); const id = c.nurses[i].id, o = md.post || (md.post = {}), q = o[id] || (o[id] = {}); if(el.value) q[d + 1] = el.value; else delete q[d + 1]; if(!Object.keys(q).length) delete o[id]; if(!Object.keys(o).length) delete md.post; return; }
+    if(day === 'post'){ keep(md, c); const id = c.nurses[i].id, o = md.post || (md.post = {}), q = o[id] || (o[id] = {}); if(el.value) q[d + 1] = el.value === 'none' ? '' : el.value; else delete q[d + 1];
+      /* 每天至少一位櫃台：能顧櫃台的人都指定到別處時，放掉一位，最後指定的優先保留 */
+      const on = c.nurses.filter((n, x) => c.seat[x][d] != null).map(n => n.id), hold = O.postFix([id, ...on.filter(x => x !== id)], x => (o[x] || {})[d + 1], (p, x) => O.canDo(c.cfg.posts.who[p], x));
+      for(const x of on) if(o[x] && o[x][d + 1] != null && hold[x] == null){ delete o[x][d + 1]; if(x === id) alone = true; }
+      for(const x of Object.keys(o)) if(!Object.keys(o[x]).length) delete o[x]; if(!Object.keys(o).length) delete md.post; return; }
     if(day === 'job'){ if(el.value){ const o = md.tidy || (md.tidy = {}); (o[job] || (o[job] = {}))[d + 1] = el.value; } return; }
     if(day === 'tag'){ setTag(md, c, i, d, +X, 7, !(c.p.off[i][d] === 7 && c.tag[i][d] === +X)); return marked(c, i, d); }
     if(day === 'mark'){
@@ -1985,7 +2070,7 @@ function dayEdit(el){
     if(day === 'need'){ const n = c.p.need[d].slice(); n[s] = el.value ? +el.value : null; md.need = md.need || {}; if(n.every(x => x == null)) delete md.need[d + 1]; else md.need[d + 1] = n; }
     touched(md);
   });
-  back();
+  back(); if(alone) toast('每天至少要有一位櫃台，當天只有這一位可以排櫃台');
 }
 /* 手動調整累計：kind 空白是時數，duty 是院務（job 是哪一項打掃），leave 是特休（本期已休），quota 是特休（本期可休） */
 const KIND = {'': ['時數', '小時'], duty: ['院務', '次'], leave: ['特休已休', '天'], quota: ['特休可休', '天']};
@@ -2013,12 +2098,18 @@ function ledgerSave(id, zero, kind = ''){
   toast(`${spaced(nurse(id).name)}的${diff.map(([k, , v, job]) => `${job ? c.cfg.chores.find(t => t.id === job).name : k ? KIND[k][0] : '累計'}改成 ${k ? v : signed(v)} ${KIND[k][1]}`).join('，')}`, true);
 }
 /* 用鍵盤打年份時，每按一個數字瀏覽器都會通知一次；停手或離開欄位才存 */
-let hiring = null, hireT = 0;
-function hireWait(el){ const last = hiring; hiring = el; if(last && last !== el) hireDone(true, last); clearTimeout(hireT); hireT = setTimeout(() => hireDone(false), 900); }
+/* 日期一填好就存；停手一下或離開欄位才算一次修改，復原一次回到改之前 */
+const hireBad = el => el.validity.badInput || !!el.value && !O.hireOk(el.value);
+function hireWait(el){
+  if(hiring && hiring !== el) hireDone(); hiring = el; const n = nurse(el.dataset.hire);
+  if(!hireBad(el) && el.value !== (n.hire || '')){ if(hireWas == null) hireWas = JSON.stringify(state); n.hire = el.value; memo.clear(); save(); }
+  clearTimeout(hireT); hireT = setTimeout(() => hireDone(false), 900);
+}
 function hireDone(left = true, el = hiring){
-  clearTimeout(hireT); if(!el) return; const v = el.value, id = el.dataset.hire, drop = () => { if(hiring === el) hiring = null; };
-  if(el.validity.badInput || v && !O.hireOk(v)){ if(left){ drop(); toast('到職日還沒填完整，請填西元年月日'); } return; }
-  drop(); if(v === (nurse(id).hire || '')) return; const focus = document.activeElement === el; change(() => { nurse(id).hire = v; }); if(dlg.open && el.id === 'lh'){ ledgerDlg(id, 'leave'); if(focus) $('#lh').focus(); }
+  clearTimeout(hireT); if(!el) return; const id = el.dataset.hire, bad = hireBad(el); if(bad && !left) return;
+  const was = hireWas, focus = document.activeElement === el; if(hiring === el) hiring = null; hireWas = null;
+  if(was != null && was !== JSON.stringify(state)){ undo.push(was); if(undo.length > 60) undo.shift(); redo = []; memo.clear(); render(); if(dlg.open && el.id === 'lh'){ ledgerDlg(id, 'leave'); if(focus) $('#lh').focus(); } }
+  if(bad) toast('到職日還沒填完整，請填西元年月日');
 }
 let draft = null;
 function settingsDlg(){
@@ -2041,17 +2132,24 @@ function settingsSave(){
 
 /* ───── 護理師人數與排班前設定的按鈕 ───── */
 function setNurses(ids, revive){
-  const c = ctx(), prevKey = c.m === 1 ? keyOf(c.y - 1, 12) : keyOf(c.y, c.m - 1);
-  configure({ids}, (md, later) => {
+  const c = ctx(), prevKey = c.m === 1 ? keyOf(c.y - 1, 12) : keyOf(c.y, c.m - 1), patch = {ids}, freed = [];
+  /* 名單裡的人都離開了，那一項會整個月沒有人做，改回全部的人 */
+  const gone = l => l && !l.some(id => ids.includes(id)), who = {...c.cfg.posts.who};
+  const chores = c.cfg.chores.map(t => { if(!gone(t.staff)) return t; freed.push(`「${t.name}」`); const {staff, ...q} = t; return q; }), n0 = freed.length;
+  for(const p of O.POSTS) if(gone(who[p])){ delete who[p]; freed.push(PN[p]); }
+  if(n0) patch.chores = chores; if(freed.length > n0) patch.posts = {...c.cfg.posts, who};
+  configure(patch, (md, later) => {
     for(const n of state.nurses) if(c.cfg.ids.includes(n.id) && !ids.includes(n.id) && !later) n.to = prevKey;
     for(const n of revive) if(n.fresh){ delete n.fresh; state.nurses.push(n); } else { nurse(n.id).to = ''; if(nurse(n.id).from > c.k) nurse(n.id).from = c.k; }
   });
+  if(freed.length) toast(`${freed.join('、')}原本只有移除的人負責，已改成全部的人`, true);
 }
+const newId = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function setCount(x){
   const c = ctx(), ids = c.cfg.ids.slice(0, x), add = [], used = new Set(ids.map(id => nurse(id).color % 6));
   while(ids.length < x){   // 先找回剛剛移除的人，姓名與預約都還在；沒有再新增代號
-    const old = state.nurses.filter(n => !ids.includes(n.id) && n.to && !used.has(n.color % 6)).pop(); let n = old && {id: old.id, color: old.color};
-    if(!n){ let k = 0; while(used.has(k)) k++; n = {id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), color: k, from: c.k, to: '', hire: '', fresh: true}; n.name = codeName(n); }
+    const old = state.nurses.filter(n => !ids.includes(n.id) && n.to && !n.gone && !used.has(n.color % 6)).pop(); let n = old && {id: old.id, color: old.color};
+    if(!n){ let k = 0; while(used.has(k)) k++; n = {id: newId(), color: k, from: c.k, to: '', hire: '', fresh: true}; n.name = codeName(n); }
     ids.push(n.id); used.add(n.color % 6); add.push(n);
   }
   setNurses(ids, add);
@@ -2063,9 +2161,9 @@ function nameInput(el){
   document.querySelectorAll(`[data-nm="${n.id}"]`).forEach(x => { x.textContent = n.name; });
 }
 function nameDone(){ if(nameBefore != null && nameBefore !== JSON.stringify(state)){ undo.push(nameBefore); redo = []; $('[data-act=undo]').disabled = false; } nameBefore = null; }
-function prefEdit(el){ const k = el.dataset.pref, on = el.checked; configure(k === 'split' ? {noSplit: on} : k === 'plus' ? {plus: on ? 1 : 0} : k === 'assign' ? {assign: on} : {mode: on ? k : ''}); }
+function prefEdit(el){ const k = el.dataset.pref, on = el.checked; if(k === 'assign') return configure({assign: on}, md => settle(md, curKey())); configure(k === 'split' ? {noSplit: on} : k === 'plus' ? {plus: on ? 1 : 0} : {mode: on ? k : ''}); }
 function cfgEdit(el){
-  if(el.dataset.cfg === 'third') return setPosts({third: el.value});
+  if(el.dataset.cfg === 'next') return setNext(+el.dataset.x, el.value);
   if(el.dataset.cfg === 'min') return configure({min: +el.value, wneed: DEF().wneed});
   const g = ctx().cfg, q = clone(g.wneed); q[+el.dataset.w][+el.dataset.s] = +el.value === g.min ? null : +el.value; configure({wneed: q});
 }
@@ -2088,7 +2186,7 @@ function choreDlg(id){
   job = t ? {...clone(t), old: true} : {id: 'c' + Date.now().toString(36), name: '', short: '', color: COLORS.find(q => !used.includes(q)) || COLORS[0], rule: {kind: 'week', w: 1, from: c.k}}; choreForm();
 }
 function choreForm(msg){
-  const c = ctx(), r = job.rule, opt = (l, v) => l.map(([x, t]) => `<option value="${x}" ${String(x) === String(v) ? 'selected' : ''}>${t}</option>`).join(''), days = opt(WEEK.map(w => [w, '週' + WD[w]]), r.w);
+  const c = ctx(), r = job.rule, opt = (l, v) => l.map(([x, t]) => `<option value="${x}" ${String(x) === String(v) ? 'selected' : ''}>${t}</option>`).join(''), days = opt(WEEK.filter(w => w !== 6).map(w => [w, '週' + WD[w]]), r.w);
   const base = r.from && r.from.slice(0, 7) < c.k ? r.from.slice(0, 7) : c.k, [y, m] = base.split('-').map(Number), months = [...Array(24).keys()].map(i => { const q = new Date(y, m - 1 + i, 1); return [keyOf(q.getFullYear(), q.getMonth() + 1), `${q.getFullYear()} 年 ${q.getMonth() + 1} 月`]; });
   const how = r.kind === 'day' ? `<div class="row"><label for="cn">每</label><input id="cn" data-ch="n" type="number" inputmode="numeric" min="1" max="60" value="${r.n}"><span>天一次</span></div><div class="row"><label for="cf">從哪一天開始</label><input id="cf" data-ch="from" type="date" value="${r.from}"></div>`
     : r.kind === 'week' ? `<div class="row"><label for="cw">星期幾</label><select id="cw" data-ch="w">${days}</select></div>`
@@ -2115,8 +2213,8 @@ function choreInput(el){
 function choreKind(k){ const c = ctx(), r = job.rule, w = r.w == null ? 1 : r.w; job.rule = k === 'day' ? {kind: k, n: 3, from: c.k + '-01'} : k === 'week' ? {kind: k, w, from: c.k} : {kind: k, n: 1, k: 1, w, from: c.k}; choreForm(); dlg.querySelector(`[data-x="${k}"]`).focus(); }
 function choreColor(h){ job.color = legible(h.toUpperCase()).toUpperCase(); choreForm(); const x = dlg.querySelector('.pal [aria-pressed=true]') || $('#own'); x.focus({preventScroll: true}); }
 function choreStaff(id){ const l = staffFlip(ctx(), job.staff, id); if(l) job.staff = l; else delete job.staff; choreForm(); dlg.querySelector(`.staff [data-id="${id}"]`).focus({preventScroll: true}); }
-/* 改了項目，這個月的分配重新來過；手動指定過的還在 */
-const setChores = list => configure({chores: list}, md => { delete md.duty; });
+/* 改了頻率或人選的那一項重新分配，其他項目不變；手動指定過的還在 */
+const setChores = list => { const key = t => t && JSON.stringify([t.rule, t.staff]), old = ctx().cfg.chores; return configure({chores: list}, md => { for(const t of old) if(md.duty && key(t) !== key(list.find(q => q.id === t.id))) delete md.duty[t.id]; settle(md, curKey()); }); };
 function choreSave(){
   const {old, ...t} = job, list = ctx().cfg.chores, err = !t.name ? '請填名稱' : !t.short ? '請填班表上的簡稱，最多 3 個字' : t.rule.kind === 'day' && !(t.rule.n >= 1 && t.rule.n <= 60 && t.rule.n % 1 === 0) ? '間隔天數請填 1 至 60' : !staffOf(ctx(), t.staff).length ? '請至少選一位負責的護理師' : !O.isChore(t) ? '還有欄位沒填好，請檢查日期與頻率' : '';
   if(err){ $('#cerr').textContent = err; return; }
@@ -2138,17 +2236,21 @@ function helpDlg(){
     ${how('on', ['點法和預約休假相同。標了指定上班，排班時一定會排這個人。', '同一診只能擇一，後標的會取代先標的。'])}
     ${how('close', ['點日期是整天休診，點早、午、晚是那一診休診，灰色就是休診。再點一次恢復開診。', '國定假日預設休診，點一下就能改成開診。', '每週固定的開診時段，到「排班設定」第 1 項修改。'])}
     ${how('need', ['按 − 與 ＋ 調整那一診要幾個人。金框代表另外調整過，按「還原」恢復。', '每週固定的人數，到「排班設定」第 4 項修改。'])}
-    ${how('tidy', ['先選打掃項目，再點日期：點一次是那天加一次，再點一次拿掉。', '把色塊拖到別天，就是改日期；按「復原」可以改回來。月曆檢視也能直接拖，用手指操作時先按住再拖。', '每幾天一次的項目，改了日期以後，後面會從新的日期重新算。', '點日期裡的名字可以換人，選當天有上班的人。', '換班以後，負責打掃的人如果當天沒有班，會自動改由當天有上班的人負責。', '打掃的項目、頻率、預設日期、顏色與負責的護理師，到「排班設定」第 7 項修改。遇到休診會順延到下一個開診日。'])}
+    ${how('tidy', ['先選打掃項目，再點日期：點一次是那天加一次，再點一次拿掉。', '把色塊拖到別天，就是改日期；按「復原」可以改回來。月曆檢視也能直接拖，用手指操作時先按住再拖。', '每幾天一次的項目，改了日期以後，後面會從新的日期重新算。', '點日期裡的名字可以換人，選當天有上班的人。', '換班以後，負責打掃的人如果當天沒有班，會自動改由當天有上班的人負責。', '打掃的項目、頻率、預設日期、顏色與負責的護理師，到「排班設定」第 7 項修改。星期六不排打掃，遇到星期六或休診，會順延到下一個可以排的開診日。'])}
     <h3>上班位置</h3>
-    <ul><li>班表排好以後，工具會依每一診同時上班的人數安排：1 人是櫃台；2 人是櫃台、跟診；3 人預設是櫃台、跟診、流動；4 人以上是櫃台、跟診、流動、流動。</li>
-      <li>3 人上班時第 3 位要排什麼，以及每個位置由哪些護理師負責，到「排班設定」第 8 項修改。</li>
+    <ul><li>班表排好以後，工具會依當天總共幾個人上班安排位置。第 1 位固定是櫃台，第 2 位起由護理長選：櫃台、流動、跟診或不排。</li>
+      <li>到「排班設定」第 8 項修改。沒有改過時，2 人是櫃台、流動，3 人是櫃台、流動、跟診，再多的人都是流動。改過以後會一直記住，之後的月份也照這個設定。</li>
+      <li>每個位置由哪些護理師負責，也在「排班設定」第 8 項修改。</li>
+      <li>一個人一天只排一個位置。大家上班的時段不同時，某一診可能沒有櫃台，由當時在場的人支援。</li>
       <li>同一個人連續上班的日子，盡量排同一個位置。位置不列入累計，也不會影響班次。</li>
-      <li>要改某一天，點那一格的位置，在打開的視窗裡選。改過的會固定下來；要回到自動安排，按「排班設定」第 8 項的「還原手動改過的位置」。</li>
-      <li>當天沒有可以負責的人，格子會寫「未排」，或列在「時數與檢查」的「有位置或打掃排不到人」。</li></ul>
+      <li>要改某一天，點那一格的位置，在打開的視窗裡選。可以選「不排」，也可以讓兩個人排同一個位置，其他人會自動調整；每天至少會有一位櫃台。改過的會固定下來；要回到自動安排，按「排班設定」第 8 項的「還原手動改過的位置」。</li>
+      <li>當天沒有可以負責的人，格子會寫紅色的「未排」，也會列在「時數與檢查」的「有位置或打掃排不到人」。</li></ul>
     <h3>儲存、還原與清除</h3>
-    <ul><li><b>儲存本月排班條件：</b>記住這個月的開診時段、上個月底連上天數、人數、預約休假、指定上班、排法、打掃與上班位置。之後改亂了，按上方的「還原」就會回到儲存的內容。</li>
+    <ul><li><b>自動記住：</b>護理師姓名、到職日與排班設定，改了就會存起來，不用按儲存。關掉再打開都還在。</li>
+      <li><b>儲存本月排班條件：</b>另外留一份這個月的開診時段、上個月底連上天數、人數、預約休假、指定上班、排法、打掃與上班位置。之後改亂了，按上方的「還原」就會回到這一份。</li>
       <li><b>暫存：</b>留下整份班表。同一個月可以留好幾份，載入時連同當時的條件一起換回來。</li>
-      <li><b>清除班表：</b>可以選「保留排班條件」，只清掉班表；或選「重新設定排班條件」，連開診、人數、預約、排法、打掃與上班位置都回到預設值。姓名、到職日與累計會保留。</li>
+      <li><b>只清除班表：</b>清掉這個月的班表，設定、姓名與到職日都留著。</li>
+      <li><b>清除排班設定：</b>開診、人數、休假、打掃與上班位置都回到預設，班表也一起清除。可以選「保留姓名與到職日」或「姓名與到職日也清除」。其他已經排好的月份不變。</li>
       <li><b>復原：</b>按上方的復原箭頭，最多可以往回 60 步。清除班表也能復原。</li></ul>
     <h3>讀回輸出過的班表</h3>
     <ul><li>按「暫存」，再按「讀回班表」，選擇這個工具輸出的試算表或圖檔，班表與排班條件就會還原，可以接著修改。</li>
@@ -2182,10 +2284,10 @@ function helpDlg(){
       <li><b>改條件不會動到已經排好的其他月份。</b>這個月的條件改過，要重新排班才會套用。</li>
       <li><b>連續上班天數會接著上個月算。</b>工具裡有上個月的班表時會自動帶入，可以修改；沒有就要自己填，不填不能開始排班。</li>
       <li><b>每一項打掃各自輪流。</b>由這一項選的人輪流，跨月會接著輪。輪到的人當天沒上班，就由下一位先做。不會為了打掃多排班。</li>
-      <li><b>位置排好班才分配。</b>先讓每一診都有櫃台和跟診，再讓同一個人連續幾天待在同一個位置，不會為了位置改班次。</li>
+      <li><b>位置排好班才分配。</b>先讓每個位置都有人，再讓同一個人連續幾天待在同一個位置，最後盡量讓每一診都有人顧櫃台。不會為了位置改班次。</li>
       <li><b>國定假日有開診，</b>上班的人要另外加給工資。</li></ul>
     <h3>資料存在哪裡</h3>
-    <p>只存在您正在用的這個瀏覽器，不會傳給別人，也不會出現在另一台電腦。換電腦或清除瀏覽資料之前，請到「其他設定」匯出備份。</p>
+    <p>改了就自動存在您正在用的這個瀏覽器，不會傳給別人，也不會出現在另一台電腦。電腦裡的檔案版與網頁版各存各的，換版本、換電腦或清除瀏覽資料之前，請到「其他設定」匯出備份。</p>
     <div class="act stick"><button class="btn main" data-act="close">關閉</button></div></div>`, false);
   dlg.scrollTop = 0; $('.stick .btn').focus({preventScroll: true});
 }
@@ -2215,16 +2317,17 @@ function saveDel(el){
 /* ───── 試算表檔（CSV，Excel 與 Google 試算表都能開） ───── */
 /* 班表與排班條件跟著輸出檔走，讀回來就能接著改。累計、到職日、特休不放進去，換電腦請用整份備份 */
 function outText(c){
-  const {off, on, al, open, need, over, relax, std, tidy, duty, post} = c.md, prev = {}; c.nurses.forEach((n, i) => { if(c.last[i] != null) prev[n.id] = c.last[i]; });
-  return O.pack({month: c.k, at: new Date().toISOString().slice(0, 19), nurses: c.nurses.map(n => ({id: n.id, name: n.name})), data: {roster: Object.fromEntries(c.nurses.map((n, i) => [n.id, c.roster[i]])), off, on, al, open, need, over, relax, std, tidy, duty, post, seat: c.md.seat || seatMap(c), prev, cfg: c.cfg}});
+  const {off, on, al, open, need, over, relax, std, tidy, post} = c.md, now = clone({duty: c.md.duty, seat: c.md.seat}), prev = {}; keep(now, c); c.nurses.forEach((n, i) => { if(c.last[i] != null) prev[n.id] = c.last[i]; });
+  return O.pack({month: c.k, at: new Date().toISOString().slice(0, 19), nurses: c.nurses.map(n => ({id: n.id, name: n.name})), data: {roster: Object.fromEntries(c.nurses.map((n, i) => [n.id, c.roster[i]])), off, on, al, open, need, over, relax, std, tidy, duty: now.duty, post, seat: now.seat, prev, cfg: c.cfg}});
 }
-function csvText(){
+const csvText = () => steady(csvOf);
+function csvOf(){
   const c = ctx(), q = v => { v = String(v); if(/^[=+@-]/.test(v) && !/^[+-]?\d/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }, rows = [], lacks = lacksOf(c);
   rows.push(['日期', '星期', '早診', '午診', '晚診', '打掃', '備註', ...c.names]);
   for(let d = 0; d < c.p.days; d++) rows.push([`${c.y}/${c.m}/${d + 1}`, WD[new Date(c.y, c.m - 1, d + 1).getDay()],
     ...[0, 1, 2].map(s => { const who = c.names.filter((_, i) => c.roster[i][d] >> s & 1); return who.join('、') || (c.p.open[d][s] ? '' : '休診'); }), c.jobs[d].map(t => t.who ? `${t.name}（${nurse(t.who).name}）` : t.name).join('；'), [dayNote(c, d), ...lacks.filter(v => v.d === d).map(v => `${SN[v.s]}診缺 ${v.lack} 人`)].filter(Boolean).join('、'),
     ...c.roster.map((r, i) => r[d] ? codes(r[d]) : ({ask: c.tag[i][d] === 1 ? '特休' : '預假', x: '休診'})[markOf(c, d, i)[0]] || '排休')]);
-  if(c.seat){ rows.push([], ['上班位置', '星期', ...c.names]); for(let d = 0; d < c.p.days; d++) rows.push([`${c.y}/${c.m}/${d + 1}`, WD[new Date(c.y, c.m - 1, d + 1).getDay()], ...c.seat.map(r => r[d] == null ? '' : PN[r[d]] || '未排')]); }
+  if(c.seat){ rows.push([], ['上班位置', '星期', ...c.names]); for(let d = 0; d < c.p.days; d++) rows.push([`${c.y}/${c.m}/${d + 1}`, WD[new Date(c.y, c.m - 1, d + 1).getDay()], ...c.seat.map((r, i) => r[d] == null ? '' : seatText(c, d, i))]); }
   rows.push([], ['護理師', '實際工時', '標準工時', '本月 +/− 時數', '累計 +/− 時數', '上班天數', '平日休', '晚診次數', '超時時數', '特休本月', '特休本期已休', '特休本期剩餘', ...c.cfg.chores.flatMap(t => [`${t.name}本月次數`, `${t.name}累計次數`])]);
   c.nurses.forEach((n, i) => { const s = c.stats[i]; rows.push([n.name, s.hours, E.target(c.p), s.diff, balance(n.id, c.k), s.days, s.offOpen, s.evenings, s.ot, ...(c.leave[i] ? [c.leave[i].month, c.leave[i].used, c.leave[i].left] : ['', '', '']), ...c.cfg.chores.flatMap(t => [c.done[i][t.id] || 0, dutyTotal(n.id, c.k, t.id)])]); });
   rows.push([], O.keepRow(outText(c)));
@@ -2234,7 +2337,8 @@ function csvText(){
 /* ───── 列印與圖檔：兩者共用同一張 A4 橫式 ───── */
 const TONE = {work: '#22485A', ask: '#C94A3F', shut: '#A6AFB1', free: '#FFFFFF', edge: '#82959D'}, PLAIN = TONE.work;   // 上班（沒有打掃工作）、診所休診、有開診但沒上班與它的外框；要和 style.css 開頭那一組相同
 const wide = (t, fs) => [...String(t)].reduce((a, ch) => a + (ch === 'f' ? .37 : ' :'.includes(ch) ? .32 : ch.charCodeAt(0) < 0x2e80 ? .58 : 1), 0) * fs;   // 估字寬，決定放不放得下
-function sheetSVG(withStats){
+const sheetSVG = withStats => steady(() => sheetOf(withStats));
+function sheetOf(withStats){
   const c = ctx(), lacks = lacksOf(c), W = 1123, H = 790, L = 36, R = 36, B = H - 36, out = [], T = (x, y, t, a) => out.push(`<text x="${x}" y="${y}" ${a || ''}>${esc(t)}</text>`);
   const ink = '#1D3038', mut = '#4F636C', RED = '#B3261E', LINE = '#B9C6CB', HEAD = '#E8EEEE', DARK = TONE.work, SHUT = TONE.shut, n = c.p.n, N = c.p.days, days = [...Array(N).keys()], wd = d => new Date(c.y, c.m - 1, d + 1).getDay();
   const box = (x, y, w, h, fill, line) => out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${line === 0 ? '' : ` stroke="${line || LINE}"`}/>`), mid = (x, y, t, fs, fill, bold) => T(x, y + fs * .36, t, `font-size="${fs}" font-weight="${bold || 700}" text-anchor="middle" fill="${fill}"`);
@@ -2276,7 +2380,7 @@ function sheetSVG(withStats){
   for(const d of days){ const s = !openMask(c, d), col = s ? ink : '#fff'; box(X(d), y, cw, hh, s ? SHUT : [0, 6].includes(wd(d)) ? '#5C7480' : DARK, s ? LINE : '#8FA3AC'); mid(X(d) + cw / 2, y + 11.5, WD[wd(d)], 13, col, 600); mid(X(d) + cw / 2, y + 29, d + 1, 19, col); }
 
   y = band(y + hh, '位置', (d, i, x, yy) => {   // 位置寫在上半部，打掃是下半部的色條；沒上班就留白
-    const p = c.seat && c.seat[i][d], l = jobsOf(c, d, i), m = x + cw / 2, say = PN[p] || '未排', col = PN[p] ? ink : RED;
+    const p = c.seat && c.seat[i][d], l = jobsOf(c, d, i), m = x + cw / 2, say = p == null ? '' : seatText(c, d, i), col = say === '未排' ? RED : ink;
     if(p == null){ box(x, yy, cw, rowH, markOf(c, d, i)[0] === 'x' ? SHUT : '#fff'); return; }
     box(x, yy, cw, rowH, '#EAF1F3');
     const bars = !l.length ? [] : l.length > 2 ? [[[stack(l), ink, '#fff']]] : l.length === 2 && rowH < 46 ? [l.map(t => [t.short[0], inkOn(t.color), t.color])] : l.map(t => [[t.short, inkOn(t.color), t.color]]);
@@ -2328,7 +2432,7 @@ function pngBlob(){ return new Promise((ok, no) => { const im = new Image(); im.
 async function importFile(f){
   let s; try { s = JSON.parse(await f.text()); } catch(e){}
   if(!valid(s)){ $('#gerr').textContent = '這個檔案不是排班備份，資料沒有更動'; return; }
-  draft = null; dlg.close(); ui.report = null; ui.focus = null; change(() => { state = upgrade(s); }); toast('已匯入備份', true);
+  draft = null; dlg.close(); ui.report = null; ui.focus = null; change(() => { state = upgrade(s); }, true); toast('已匯入備份', true);
 }
 
 /* ───── 讀回輸出過的班表：試算表（CSV、xlsx）或圖檔 ───── */
@@ -2388,7 +2492,7 @@ const ACT = {
   'open-reset': () => { change(() => { const md = editMonth(curKey()); delete md.open; touched(md); }); }, 'need-reset': () => { change(() => { const md = editMonth(curKey()); delete md.need; touched(md); }); },
   pick: el => setTool(el.dataset.x, el.dataset.id), done: () => setTool('swap'), try: el => { dlg.close(); setTool(el.dataset.x); }, week: el => weekDlg(+el.dataset.w), 'week-set': weekSet,
   step: el => { const d = +el.dataset.d, s = +el.dataset.s; needSet(d, s, loOf(ctx(), d, s) + +el.dataset.x); }, 'need-back': el => needSet(+el.dataset.d, null),
-  fold: el => toggleFold(+el.dataset.x), 'fold-all': () => setFold(foldOf().length === 8 ? [] : [1, 2, 3, 4, 5, 6, 7, 8]), cond: condSave, 'cond-back': condBack, 'clear-ask': clearDlg, clear: el => clearRoster(el.dataset.x === 'reset'),
+  fold: el => toggleFold(+el.dataset.x), 'fold-all': () => setFold(foldOf().length === 8 ? [] : [1, 2, 3, 4, 5, 6, 7, 8]), cond: condSave, 'cond-back': condBack, 'clear-ask': clearDlg, clear: el => clearRoster(el.dataset.x),
   count: el => setCount(+el.dataset.x), 'nurse-del': el => setNurses(ctx().cfg.ids.filter(id => id !== el.dataset.id), []),
   csv: () => download(new Blob([csvText()], {type: 'text/csv;charset=utf-8'}), `護理師班表_${curKey()}.csv`), output: outputDlg,
   settings: () => { draft = null; settingsDlg(); }, close: () => dlg.close(), day: el => dayDlg(+el.dataset.d), seat: el => { dayDlg(+el.dataset.d); const x = $('#post-' + el.dataset.i); if(x) x.focus(); }, focus: el => { ui.focus = ui.focus === el.dataset.id ? null : el.dataset.id; render(); },
@@ -2404,7 +2508,7 @@ document.addEventListener('click', e => {
   else if(a.day) dayEdit(el);
 });
 document.addEventListener('change', e => { const el = e.target; if(el.dataset.agree){ const c = ctx(), id = el.dataset.agree; ui.over = agreeOf(c).filter(x => x !== id).concat(el.checked ? id : []); } else if(el.id === 'own') choreColor(el.value); else if(el.dataset.hire) hireWait(el); else if(el.dataset.ch) choreInput(el); else if(el.dataset.day) dayEdit(el); else if(el.dataset.pref) prefEdit(el); else if(el.dataset.cfg) cfgEdit(el); else if(el.dataset.name) nameDone(); else if(el.id === 'ws'){ withStats = el.checked; outputDlg(); } else if(el.id === 'file' && el.files[0]) importFile(el.files[0]); else if(el.id === 'ffile' && el.files.length){ const l = [...el.files]; el.value = ''; importFinal(l); } });
-document.addEventListener('input', e => { if(e.target.dataset.g && draft) draftInput(e.target); else if(e.target.dataset.name) nameInput(e.target); else if(e.target.dataset.ch) choreInput(e.target); });
+document.addEventListener('input', e => { if(e.target.dataset.g && draft) draftInput(e.target); else if(e.target.dataset.name) nameInput(e.target); else if(e.target.dataset.hire) hireWait(e.target); else if(e.target.dataset.ch) choreInput(e.target); });
 document.addEventListener('keydown', e => {
   if(e.isComposing || e.keyCode === 229) return;   // 注音還在組字
   if(e.key === 'Enter' && e.target.matches('input')){ if(['lv', 'lq', 'lr', 'lh'].includes(e.target.id) || e.target.dataset.lj) $('[data-act=ledger-save]').click(); else if(e.target.dataset.ch) choreSave(); else if(e.target.id === 'svn') saveAdd(); else if(e.target.dataset.g) settingsSave(); else if(e.target.dataset.name) e.target.blur(); return; }
@@ -2414,10 +2518,10 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ if(drag && !drag.paint) cancelDrag(); else if(editing()) setTool('swap'); else if(ui.focus){ ui.focus = null; render(); } }
 });
 document.addEventListener('focusout', e => { if(e.target === hiring) hireDone(); }); addEventListener('pagehide', () => hireDone());
-addEventListener('storage', e => { if(e.key === KEY && !ui.busy){ state = load(); undo = []; redo = []; render(); } });   // 另一個視窗改過就跟著更新
+addEventListener('storage', e => { if(e.key !== KEY || ui.busy) return; const s = parse(e.newValue || ''); if(!s) return; hiring = hireWas = null; state = s; undo = []; redo = []; memo.clear(); render(); });   // 另一個視窗改過就跟著更新，讀不懂就維持原樣
 $('#rev').textContent = `第 ${VERSION} 版　${APP_REVISION}`;
 ui.side = monthData(curKey()).roster ? 'result' : 'setup';
-render(); loadYear(ui.y);
+render(); loadYear(ui.y); if(broken) toast('存檔有一部分讀不出來，能用的都救回來了，請檢查姓名、到職日與班表');
 })();
 </script>
 <script async src="https://adigu2025.github.io/tools/kit/keep-words.js" onload="window.tidy&&tidy()"></script>
