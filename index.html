@@ -45,7 +45,7 @@ h1,h2,h3,p{margin:0}
 .i-on{background:radial-gradient(circle,#fff 0 2px,var(--teal) 2.5px)}
 .i-close{border:1.5px solid #71858F;background:linear-gradient(135deg,#0000 45%,#71858F 45% 55%,#0000 55%)}
 .i-need{background:linear-gradient(0deg,var(--gold) 33%,#0000 33% 40%,var(--gold) 40% 66%,#0000 66% 73%,var(--gold) 73%)}
-#hint{flex:1;min-width:0;color:var(--muted);font-size:14px;line-height:1.35;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#hint{flex:1;min-width:0;color:var(--muted);font-size:15px;line-height:1.35;text-wrap:balance}
 /* 主畫面 */
 main{display:grid;grid-template-columns:minmax(0,1fr) 336px;min-height:0}
 #board{padding:10px 6px 6px 18px;overflow:auto;min-width:0}
@@ -73,6 +73,7 @@ footer{padding:0 18px 5px;font-size:12px;color:var(--muted)}footer button{border
 .seg:first-child{border-radius:4px 4px 0 0}.seg:nth-child(3){border-radius:0 0 4px 4px}
 .seg+.seg{border-top:1px solid #fff}
 .seg.w{background:var(--c)}
+#board{-webkit-touch-callout:none}@media(hover:hover){#board .seg.w{cursor:grab}}
 .seg.w+.seg.w{border-top-color:#ffffff4d}
 .seg.w.a{border-top-left-radius:4px;border-top-right-radius:4px}
 .seg.w.z{border-bottom-left-radius:4px;border-bottom-right-radius:4px}
@@ -102,6 +103,31 @@ footer{padding:0 18px 5px;font-size:12px;color:var(--muted)}footer button{border
 .flash{animation:flash 1.2s ease-out}
 @keyframes flash{0%,60%{outline:3px solid var(--gold);outline-offset:1px}100%{outline:3px solid #0000}}
 .drop .seg{outline:2px solid var(--ink);outline-offset:-1px}
+/* 編輯月曆 */
+.whos{display:flex;gap:6px;flex-wrap:wrap}.whos button{height:34px;padding:0 13px;border-radius:7px;border:2px solid var(--c);font-weight:700;color:var(--ink);white-space:nowrap}
+.whos button[aria-pressed=true]{background:var(--c);color:#fff}
+#done{min-width:84px}
+.cal.ed{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:28px;grid-auto-rows:minmax(122px,1fr);gap:5px;min-width:760px;user-select:none;-webkit-user-select:none}
+button.wd{border-radius:5px;height:26px;background:#DDE6E5;color:var(--ink);width:100%}button.wd:hover{background:#CBD9D8}
+.ed .day{padding:4px;gap:3px}
+.ed .dh{height:26px;padding:0 7px;border-radius:5px;flex:none}
+.ed button.dh{background:var(--open)}.ed button.dh:hover{box-shadow:inset 0 0 0 1.5px var(--teal)}.ed .dh:hover b{text-decoration:none}
+.ed .shut button.dh{background:#ffffff26}
+.ed .dh .back{margin-left:auto;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0 3px}
+.cells{flex:1;display:flex;flex-direction:column;gap:3px;min-height:0}
+.cell{flex:1 1 0;min-height:26px;min-width:0;display:flex;align-items:center;gap:7px;padding:0 7px;border-radius:5px;background:#F6F9F8;border:1px solid var(--line);font-size:14px;text-align:left}
+.cell>i{font-style:normal;color:var(--muted)}.cell>b{white-space:nowrap}
+.cell>span{margin-left:auto;display:flex;gap:3px}.cell u{width:10px;height:10px;border-radius:3px;background:var(--c)}
+button.cell:hover{border-color:var(--teal)}
+.cell.yes{background:#DCEAEC;border-color:#A9C5CB}
+.cell.no{background:var(--shut);border-color:var(--shut)}.cell.no>i,.cell.no>b{color:#fff}.day.shut .cell.no{border-color:#ffffff40}
+.cell.off{background:repeating-linear-gradient(135deg,#B4C2C8 0 1px,#fff 1px 6px);border:2px solid var(--c)}.cell.off>b{background:#fff;padding:0 4px;border-radius:3px}.cell.off>i{color:var(--ink);background:#fff;border-radius:3px}
+.cell.on{background:var(--c);border-color:var(--c)}.cell.on>i,.cell.on>b{color:#fff}
+.cell.also{border-style:dashed;border-color:#71858F}.cell.also>b{color:var(--muted);font-weight:400}
+.cell.thin{box-shadow:0 0 0 2px var(--bad)}
+.cell.num{padding-right:3px;gap:0}.cell.num>i{margin-right:auto}.cell.num>b{width:26px;text-align:center;font-size:16px}
+.cell.num button{width:32px;align-self:stretch;margin:2px 0;border-radius:4px;background:#DDE6E5;font-weight:700;font-size:16px;line-height:1}.cell.num button:hover:not(:disabled){background:#CBD9D8}.cell.num button:disabled{opacity:.35;cursor:default}
+.cell.num.set{box-shadow:inset 0 0 0 1.5px var(--gold)}.cell.num.thin{box-shadow:0 0 0 2px var(--bad)}
 /* 個人檢視 */
 .per{display:grid;gap:3px 2px;grid-template-columns:76px repeat(var(--n),minmax(24px,1fr));height:100%;min-height:380px;min-width:900px}
 .per .ph{text-align:center;font-size:12px;color:var(--muted);line-height:1.2;padding:3px 0;border-radius:4px}
@@ -118,7 +144,7 @@ footer{padding:0 18px 5px;font-size:12px;color:var(--muted)}footer button{border
 .per .cn.bad{background:var(--bad);color:#fff;font-weight:700}
 .dot{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
 /* 右側 */
-.nurse{background:#fff;border-radius:8px;padding:10px 12px 11px;margin-bottom:8px;border-left:5px solid var(--c)}
+.nurse{background:#fff;border-radius:8px;padding:10px 12px 11px;margin-bottom:8px;border:1px solid var(--c)}
 .nurse.on{box-shadow:0 0 0 2px var(--ink)}
 .nurse header{display:flex;align-items:center;gap:8px}
 .nurse .name{font-size:17px;font-weight:700;flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:4px}
@@ -147,7 +173,16 @@ button.bal:hover{border-color:var(--teal)}
 .chk.bad{box-shadow:inset 0 0 0 2px var(--bad)}
 /* 排班前設定 */
 .step{background:#fff;border-radius:8px;padding:11px 12px 12px;margin-bottom:8px}
-.step h2{font-size:15px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.step h2{font-size:16px;margin-bottom:6px}.step.folded h2{margin:0}
+.step h2 button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;font-weight:700;border-radius:5px;min-height:28px}.step h2 span{flex:1;min-width:0}.step h2 small{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.4}
+.step h2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}.step .arr{color:var(--muted)}.step:not(.folded) .arr{transform:rotate(180deg)}.step h2 button:hover .arr{color:var(--ink)}
+.step.folded h2 b{background:var(--good)}
+.step .end{display:flex;justify-content:flex-end;margin-top:8px}.step .end .btn{color:var(--teal-d);border-color:var(--teal)}
+.cond{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font-size:14px;font-weight:600}.cond span{flex:1}.cond .btn{height:30px;padding:0 10px;font-size:14px}
+.book{display:flex;gap:6px;align-items:center;border-left:5px solid var(--c);padding:4px 0 4px 9px;margin-top:8px}.book>div{flex:1;min-width:0}.book b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book span{display:block;font-size:13px;color:var(--muted);line-height:1.4}.step .book .btn{padding:0 10px}.book .btn[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.pick2{display:grid;gap:10px;margin-top:16px}.pick2 .btn{height:48px;font-size:16px}
+.pick4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.pick4 .btn{height:52px;padding:0;font-size:16px}.pick4 .btn[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.pick4 .btn:disabled{opacity:.4}
+.how{border:1px solid var(--line);border-radius:8px;padding:10px 14px 11px;margin-top:9px}.how header{display:flex;gap:9px;align-items:center}.how header i{width:14px;height:14px;border-radius:3px}.how header b{flex:1;font-size:16px}.how .btn{height:32px}
 .step h2 b{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px}
 .step p{font-size:13px;color:var(--muted)}
 .step .row{margin:6px 0 0}
@@ -166,14 +201,8 @@ button.bal:hover{border-color:var(--teal)}
 .wk td select.req{box-shadow:inset 0 0 0 1.5px var(--gold);font-weight:700}
 .wk td i{font-style:normal;font-size:13px;color:#fff}
 .nn input{flex:1}.nn label{white-space:nowrap;font-size:14px}.nn .ic{width:30px;height:30px;color:var(--muted)}.nn .ic:hover{background:var(--soft)!important}
-.who-off{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:6px;padding:6px 9px;margin-top:6px}
-.who-off .dot{display:none}
-.who-off b{white-space:nowrap}.who-off span{font-size:13px;color:var(--muted);line-height:1.4}
-.who-off:hover{border-color:var(--c)}
-.who-off[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}.who-off[aria-pressed=true] span{color:#fff}
-.opt{display:flex;gap:9px;align-items:flex-start;padding:6px 0;cursor:pointer;font-weight:600}
-.opt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--teal);flex:none}
-.opt small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.opt{display:flex;gap:9px;align-items:center;padding:6px 0;cursor:pointer;font-weight:600}
+.opt input{width:18px;height:18px;margin:0;accent-color:var(--teal);flex:none}
 .viol{margin:10px 0 0;padding:0 0 0 20px;color:var(--bad);font-weight:600}
 .btn.warn{border-color:var(--bad);color:var(--bad)}
 .saved{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:9px 0;margin-top:4px}.saved>div{flex:1;min-width:0}.saved small{display:block;font-size:13px;color:var(--muted)}
@@ -226,19 +255,20 @@ label.ck input{width:18px;height:18px;accent-color:var(--teal)}
   #app{height:auto;display:block}
   .top,.tools{flex-wrap:wrap}.top{position:sticky;top:0;z-index:10}
   .mw{display:inline}#toolset{flex-wrap:wrap}#toolset button{padding:0 7px}
-  .grow{display:none}#hint{flex-basis:100%;white-space:normal;min-height:38px}
+  .grow{display:none}#hint{flex:1 1 100%}#hint:empty{display:none}
+  .editing .top{position:static}.editing .tools{position:sticky;top:0;z-index:10}#toolset button{height:36px}.whos button{height:40px}#done{height:40px;margin-left:auto}
   main{display:flex;flex-direction:column}#panel{padding:10px 12px 0}.tabs{margin-right:0}#foot{padding-right:0}#side{padding:0;overflow:visible}#board{padding:10px 12px;overflow:visible}
   .cal{display:block;min-width:0;height:auto}.wd,.gut,.day.out{display:none}
   #toast{top:auto;bottom:16px;right:12px;left:12px;justify-content:space-between}
-  .day{height:138px;margin-bottom:6px}.day.shut{height:34px}.top .btn{padding:0 11px}.day.shut .bands{display:none}
+  .day{height:138px;margin-bottom:6px}.day.shut{height:34px}.cal.ed{display:flex;flex-wrap:wrap;min-width:0}.ed .wd{display:none}.ed button.wd{display:block;flex:1 0 11%;height:38px}.ed .day,.ed .day.shut{flex:0 0 100%;height:auto;margin:0}.ed .dh{height:38px;line-height:38px}.ed .cells{flex-direction:row}.ed .cell{min-height:44px}.cell.num button{width:34px}.cell.num>b{width:20px}
+  .top .btn{padding:0 11px}.day.shut .bands{display:none}
   .dayt{width:100%}.dayt th,.dayt td{padding-left:3px;padding-right:3px}.dayt td:first-child{white-space:nowrap}.dayt th{font-size:12px}.dl .dayt td select,.dayt .btn{width:100%;padding:0 2px}
   .per{height:480px}#board{overflow-x:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @page{size:A4 landscape;margin:0}
 @media print{html,body{height:auto;background:#fff}#app,#toast,#ghost,dialog{display:none!important}#print{display:block}#print svg{display:block;width:297mm;height:209mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-@media(max-width:480px){#toolset{display:flex;flex-wrap:wrap;max-width:100%}}
-.nn + p{margin-top:8px}
+@media(max-width:480px){#toolset{display:flex;flex-wrap:wrap;max-width:100%}#toolset button{flex:1 1 auto;padding:0 6px;justify-content:center}#toolset i{display:none}.ed .cell.num button{width:30px}}
 </style>
 </head>
 <body>
@@ -266,15 +296,16 @@ label.ck input{width:18px;height:18px;accent-color:var(--teal)}
   <div class="tools">
     <div class="switch toolset" role="group" aria-label="工具" id="toolset"></div>
     <div class="switch" role="group" aria-label="範圍" id="scope"><button data-scope="day">整天</button><button data-scope="one">單診</button></div>
-    <div class="switch" role="group" aria-label="指定人數" id="needs"></div>
+    <div class="whos" role="group" aria-label="護理師" id="whos"></div>
     <p id="hint" aria-live="off"></p>
+    <button class="btn main" data-act="done" id="done">完成</button>
   </div>
   <main>
     <section id="board" aria-label="班表"></section>
     <aside id="panel">
       <div class="switch tabs" role="group" aria-label="右側內容"><button data-side="setup">排班設定</button><button data-side="result">時數與檢查</button></div>
       <div id="side"></div>
-      <div id="foot"><button class="btn main" data-act="solve" id="go">開始排班</button><button class="btn main" data-act="again" id="again">換一種排法</button><button class="btn" data-act="saves" id="keep">暫存這一份</button></div>
+      <div id="foot"><button class="btn main" data-act="solve" id="go">開始排班</button><button class="btn main" data-act="again" id="again">換一種排法</button><button class="btn" data-act="cond" id="cond">儲存本月排班條件</button><button class="btn" data-act="saves" id="keep">暫存</button><button class="btn" data-act="clear-ask" id="clear">清除班表</button></div>
     </aside>
   </main>
   <footer><button id="rev" data-act="changes" aria-label="查看改版內容"></button></footer>
@@ -326,7 +357,7 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api; else r
      plus        工時不足時每診最多可以多排幾人；沒給就用 max - min
      need[d][s]  單一診次指定的人數，沒指定是 null；優先於 base
      we[d]       那天是不是週末（週末班也要平均）；可以不給
-     prefer      排法：{mode: 'full' 整日班為主 | 'short' 盡量避免整日班 | 其他 不偏好, noSplit: 避免早晚班}；沒給就是整日班為主
+     prefer      排法：{mode: 'full' 整日班為主 | 'short' 盡量避免整日班 | 其他 不偏好, noSplit: 盡量避免早晚班}；沒給就是整日班為主
      hours[s]    三診各幾小時
      n           護理師人數
      off[i][d]   休假的診次（位元：1 早、2 午、4 晚）
@@ -360,7 +391,7 @@ function demand(p){
   return {lo, hi};
 }
 
-/* 英數字後面接中文時空一格，例如「護理師 A 休假」 */
+/* 英數字後面接中文時空一格，例如「護理師 1 休假」 */
 const tidy = s => s.replace(/([A-Za-z0-9])(?=[\u4e00-\u9fff])/g, '$1 ');
 
 /* 快速檢查（第 5 步）：一看就排不出來的地方，一次列出全部 */
@@ -423,6 +454,33 @@ function rng(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; l
 /* 最少要上幾天，才能讓差距小於最短的一診 */
 function minDays(p){ const full = Math.min(MAX_DAY, p.hours[0] + p.hours[1] + p.hours[2]); return Math.max(0, Math.ceil((target(p) - shortest(p) + 1e-6) / full)); }
 
+/* 照人數、休假、指定上班，每一天最少要幾個早晚班；早晚班最少時，再看最少幾個整日班、幾個人日。
+   只看單日，不管連續上班與工時，所以是下限，實際可能排不到這麼少。回傳合計，與避不開早晚班的日期。 */
+function leastMix(p){
+  const {lo, hi} = demand(p), W = 1000, out = {split: 0, full: 0, days: 0, on: []};
+  const least = (d, extra) => {   // 已排的早、午、晚人數 → 最小代價（早晚班一個算 W，其他算 1）
+    let at = new Map([[0, 0]]);
+    for(let i = 0; i < p.n; i++){
+      let can = 0; for(let s = 0; s < 3; s++) if(p.open[d][s] && !(p.off[i][d] & 1 << s)) can |= 1 << s;
+      const must = p.on[i][d] & can, next = new Map();
+      for(const [k, v] of at) for(let m = 0; m < 8; m++){
+        if(m & ~can || (m & must) !== must || (m && m !== must && maskHours(p, m) > MAX_DAY)) continue;
+        const a = (k & 15) + (m & 1), b = (k >> 4 & 15) + (m >> 1 & 1), c = (k >> 8) + (m >> 2);
+        if(a > hi[d][0] || b > hi[d][1] || c > hi[d][2]) continue;
+        const key = a | b << 4 | c << 8, w = v + (m === 5 ? W : 0) + extra(m); if(!next.has(key) || w < next.get(key)) next.set(key, w);
+      }
+      at = next;
+    }
+    let best = Infinity; for(const [k, v] of at) if((k & 15) >= lo[d][0] && (k >> 4 & 15) >= lo[d][1] && k >> 8 >= lo[d][2]) best = Math.min(best, v);
+    return best < Infinity ? best : 0;
+  };
+  for(let d = 0; d < p.days; d++){
+    const x = least(d, m => m === 7 ? 1 : 0), y = least(d, m => m ? 1 : 0), k = Math.floor(x / W);
+    out.split += k; out.full += x % W; out.days += y % W; if(k) out.on.push(d);
+  }
+  return out;
+}
+
 function solve(p, opt){
   opt = opt || {};
   const T = target(p), step = shortest(p), {lo, hi} = demand(p), n = p.n, D = p.days;
@@ -453,7 +511,7 @@ function solve(p, opt){
   const goal = own.map(u => Math.min(u, share));
 
   const pf = p.prefer || {mode: 'full'}, FULLISH = pf.mode === 'full', SHORT = pf.mode === 'short', NOSPLIT = !!pf.noSplit, we = p.we || [];
-  const wDays = FULLISH ? 34 : 6, wFull = SHORT ? 40 : 0, wSplit = NOSPLIT ? 40 : 0;
+  const wDays = FULLISH ? 34 : 6, wFull = SHORT ? 40 : 0, wSplit = NOSPLIT ? 170 : 0;   // 早晚班的代價要高過多上幾天班，才不會為了省一天而排
 
   const person = (row, i) => {
     let h = 0, days = 0, ev = 0, bad = 0, run = p.prev[i] || 0, fr = 0, longest = 0, sq = 0, h28 = 0, w1 = 0, w2 = 0, nf = 0, sp = 0, wk = 0;
@@ -466,7 +524,7 @@ function solve(p, opt){
     if(h28 > MAX_CYCLE) bad += (h28 - MAX_CYCLE) / step;
     if(w1 > 12) bad += w1 - 12; if(w2 > 12) bad += w2 - 12; if(w1 + w2 > 20) bad += w1 + w2 - 20;
     const dg = Math.abs(h - goal[i]), far = dg >= step - 1e-9;
-    return {h, days, ev, wk, bad, longest, sq, dg, pref: (FULLISH ? days : SHORT ? nf : 0) + (NOSPLIT ? sp : 0), av: (SHORT ? nf : 0) + (NOSPLIT ? sp : 0), dr: days * wDays + nf * wFull + sp * wSplit, g1: dg < step - 1e-9 ? 0 : dg * dg, c1: far ? dg * 16 + dg * dg * .5 : 0};
+    return {h, days, sp, ev, wk, bad, longest, sq, dg, pref: FULLISH ? days : SHORT ? nf : 0, av: (SHORT ? nf : 0) + (NOSPLIT ? sp : 0), dr: days * wDays + nf * wFull + sp * wSplit, g1: dg < step - 1e-9 ? 0 : dg * dg, c1: far ? dg * 16 + dg * dg * .5 : 0};
   };
   const dayShort = (r, d) => {
     let v = 0;
@@ -482,10 +540,10 @@ function solve(p, opt){
   };
   /* 比較用的分數：依序比，前面分出高下就不看後面 */
   const vec = (r, ps) => {
-    let bad = 0, g1 = 0, days = 0, res = 0, hmax = -1, hmin = 1e9, emax = -1, emin = 1e9, lg = 0, sq = 0, kmax = -1, kmin = 1e9, amax = -1, amin = 1e9;
-    for(const q of ps){ bad += q.bad; g1 += q.g1; days += q.pref; res += q.dg * q.dg; if(q.wk > kmax) kmax = q.wk; if(q.wk < kmin) kmin = q.wk; if(q.av > amax) amax = q.av; if(q.av < amin) amin = q.av; if(q.h > hmax) hmax = q.h; if(q.h < hmin) hmin = q.h; if(q.ev > emax) emax = q.ev; if(q.ev < emin) emin = q.ev; if(q.longest > lg) lg = q.longest; sq += q.sq; }
+    let bad = 0, split = 0, g1 = 0, days = 0, res = 0, hmax = -1, hmin = 1e9, emax = -1, emin = 1e9, lg = 0, sq = 0, kmax = -1, kmin = 1e9, amax = -1, amin = 1e9;
+    for(const q of ps){ bad += q.bad; if(NOSPLIT) split += q.sp; g1 += q.g1; days += q.pref; res += q.dg * q.dg; if(q.wk > kmax) kmax = q.wk; if(q.wk < kmin) kmin = q.wk; if(q.av > amax) amax = q.av; if(q.av < amin) amin = q.av; if(q.h > hmax) hmax = q.h; if(q.h < hmin) hmin = q.h; if(q.ev > emax) emax = q.ev; if(q.ev < emin) emin = q.ev; if(q.longest > lg) lg = q.longest; sq += q.sq; }
     let sh = 0; for(let d = 0; d < D; d++) sh += dayShort(r, d);
-    return [bad * 3 + sh, g1 + Math.max(0, kmax - kmin - 2) * 9, days, res, hmax - hmin, emax - emin + kmax - kmin + (amax - amin) * .5, Math.round(spread(r) * 2) / 2, lg * 100 + sq];
+    return [bad * 3 + sh, split, g1 + Math.max(0, kmax - kmin - 2) * 9, days, res, hmax - hmin, emax - emin + kmax - kmin + (amax - amin) * .5, Math.round(spread(r) * 2) / 2, lg * 100 + sq];
   };
   const less = (a, b) => { for(let k = 0; k < a.length; k++) if(Math.abs(a[k] - b[k]) > 1e-6) return a[k] < b[k]; return false; };
 
@@ -497,7 +555,8 @@ function solve(p, opt){
   let dayFloor = 0, hourFloor = 0; for(let d = 0; d < D; d++){ dayFloor += Math.max(...lo[d]); for(let s = 0; s < 3; s++) hourFloor += lo[d][s] * p.hours[s]; }
   const dayMax = Math.min(MAX_DAY, H[FULL]), reach = goal.reduce((a, g) => a + g, 0) >= T * n - 1e-6;
   const floorDays = Math.max(goal.reduce((a, g) => a + Math.max(0, Math.ceil((g - step + 1e-6) / dayMax)), 0), dayFloor + Math.max(0, Math.ceil((goal.reduce((a, g) => a + g - step + 1e-6, 0) - hourFloor) / dayMax)));
-  const ideal = v => FULLISH && v[0] < 1e-6 && v[1] === 0 && v[2] <= floorDays && (reach ? v[4] === 0 : v[4] < step) && v[5] <= (we.some(Boolean) ? 2 : 1);
+  const mix = NOSPLIT ? leastMix(p) : {split: 0, days: 0}, floorBoth = Math.max(floorDays, mix.days);
+  const ideal = v => FULLISH && v[0] < 1e-6 && v[1] <= mix.split && v[2] === 0 && v[3] <= floorBoth && (reach ? v[5] === 0 : v[5] < step) && v[6] <= (we.some(Boolean) ? 2 : 1);
   const timeUp = () => Date.now() - t0 >= ms || iters >= maxIter;
 
   while(!rounds || !timeUp()){
@@ -538,7 +597,7 @@ function solve(p, opt){
       const nc = cost();
       if(nc <= cur || rand() < Math.exp((cur - nc) / temp)){
         cur = nc;
-        if(temp < 12 || warm){ const v = vec(r, ps); if(!bestV || less(v, bestV)){ if(!bestV || v.slice(0, 6).some((x, q) => Math.abs(x - bestV[q]) > 1e-6)) lastGain = Date.now() - t0; best = r.map(x => x.slice()); bestV = v; } }
+        if(temp < 12 || warm){ const v = vec(r, ps); if(!bestV || less(v, bestV)){ if(!bestV || v.slice(0, 7).some((x, q) => Math.abs(x - bestV[q]) > 1e-6)) lastGain = Date.now() - t0; best = r.map(x => x.slice()); bestV = v; } }
       } else { ch.forEach(([x, y], q) => r[x][y] = old[q]); ps[i] = pi; if(j !== i) ps[j] = pj; sh[d] = sd; if(e !== d) sh[e] = se; }
     }
     const v = vec(r, ps); if(!bestV || less(v, bestV)){ best = r.map(x => x.slice()); bestV = v; }
@@ -663,7 +722,7 @@ function run(p, names, opt){
   return Object.assign({ok: false, stage: 'solve', problems: [], violations: bad, culprits: diagnose(p, opt && opt.diagMs || 4000)}, res);
 }
 
-const api = {tidy, SESS, LAW, bitCount, maskHours, target, demand, precheck, solve, verify, stats, whyNot, gapReason, diagnose, run, minDays};
+const api = {tidy, SESS, LAW, bitCount, maskHours, target, demand, precheck, solve, verify, stats, whyNot, gapReason, diagnose, run, minDays, leastMix};
 if(typeof module !== 'undefined' && module.exports) module.exports = api; else root.Engine = api;
 })(typeof self !== 'undefined' ? self : globalThis);
 </script>
@@ -674,45 +733,49 @@ if(typeof module !== 'undefined' && module.exports) module.exports = api; else r
 const APP_REVISION = '2026-12-23';
 const WEB = !!window.WEB_EDITION;   // 網頁連結版：沙盒裡不能列印，存檔要走平台的下載功能
 const KEY = 'nurse-schedule-v1', E = window.Engine, Cal = window.Cal;
-/* 前 6 色是代號 A 至 F 的預設色，後 6 色供自選；每一色配白字的對比都在 4.5 以上 */
+/* 前 6 色是代號 1 至 6 的預設色，後 6 色供自選；每一色配白字的對比都在 4.5 以上 */
 const COLORS = ['#007D9C', '#A3661A', '#7D4488', '#4C7F35', '#4A62BE', '#C03F6B', '#0B7A66', '#7F6A12', '#A53C80', '#5E55B0', '#8A4B34', '#2C6C9E'];
 const CNAME = ['湖水藍', '琥珀', '葡萄紫', '葉綠', '靛藍', '莓紅', '松石綠', '橄欖黃', '桃紫', '紫藤', '磚褐', '海藍'];
-const VERSION = 3, CHANGES = [
+const VERSION = 4, CHANGES = [
+  [4, '2026-12-23', ['預約休假、指定上班、休診、人數改成專用的大按鈕月曆，點日期是整天，點早、午、晚是單診', '可以儲存本月排班條件，改亂了一鍵還原', '排班設定每一項完成後可以收起來', '可以清除班表，選擇保留條件或重新設定', '輸出的班表附上每個人本月 +/− 時數', '拿掉滑鼠停留的提示與多餘小字，操作方式集中在使用說明', '護理師代號改成 1、2、3', '換班可以用手指操作：按住色帶再拖；沒換成時會說明原因', '「避免早晚班」改成「盡量避免早晚班」：先把早晚班降到最少，再考慮上班天數與工時，避不開的日期會列出來', '點選 5 種工具時，旁邊都會出現操作說明']],
   [3, '2026-12-23', ['每位護理師可以自選代表色，月曆、統計、圖檔會一起換色', '休診的診次一律用深色標示，每週 21 個診次都能單獨開關', '整體改成淺色底，深色只留給休診', '新增使用說明與改版內容']],
   [2, '2026-12-23', ['整個月的班表成為主畫面，排班前設定移到右側', '新增換一種排法、暫存與輸出', '排不出來會說明原因，拖曳換班違反勞基法會先詢問']],
   [1, '2026-12-23', ['第一版：自動排班、工時統計與規則檢查']]];
 const WD = ['日', '一', '二', '三', '四', '五', '六'], SN = ['早', '午', '晚'];
-const TOOLS = [
-  ['swap', '換班', '拖曳色帶可以跟別人交換或搬到別天，點一下則是加班或拿掉'],
-  ['off', '預約休假', '點護理師的欄位標休假，再點一次取消；用滑鼠按住拖曳可以連續標示'],
-  ['on', '指定上班', '點護理師的欄位指定上班，排班時一定會照排'],
-  ['close', '休診', '點日期格切換休診與開診'],
-  ['need', '人數', '先選幾人，再點日期格；選「照設定」恢復成每週固定的人數']];
-// 觸控裝置只能點，說明不提拖曳
-if(matchMedia('(hover:none), (max-width:900px)').matches){ TOOLS[0][2] = '點一下色帶是拿掉，點空格是加班；跟別人交換請在電腦上拖曳'; TOOLS[1][2] = '點護理師的欄位標休假，再點一次取消'; }
+const TOOLS = [['swap', '換班'], ['off', '預約休假'], ['on', '指定上班'], ['close', '休診'], ['need', '人數']];
+/* 點選工具時，工具列旁邊的一行說明：五個都要有 */
+const HINTS = {swap: () => `${touchOnly ? '按住色帶再拖' : '拖曳色帶'}可以換班；點色帶是拿掉班，點空白處是加班`, off: () => '先選護理師；點日期休整天，點早、午、晚休一診，再點一次取消', on: () => '先選護理師；點日期上整天，點早、午、晚上一診，再點一次取消',
+  close: () => '點日期整天休診，點早、午、晚休一診，再點一次恢復開診', need: () => '按 − 與 ＋ 調整那一診要幾個人，按「還原」恢復'};
+const touchOnly = matchMedia('(hover:none), (max-width:900px)').matches, narrow = () => matchMedia('(max-width:900px)').matches;
 const $ = s => document.querySelector(s), clone = x => JSON.parse(JSON.stringify(x));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const pad = n => String(n).padStart(2, '0'), keyOf = (y, m) => y + '-' + pad(m);
 const signed = n => { n = Math.round(n * 100) / 100; return n > 0 ? '+' + n : n < 0 ? '−' + -n : '±0'; };
 
 /* ───── 資料 ───── */
-const LETTER = 'ABCDEF', codeName = n => '護理師 ' + LETTER[n.color % 6];
+const codeNo = n => n.color % 6 + 1, codeName = n => '護理師 ' + codeNo(n);
 /* 預設：週一至週五早午晚、週六早上開診，每診 2 人，以整日班為主。week 與 wneed 的第一層是星期（0 是週日） */
 const DEF = () => ({min: 2, plus: 0, mode: 'full', noSplit: false, week: [0, 1, 2, 3, 4, 5, 6].map(w => [w > 0, w > 0 && w < 6, w > 0 && w < 6]), wneed: [0, 1, 2, 3, 4, 5, 6].map(() => [null, null, null])});
-const fresh = () => ({v: 1, saves: {}, settings: {...DEF(), times: [['08:00', '12:00'], ['14:30', '17:30'], ['18:00', '21:00']]},
-  nurses: ['護理師 A', '護理師 B', '護理師 C'].map((name, i) => ({id: 'n' + (i + 1), name, color: i, from: '', to: ''})), months: {}, ledger: [], cal: {}});
+const fresh = () => ({v: 1, saves: {}, conds: {}, settings: {...DEF(), times: [['08:00', '12:00'], ['14:30', '17:30'], ['18:00', '21:00']]},
+  nurses: ['護理師 1', '護理師 2', '護理師 3'].map((name, i) => ({id: 'n' + (i + 1), name, color: i, from: '', to: ''})), months: {}, ledger: [], cal: {}});
 let state = load(), undo = [], redo = [];
-const ui = Object.assign({view: 'month', tool: 'swap', scope: 'day', need: 3, focus: null, busy: null, report: null}, startMonth());
+const ui = Object.assign({view: 'month', tool: 'swap', scope: 'day', who: null, focus: null, busy: null, report: null}, startMonth());
 
 function valid(s){ return s && s.v === 1 && Array.isArray(s.nurses) && s.nurses.length && s.nurses.every(n => n && typeof n.id === 'string' && /^\w+$/.test(n.id) && typeof n.name === 'string' && (n.tint == null || /^#[0-9a-f]{6}$/i.test(n.tint))) && s.settings && Array.isArray(s.settings.times) && s.settings.times.length === 3 && s.months && typeof s.months === 'object' && Array.isArray(s.ledger); }
-/* 第一版的資料沒有每週開診表與排法，補上預設值 */
-function upgrade(s){ s = Object.assign({cal: {}, saves: {}}, s); s.settings = Object.assign(DEF(), s.settings); return s; }
+/* 第一版的資料沒有每週開診表與排法，補上預設值；第 3 版以前的代號是 A 至 F，換成 1 至 6 */
+function upgrade(s){
+  s = Object.assign({cal: {}, saves: {}, conds: {}}, s); s.settings = Object.assign(DEF(), s.settings);
+  const no = x => 'ABCDEF'.indexOf(x) + 1;
+  for(const n of s.nurses) n.name = n.name.replace(/^護理師 ([A-F])$/, (_, x) => '護理師 ' + no(x));
+  for(const list of Object.values(s.saves)) for(const q of list) if(typeof q.sum === 'string') q.sum = q.sum.replace(/(^|[，、])([A-F])(?= [+−±])/g, (_, a, x) => a + no(x) + ' 號');
+  return s;
+}
 function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if(valid(s)) return upgrade(s); } catch(e){} return fresh(); }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch(e){ toast('存不進這台電腦的瀏覽器，請到「其他設定」匯出備份'); return false; } }
 function startMonth(){ const t = new Date(), d = new Date(t.getFullYear(), t.getMonth() + (t.getDate() >= 15 ? 1 : 0), 1); return {y: d.getFullYear(), m: d.getMonth() + 1}; }
 /* 所有會改資料的動作都走這裡，才能復原 */
 function change(fn){ const before = JSON.stringify(state); fn(); if(JSON.stringify(state) === before) return false; undo.push(before); if(undo.length > 60) undo.shift(); redo = []; save(); render(); return true; }
-function travel(a, b){ if(!a.length || ui.busy) return; b.push(JSON.stringify(state)); const kept = state.saves; state = JSON.parse(a.pop()); state.saves = kept; ui.report = null; hideToast(); save(); render(); }
+function travel(a, b){ if(!a.length || ui.busy) return; b.push(JSON.stringify(state)); const {saves, conds} = state; state = Object.assign(JSON.parse(a.pop()), {saves, conds}); ui.report = null; hideToast(); save(); render(); }
 
 const hoursOf = times => times.map(([a, b]) => { const f = t => { const [h, m] = t.split(':').map(Number); return h + m / 60; }; return Math.round((f(b) - f(a)) * 100) / 100; });
 const curKey = () => keyOf(ui.y, ui.m);
@@ -772,6 +835,7 @@ const touched = md => { if(md.roster) md.state = 'stale'; };
 
 /* ───── 畫班表 ───── */
 const bare = n => n.replace(/^護理師\s*/, '') || n;
+const call = n => bare(n).replace(/^\d$/, '$& 號');   // 寫進句子時用，單獨一個數字看不出是人
 const short = n => /^[\u4e00-\u9fff]{3}$/.test(n) ? n.slice(1) : n.replace(/^護理師\s*/, '').slice(0, 3);
 function problemsMap(c){
   const list = c.roster ? E.verify(c.p, c.roster, c.names) : [], err = new Set(), cnt = new Set();
@@ -798,7 +862,7 @@ function colHTML(c, d, i, pm, named){
   const om = openMask(c, d), lv = off & om & ~mask;
   if(mask && named) h += label(mask, '', c.nurses[i].name);
   if(lv) h += label(lv, 'lv', '休');
-  if(named && !mask && !lv && om && (!c.roster || ui.tool === 'off' || ui.tool === 'on')) h += label(om, 'idle', c.nurses[i].name);
+  if(named && !mask && !lv && om && !c.roster) h += label(om, 'idle', c.nurses[i].name);
   return `<div class="col${ui.focus && ui.focus !== c.nurses[i].id ? ' dim' : ''}" data-d="${d}" data-i="${i}" style="--c:${tint(c.nurses[i])}">${h}</div>`;
 }
 function countInfo(c, d, s, pm){
@@ -820,7 +884,7 @@ function monthHTML(c, pm){
     for(let x = 0; x < 7; x++){
       const d = w * 7 + x - first;
       if(d < 0 || d >= c.p.days){ h += '<div class="day out"></div>'; continue; }
-      const om = openMask(c, d), note = dayNote(c, d);
+      const om = openMask(c, d), note = dayNote(c, d).replace('另外調整', '');
       h += `<div class="day${om ? '' : ' shut'}" data-d="${d}" id="d${d}"><button class="dh" data-act="day" data-d="${d}" aria-label="編輯 ${dayName(c, d)}"><b>${d + 1}</b><i class="mw">${WD[(x + 1) % 7]}</i><span>${esc(note)}</span></button><div class="bands">${om ? closedHTML(c, d) : ''}`
         + c.nurses.map((_, i) => colHTML(c, d, i, pm, true)).join('')
         + `<div class="cnt">${[0, 1, 2].map(s => { const q = countInfo(c, d, s, pm); return `<div data-d="${d}" data-s="${s}" class="${q.bad ? 'bad' : q.req ? 'req' : ''}" style="flex-grow:${c.p.hours[s]}">${q.text}</div>`; }).join('')}</div></div></div>`;
@@ -836,6 +900,37 @@ function personHTML(c, pm){
   for(let s = 0; s < 3; s++) h += `<div class="lab">${SN[s]}診人數</div>` + days.map(d => { const q = countInfo(c, d, s, pm); return `<div class="cn${shut(d)}${q.open ? '' : ' x'} ${q.bad ? 'bad' : q.req ? 'req' : ''}" data-d="${d}" data-s="${s}">${q.text}</div>`; }).join('');
   return h + '</div>';
 }
+
+/* ───── 編輯月曆：預約休假、指定上班、休診、人數共用。每天一個整天按鈕，加上早、午、晚三個按鈕 ───── */
+const editing = () => ui.tool !== 'swap', marking = () => ui.tool === 'off' || ui.tool === 'on';
+const whoAt = c => Math.max(0, c.cfg.ids.indexOf(ui.who));
+const loOf = (c, d, s) => c.p.need[d][s] == null ? c.p.base[d][s] : c.p.need[d][s];
+const freeOf = (c, d, s) => c.p.off.filter(o => !(o[d] >> s & 1)).length;
+const thin = (c, d, s) => c.p.open[d][s] && freeOf(c, d, s) < loOf(c, d, s);   // 可以上班的人不夠
+function editHTML(c){
+  const first = (new Date(c.y, c.m - 1, 1).getDay() + 6) % 7, me = whoAt(c), k = ui.tool;
+  let h = `<div class="cal ed" style="--c:${tint(c.nurses[me])}">` + [1, 2, 3, 4, 5, 6, 0].map(w => marking() ? `<button class="wd" id="wd${w}" data-act="week" data-w="${w}" aria-label="每週${WD[w]}一次標示">${WD[w]}</button>` : `<div class="wd">${WD[w]}</div>`).join('');
+  for(let x = 0; x < Math.ceil((first + c.p.days) / 7) * 7; x++){
+    const d = x - first; if(d < 0 || d >= c.p.days){ h += '<div class="day out"></div>'; continue; }
+    const om = openMask(c, d), name = c.cal.days[d].name, head = `<b>${d + 1}</b><i class="mw">${WD[(x + 1) % 7]}</i><span>${esc(name || '')}</span>`;
+    h += `<div class="day${om ? '' : ' shut'}" data-d="${d}" id="d${d}">` + (k === 'need' ? `<div class="dh">${head}${c.md.need && c.md.need[d + 1] ? `<button class="back" data-act="need-back" data-d="${d}">還原</button>` : ''}</div>`
+      : `<button class="dh" id="e${d}" data-cell data-d="${d}" aria-label="${dayName(c, d)}整天" aria-pressed="${(k === 'close' || om > 0) && isOn(c, {d, i: me, bits: 7})}">${head}</button>`) + '<div class="cells">';
+    for(let s = 0; s < 3; s++){
+      const o = c.p.open[d][s], bad = thin(c, d, s) ? ' thin' : '', at = `${dayName(c, d)}${SN[s]}診`;
+      if(k === 'need'){
+        const v = loOf(c, d, s);
+        h += o ? `<div class="cell num${c.p.need[d][s] == null ? '' : ' set'}${bad}"><i>${SN[s]}</i><button id="m${d}-${s}" data-act="step" data-x="-1" data-d="${d}" data-s="${s}" aria-label="${at}減 1 人" ${v <= 1 ? 'disabled' : ''}>−</button><b>${v}</b><button id="p${d}-${s}" data-act="step" data-x="1" data-d="${d}" data-s="${s}" aria-label="${at}加 1 人" ${v >= c.p.n ? 'disabled' : ''}>＋</button></div>` : `<div class="cell no"><i>${SN[s]}</i></div>`;
+        continue;
+      }
+      const on = k === 'close' ? !o : o && isOn(c, {d, i: me, bits: 1 << s}), other = k === 'off' ? 'on' : 'off', also = marking() && o && c.p[other][me][d] >> s & 1;
+      const text = k === 'close' ? (o ? '' : '休診') : on ? (k === 'off' ? '休假' : '上班') : also ? (k === 'off' ? '指定上班' : '休假') : '';
+      h += `<button class="cell${k === 'close' ? (o ? ' yes' : ' no') : !o ? ' no' : on ? ' ' + k : also ? ' also' : ''}${bad}" id="e${d}-${s}" data-cell data-d="${d}" data-s="${s}" aria-label="${at}" aria-pressed="${!!on}"><i>${SN[s]}</i><b>${text}</b>${k === 'off' && o ? `<span>${c.nurses.map((n, j) => j !== me && c.p.off[j][d] >> s & 1 ? `<u style="--c:${tint(n)}"></u>` : '').join('')}</span>` : ''}</button>`;
+    }
+    h += '</div></div>';
+  }
+  return h + '</div>';
+}
+const boardHTML = (c, pm) => ui.view !== 'month' ? personHTML(c, pm) : editing() ? editHTML(c) : monthHTML(c, pm);
 
 /* ───── 右側 ───── */
 const ICON = {ok: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#2C6B45"/><path d="m5.5 10.5 3 3 6-7" fill="none" stroke="#fff" stroke-width="2"/></svg>',
@@ -857,51 +952,101 @@ function mixOf(c){
     let best = 1e9; for(let x = 0; x < 8; x++) best = Math.min(best, (bad.includes(x) ? 1 : 0) + least(m - 1, a - (x & 1), b - (x >> 1 & 1), e - (x >> 2))); return memo[k] = best;
   };
   let floor = 0; if(bad.length) for(let d = 0; d < c.p.days; d++){ const q = least(c.p.n, ...[0, 1, 2].map(s => c.p.open[d][s] ? c.p.need[d][s] == null ? c.p.base[d][s] : c.p.need[d][s] : 0)); if(q < 1e9) floor += q; }
-  return {full: count(7), split: count(5), floor, what: bad.map(x => x === 7 ? '整日班' : '早晚班').join('或')};
+  const must = c.cfg.noSplit ? E.leastMix(c.p) : null;   // 有選「盡量避免早晚班」：早晚班優先，算進休假與指定上班
+  return {full: count(7), split: count(5), must, floor, what: bad.map(x => x === 7 ? '整日班' : '早晚班').join('或')};
 }
 
 /* ───── 排班前設定 ───── */
-const WEEK = [1, 2, 3, 4, 5, 6, 0];
+const WEEK = [1, 2, 3, 4, 5, 6, 0], CHECK = '<svg viewBox="0 0 20 20"><path d="m5 10.5 3.5 3.5L15 6.5"/></svg>';
+/* 每個月各自記得哪幾項已經完成並收起來 */
+let folds = {}; try { folds = JSON.parse(localStorage.getItem(KEY + '-fold')) || {}; } catch(e){}
+const foldOf = () => folds[curKey()] || [];
+function setFold(list){ folds[curKey()] = list; try { localStorage.setItem(KEY + '-fold', JSON.stringify(folds)); } catch(e){} render(); }
+function toggleFold(k){ const f = foldOf(); setFold(f.includes(k) ? f.filter(x => x !== k) : f.concat(k)); const el = $('#fold' + k); if(el){ el.focus({preventScroll: true}); el.scrollIntoView({block: 'nearest'}); } }
+/* 收起來以後顯示的一行摘要 */
+function brief(c){
+  const g = c.cfg, runs = [], days = o => Object.keys(o || {}).length;
+  for(const w of WEEK){ const t = SN.filter((_, s) => g.week[w][s]).join(''), l = runs[runs.length - 1]; if(l && l.t === t && t) l.z = w; else runs.push({a: w, z: w, t}); }
+  const open = runs.filter(r => r.t).map(r => `週${WD[r.a]}${r.z === r.a ? '' : '至週' + WD[r.z]}${r.t}`).join('、') || '全部休診', more = days(c.md.open), some = days(c.md.need) || g.wneed.flat().some(Boolean);
+  const marks = c.nurses.map(n => { const a = days((c.md.off || {})[n.id]), b = days((c.md.on || {})[n.id]); return a || b ? `${call(n.name)} ${[a ? `休 ${a} 天` : '', b ? `指定 ${b} 天` : ''].filter(Boolean).join('、')}` : ''; }).filter(Boolean).join('；');
+  return [open + (more ? `，單日調整 ${more} 天` : ''), `${c.p.n} 位：${c.names.map(call).join('、')}`, `每診 ${g.min} 人${some ? '，部分診次不同' : ''}`, marks || '沒有預約', [g.mode === 'full' ? '整日班為主' : g.mode === 'short' ? '盡量避免整日班' : '', g.noSplit ? '盡量避免早晚班' : '', g.plus ? '不足時多排 1 人' : ''].filter(Boolean).join('、') || '不指定'];
+}
 function setupHTML(c){
-  const g = c.cfg, md = c.md, n = c.p.n, sec = (k, t, body) => `<section class="step"><h2><b>${k}</b>${t}</h2>${body}</section>`;
-  const head = f => `<tr><td></td>${WEEK.map(f).join('')}</tr>`;
+  const g = c.cfg, md = c.md, n = c.p.n, f = foldOf(), sums = brief(c), cond = condState(c);
+  const sec = (k, t, body) => { const shut = f.includes(k); return `<section class="step${shut ? ' folded' : ''}"><h2><button id="fold${k}" data-act="fold" data-x="${k}" aria-expanded="${!shut}"><b>${shut ? CHECK : k}</b><span>${t}${shut ? `<small>${esc(E.tidy(sums[k - 1]))}</small>` : ''}</span><svg class="arr" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button></h2>${shut ? '' : body + `<div class="end"><button class="btn" data-act="fold" data-x="${k}">完成</button></div>`}</section>`; };
+  const head = fn => `<tr><td></td>${WEEK.map(fn).join('')}</tr>`;
   const opened = Object.keys(md.open || {}).length, needed = Object.keys(md.need || {}).length;
-  const list = id => { const o = (md.off || {})[id] || {}, on = (md.on || {})[id] || {}, f = (q, t) => Object.keys(q).map(Number).sort((a, b) => a - b).map(d => { const bits = q[d], all = openMask(c, d - 1); return `${d} 日${(bits & all) === all ? '' : SN.filter((_, s) => bits >> s & 1).join('') + '診'}${t}`; }); return f(o, '').concat(f(on, '指定上班')).join('、') || '沒有預約'; };
-  const box = (k, on, t, sub) => `<label class="opt" for="pf-${k}"><input type="checkbox" id="pf-${k}" data-pref="${k}" ${on ? 'checked' : ''}><span>${t}<small>${sub}</small></span></label>`;
-  return sec(1, '開診時段', `<table class="wk">${head(w => `<th><button data-act="wkday" data-w="${w}" title="週${WD[w]}整天切換">${WD[w]}</button></th>`)}${[0, 1, 2].map(s => `<tr><th>${SN[s]}</th>${WEEK.map(w => `<td><button id="wk${w}${s}" data-act="wk" data-w="${w}" data-s="${s}" aria-pressed="${g.week[w][s]}" aria-label="週${WD[w]}${SN[s]}診">${g.week[w][s] ? '開' : '休'}</button></td>`).join('')}</tr>`).join('')}</table>
-      <p>每一格都可以單獨開關，點星期是整天切換，深色是休診。國定假日預設休診。${opened ? `本月另外調整 ${opened} 天。` : ''}</p><div class="row"><button class="btn" data-act="pick-close">到月曆調整單日</button>${opened ? '<button class="btn" data-act="open-reset">全部還原</button>' : ''}</div>`)
+  const list = id => {   // 整天的併在一起，單診的分開寫
+    const say = (q, t) => { const all = [], part = []; for(const d of Object.keys(q || {}).map(Number).sort((a, b) => a - b)){ const om = openMask(c, d - 1); if((q[d] & om) === om) all.push(d); else part.push(`${d} 日${SN.filter((_, s) => q[d] >> s & 1).join('')}診`); } const x = (all.length ? [all.join('、') + ' 日'] : []).concat(part).join('、'); return x && t + x; };
+    return [say((md.off || {})[id], '休 '), say((md.on || {})[id], '指定上班 ')].filter(Boolean).join('；');
+  };
+  const box = (k, on, t) => `<label class="opt" for="pf-${k}"><input type="checkbox" id="pf-${k}" data-pref="${k}" ${on ? 'checked' : ''}><span>${t}</span></label>`;
+  const lack = []; for(let d = 0; d < c.p.days; d++) for(let s = 0; s < 3; s++) if(thin(c, d, s)) lack.push({d, s, msg: `少 ${loOf(c, d, s) - freeOf(c, d, s)} 人`});
+  const lacks = groupList(lack);
+  return `<div class="cond"><span>${!cond ? '本月條件還沒儲存' : cond.same ? '本月條件已儲存' : '條件改過，還沒儲存'}</span>${cond && !cond.same ? '<button class="btn" data-act="cond-back">還原</button>' : ''}<button class="btn" data-act="fold-all">${f.length === 5 ? '全部展開' : '全部收起'}</button></div>`
+    + (lacks.length ? `<div class="chk bad"><h2>${ICON.bad}<span>可以上班的人不夠</span></h2><ul>${lacks.slice(0, 6).map(q => `<li>${goto(c, q)} ${q.msg}</li>`).join('')}${lacks.length > 6 ? `<li>還有 ${lacks.length - 6} 項</li>` : ''}</ul></div>` : '')
+    + sec(1, '開診時段', `<table class="wk">${head(w => `<th><button id="wkd${w}" data-act="wkday" data-w="${w}" aria-label="週${WD[w]}整天切換">${WD[w]}</button></th>`)}${[0, 1, 2].map(s => `<tr><th>${SN[s]}</th>${WEEK.map(w => `<td><button id="wk${w}${s}" data-act="wk" data-w="${w}" data-s="${s}" aria-pressed="${g.week[w][s]}" aria-label="週${WD[w]}${SN[s]}診">${g.week[w][s] ? '開' : '休'}</button></td>`).join('')}</tr>`).join('')}</table>
+      <div class="row"><button class="btn" data-act="pick" data-x="close">單日休診</button>${opened ? `<button class="btn" data-act="open-reset">還原 ${opened} 天調整</button>` : ''}</div>`)
     + sec(2, '護理師', `<div class="row"><span>共幾位</span><div class="switch">${[2, 3, 4, 5, 6].map(x => `<button data-act="count" data-x="${x}" aria-pressed="${x === n}">${x}</button>`).join('')}</div></div>
-      ${c.nurses.map(q => `<div class="row nn" style="--c:${tint(q)}"><button class="sw" data-act="color" data-id="${q.id}" aria-label="選代號 ${LETTER[q.color % 6]} 的代表色" title="選代表色"></button><label for="nm-${q.id}">代號 ${LETTER[q.color % 6]}</label><input id="nm-${q.id}" data-name="${q.id}" type="text" maxlength="10" autocomplete="off" value="${q.name === codeName(q) ? '' : esc(q.name)}">${n > 2 ? `<button class="ic" data-act="nurse-del" data-id="${q.id}" aria-label="移除代號 ${LETTER[q.color % 6]}" title="移除"><svg viewBox="0 0 20 20"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></svg></button>` : ''}</div>`).join('')}<p>點色塊可以換代表色。填了姓名，班表就會印姓名。</p>`)
+      ${c.nurses.map(q => `<div class="row nn" style="--c:${tint(q)}"><button class="sw" data-act="color" data-id="${q.id}" aria-label="選代號 ${codeNo(q)} 的代表色" title="選代表色"></button><label for="nm-${q.id}">代號 ${codeNo(q)}</label><input id="nm-${q.id}" data-name="${q.id}" type="text" maxlength="10" autocomplete="off" value="${q.name === codeName(q) ? '' : esc(q.name)}">${n > 2 ? `<button class="ic" data-act="nurse-del" data-id="${q.id}" aria-label="移除代號 ${codeNo(q)}" title="移除"><svg viewBox="0 0 20 20"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></svg></button>` : ''}</div>`).join('')}`)
     + sec(3, '每診上班人數', `<div class="row"><label for="allmin">全部門診</label><select id="allmin" data-cfg="min">${c.nurses.map((_, i) => `<option value="${i + 1}" ${g.min === i + 1 ? 'selected' : ''}>${i + 1} 人</option>`).join('')}${g.min > n ? `<option value="${g.min}" selected>${g.min} 人</option>` : ''}</select></div>
       <table class="wk">${head(w => `<th>${WD[w]}</th>`)}${[0, 1, 2].map(s => `<tr><th>${SN[s]}</th>${WEEK.map(w => { const v = g.wneed[w][s] || g.min; return `<td>${g.week[w][s] ? `<select id="wn${w}${s}" data-cfg="wneed" data-w="${w}" data-s="${s}" class="${v !== g.min ? 'req' : ''}" aria-label="週${WD[w]}${SN[s]}診人數">${[...Array(Math.max(n, v)).keys()].map(i => `<option ${v === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>` : '<i>休</i>'}</td>`; }).join('')}</tr>`).join('')}</table>
-      ${needed ? `<p>本月另外指定 ${needed} 天。</p>` : ''}<div class="row"><button class="btn" data-act="pick-need">到月曆調整單日</button>${needed ? '<button class="btn" data-act="need-reset">全部還原</button>' : ''}</div>`)
-    + sec(4, '預約不上班', `<p>選護理師，再點月曆上的日期。</p><div class="row"><div class="switch"><button data-scope="day">整天</button><button data-scope="one">單診</button></div></div>${c.nurses.map(q => `<button class="who-off" data-act="pick-off" data-id="${q.id}" aria-pressed="${ui.tool === 'off' && ui.focus === q.id}" style="--c:${tint(q)}"><i class="dot"></i><b data-nm="${q.id}">${esc(q.name)}</b><span>${list(q.id)}</span></button>`).join('')}`)
-    + sec(5, '排法', box('full', g.mode === 'full', '整日班為主', '早午晚同一人上完，上班天數最少') + box('short', g.mode === 'short', '盡量避免整日班', '一天最多上兩診') + box('split', g.noSplit, '避免早晚班', '不排中間空一個午診的班') + box('plus', g.plus > 0, '時數不足時多排 1 人', '補足每人工時，有些診次會多 1 人'));
+      <div class="row"><button class="btn" data-act="pick" data-x="need">單日調整人數</button>${needed ? `<button class="btn" data-act="need-reset">還原 ${needed} 天調整</button>` : ''}</div>`)
+    + sec(4, '預約休假與指定上班', c.nurses.map(q => { const t = list(q.id); return `<div class="book" style="--c:${tint(q)}"><div><b data-nm="${q.id}">${esc(q.name)}</b>${t ? `<span>${esc(t)}</span>` : ''}</div>${[['off', '休假'], ['on', '指定']].map(([k, w]) => `<button class="btn" data-act="pick" data-x="${k}" data-id="${q.id}" aria-label="${esc(q.name)}${k === 'off' ? '預約休假' : '指定上班'}" aria-pressed="${ui.tool === k && c.cfg.ids[whoAt(c)] === q.id}">${w}</button>`).join('')}</div>`; }).join(''))
+    + sec(5, '排法', box('full', g.mode === 'full', '整日班為主') + box('short', g.mode === 'short', '盡量避免整日班') + box('split', g.noSplit, '盡量避免早晚班') + box('plus', g.plus > 0, '時數不足時多排 1 人'));
 }
+
+/* ───── 儲存本月排班條件：開診、人數、預約、排法都記著，不受復原影響 ───── */
+function condData(c){
+  const pack = o => { const r = {}; for(const k of Object.keys(o || {}).sort((a, b) => a.localeCompare(b, 'en', {numeric: true}))){ const v = o[k], x = v && typeof v === 'object' && !Array.isArray(v) ? pack(v) : v; if(x == null || typeof x === 'object' && !Object.keys(x).length) continue; r[k] = x; } return r; };
+  const cfg = {}; for(const k of ['min', 'plus', 'mode', 'noSplit', 'week', 'wneed', 'times', 'ids']) cfg[k] = c.cfg[k];
+  return clone({cfg, open: pack(c.md.open), need: pack(c.md.need), off: pack(c.md.off), on: pack(c.md.on), std: c.md.std == null ? null : c.md.std});
+}
+function condState(c){ const q = state.conds[c.k]; return q && {at: q.at, same: JSON.stringify(q.data) === JSON.stringify(condData(c))}; }
+const nowText = () => { const t = new Date(); return `${t.getMonth() + 1} 月 ${t.getDate()} 日 ${pad(t.getHours())}:${pad(t.getMinutes())}`; };
+function condSave(){ const c = ctx(); state.conds[c.k] = {at: nowText(), data: condData(c)}; if(save()) toast(`已儲存 ${c.m} 月的排班條件`); render(); }
+function condBack(){
+  const c = ctx(), q = clone(state.conds[c.k].data), ids = q.cfg.ids.filter(id => state.nurses.some(n => n.id === id)); q.cfg.ids = ids.length ? ids : c.cfg.ids;
+  configure(q.cfg, md => { for(const k of ['cfg', 'open', 'need', 'off', 'on', 'std']) if(q[k] == null) delete md[k]; else md[k] = q[k]; });   // 走 configure，之後還沒排的月份才會一起回來
+  toast('已還原成儲存的條件', true);
+}
+
+/* ───── 清除班表 ───── */
+function clearDlg(){
+  const c = ctx(); if(!c.roster) return;
+  openDlg(`<h2>清除 ${c.y} 年 ${c.m} 月的班表</h2><div class="pick2"><button class="btn main" data-act="clear" data-x="keep">保留排班條件</button><button class="btn" data-act="clear" data-x="reset">重新設定排班條件</button></div><div class="act"><button class="btn" data-act="close">取消</button></div>`);
+}
+function clearRoster(reset){
+  const k = curKey(), wipe = md => { delete md.roster; delete md.state; if(reset) for(const q of ['open', 'need', 'off', 'on', 'std']) delete md[q]; };
+  dlg.close(); ui.report = null; ui.tried = null; ui.side = 'setup'; ui.tool = 'swap'; if(reset) setFold([]);
+  if(reset) configure(DEF(), wipe); else change(() => wipe(editMonth(k)));
+  toast(reset ? '班表與排班條件都清除了' : '班表已清除，排班條件還在', true);
+}
+
 function sideHTML(c, pm){
   const T = E.target(c.p), max = Math.max(T, ...(c.stats || []).map(s => s.hours)) * 1.08 || 1; let h = '';
+  const whys = c.nurses.map((_, i) => c.roster ? E.gapReason(c.p, c.roster, i) : ''), common = whys[0] && whys.every(x => x === whys[0]) ? whys[0] : '';
   c.nurses.forEach((n, i) => {
-    const s = c.stats && c.stats[i], bal = balance(n.id, c.k), why = c.roster ? E.gapReason(c.p, c.roster, i) : '';
-    h += `<div class="nurse${ui.focus === n.id ? ' on' : ''}" style="--c:${tint(n)}"><header><button class="name" data-act="focus" data-id="${n.id}" aria-pressed="${ui.focus === n.id}" title="只看這個人的班">${esc(n.name)}</button>`
-      + (s ? `<span class="bal">當月 <b class="${s.diff < 0 ? 'neg' : ''}">${signed(s.diff)}</b></span>` : '')
-      + `<button class="bal" data-act="ledger" data-id="${n.id}" title="調整或歸零累計時數">累計 <b class="${bal < 0 ? 'neg' : ''}">${signed(bal)}</b></button></header>`
+    const s = c.stats && c.stats[i], bal = balance(n.id, c.k), why = common ? '' : whys[i];
+    h += `<div class="nurse${ui.focus === n.id ? ' on' : ''}" style="--c:${tint(n)}"><header><button class="name" id="nf-${n.id}" data-act="focus" data-id="${n.id}" aria-pressed="${ui.focus === n.id}">${esc(n.name)}</button>`
+      + (s ? `<span class="bal">本月 <b class="${s.diff < 0 ? 'neg' : ''}">${signed(s.diff)}</b></span>` : '')
+      + `<button class="bal" data-act="ledger" data-id="${n.id}">累計 <b class="${bal < 0 ? 'neg' : ''}">${signed(bal)}</b></button></header>`
       + (s ? `<div class="bar"><i style="width:${s.hours / max * 100}%"></i><u style="left:${T / max * 100}%"></u></div><div class="barx"><span>${s.hours} 小時</span><span>標準 ${T} 小時</span></div>
         <div class="st"><div><b>${s.days}</b>上班天數</div><div><b>${s.offOpen}</b>平日休</div><div><b>${s.evenings}</b>晚診</div><div><b class="${s.streak > 6 ? 'bad-t' : ''}">${s.streak}</b>最長連上</div></div>` : '')
-      + (why ? `<p class="why">差 ${signed(s.diff)} 小時的原因：${esc(why)}</p>` : '') + '</div>';
+      + (why ? `<p class="why">${esc(E.tidy(why))}</p>` : '') + '</div>';
   });
   const list = [], rep = ui.report && ui.report.k === c.k ? ui.report : null;
   const li = (a, b, f) => list.push(`<li>${a} ${esc(E.tidy(b))}${f ? `<small>${f}</small>` : ''}</li>`);
   let title, note = '', icon = 'ok';
   if(rep && rep.problems.length){
-    icon = 'bad'; const g = groupList(rep.problems); title = `有 ${g.length} 個地方排不出來`; note = '班表沒有更動。先調整下面這些設定，再按「開始排班」。';
+    icon = 'bad'; const g = groupList(rep.problems); title = `有 ${g.length} 個地方排不出來`;
     g.forEach(q => li(goto(c, q), q.msg, esc(q.fix || '')));
-  } else if(!c.roster){ icon = 'info'; title = '這個月還沒排班'; note = '到「排班設定」確認開診時段、人數與預約休假，再按「開始排班」。'; }
+  } else if(!c.roster){ icon = 'info'; title = '這個月還沒排班'; }
   else if(pm.list.length){
     const g = groupList(pm.list), old = c.md.state === 'stale';
     icon = old ? 'info' : 'bad'; const law = g.filter(q => E.LAW.includes(q.rule)).length;
-    title = old ? '設定改過，班表還沒重排' : law ? `${law} 個地方違反勞基法${g.length > law ? `，${g.length - law} 個地方和設定不同` : ''}` : `${g.length} 個地方和設定不同`;
-    if(old) note = '按「開始排班」會照新的設定重排。目前的班表和設定有這些衝突：';
-    if(rep && rep.failed) note = '在時間內找不到符合全部規則的排法，這是缺口最少的一份。';
+    title = old ? '條件改過，班表還沒重排' : law ? `${law} 個地方違反勞基法${g.length > law ? `，${g.length - law} 個地方和條件不同` : ''}` : `${g.length} 個地方和條件不同`;
+    if(rep && rep.failed) note = '找不到符合全部規則的排法，這是缺口最少的一份。';
     g.slice(0, 12).forEach(q => {
       let f = '';
       if(q.lack) f = c.nurses.map((n, i) => { const w = E.whyNot(c.p, c.roster, i, q.d, q.s); return w === '已經在班' ? '' : `${esc(n.name)}：${esc(w || '可以加這一診')}`; }).filter(Boolean).join('<br>');
@@ -912,22 +1057,15 @@ function sideHTML(c, pm){
       const T2 = {off: q => `${c.names[q.i]}的休假`, on: q => `${c.names[q.i]}的指定上班`, need: () => '指定人數'};
       list.push('<li><b>拿掉下面任何一個，就排得出來</b></li>'); rep.culprits.slice(0, 8).forEach(q => li(goto(c, q), T2[q.kind](q)));
     }
-  } else {
-    title = '符合全部規則';
-    note = c.md.state === 'ideal' ? '工時、上班天數、晚診次數都已排到最平均。' : c.md.state === 'found' ? '這是時間內找到的最好排法，不滿意可以按「換一種排法」。' : '班表手動改過，已重新檢查。';
-  }
-  const tidyNotes = [];
-  if(c.roster && c.md.state === 'stale' && !pm.list.length) tidyNotes.push(['設定改過，班表還沒重排', '按「開始排班」會照新的設定重排。手動換過的班想留下，先標「指定上班」。']);
-  c.cal.days.forEach((q, d) => { if(q.off && q.name && !q.weekend && openMask(c, d)) tidyNotes.push([`${dayName(c, d)}${q.name}有開診`, '國定假日上班要另外加給工資。']); });
-  if(!c.cal.known) tidyNotes.push([`還沒有 ${c.y} 年的政府辦公日曆`, '目前以週一至週五計算。國定假日請自己標休診，標準上班天數到「其他設定」修改。']);
-  if(c.roster && !c.prevKnown) tidyNotes.push(['上個月沒有班表', '1 日之前的連續上班天數以 0 天計算。']);
-  if(c.roster){ const q = mixOf(c); note += `整日班 ${q.full} 個，早晚班 ${q.split} 個。`; if(q.floor) note += `照目前的人數，至少會有 ${q.floor} 個${q.what}。`; }
-  const verdict = `<div class="chk${icon === 'bad' ? ' bad' : ''}"><h2>${ICON[icon]}<span>${title}</span></h2>${note ? `<p>${note}</p>` : ''}${list.length ? `<ul>${list.join('')}</ul>` : ''}</div>`;
-  const notes = tidyNotes.length ? `<div class="chk">${tidyNotes.map(([a, b], x) => `<h2${x ? ' style="margin-top:10px"' : ''}>${ICON.info}<span>${esc(a)}</span></h2><p>${esc(b)}</p>`).join('')}</div>` : '';
-  return verdict + h + notes;
+  } else if(c.md.state === 'stale'){ icon = 'info'; title = '條件改過，班表還沒重排'; }
+  else title = '符合全部規則';
+  if(c.roster){ const q = mixOf(c); note += `整日班 ${q.full} 個，早晚班 ${q.split} 個。`; if(q.must && q.must.split) note += `照目前的條件，至少會有 ${q.must.split} 個早晚班：${q.must.on.map(d => d + 1).join('、')} 日。`; else if(q.floor) note += `照目前的人數，至少會有 ${q.floor} 個${q.what}。`; if(common) note += `時數有差：${common}。`; }
+  const more = c.cal.days.map((q, d) => q.off && q.name && !q.weekend && openMask(c, d) ? `${dayName(c, d)}${q.name}有開診` : '').filter(Boolean);
+  if(!c.cal.known) more.push(`還沒有 ${c.y} 年的政府辦公日曆，國定假日請自己標休診`);
+  return `<div class="chk${icon === 'bad' ? ' bad' : ''}"><h2>${ICON[icon]}<span>${title}</span></h2>${note ? `<p>${esc(E.tidy(note))}</p>` : ''}${list.length ? `<ul>${list.join('')}</ul>` : ''}</div>` + h
+    + (more.length ? `<div class="chk">${more.map((a, x) => `<h2${x ? ' style="margin-top:10px"' : ''}>${ICON.info}<span>${esc(a)}</span></h2>`).join('')}</div>` : '');
 }
 
-const marking = () => ui.tool === 'off' || ui.tool === 'on';
 /* ───── 整頁更新 ───── */
 const setHTML = (el, h) => { if(el.__h !== h){ el.innerHTML = h; el.__h = h; return true; } return false; };
 function tidy(){ if(typeof window.keepWords !== 'function') return; for(const el of document.querySelectorAll('#side p, #side small, #dlg p')) try { window.keepWords(el); } catch(e){} }
@@ -935,31 +1073,30 @@ window.tidy = tidy;
 function render(live){
   const c = ctx(), v = live ? Object.assign({}, c, {roster: live}) : c, pm = live ? {list: [], err: new Set(), cnt: new Set()} : problemsMap(c);
   $('#ym').textContent = `${c.y} 年 ${c.m} 月`;
-  setHTML($('#board'), ui.view === 'month' ? monthHTML(v, pm) : personHTML(v, pm));
+  const at = document.activeElement && document.activeElement.id, side = $('#side'), edit = editing();
+  if(setHTML($('#board'), boardHTML(v, pm)) && at && !live && document.activeElement === document.body){ const x = document.getElementById(at); if(x) x.focus({preventScroll: true}); }
   if(live) return;
-  const at = document.activeElement && document.activeElement.id, side = $('#side');
   if(setHTML(side, ui.side === 'setup' ? setupHTML(c) : sideHTML(c, pm)) && at && document.activeElement !== document.getElementById(at)){ const x = document.getElementById(at); if(x) x.focus({preventScroll: true}); }
   side.inert = !!ui.busy; document.querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === ui.side));
-  $('#again').hidden = $('#keep').hidden = !c.roster || ui.side === 'setup' || !!ui.busy; $('#go').hidden = ui.side !== 'setup' && !!c.roster && !ui.busy;
+  const setup = ui.side === 'setup', stale = c.md.state === 'stale', busy = !!ui.busy;
+  $('#again').hidden = !c.roster || setup || busy || stale; $('#keep').hidden = $('#clear').hidden = !c.roster || setup || busy; $('#cond').hidden = !setup || busy; $('#go').hidden = !setup && !!c.roster && !busy && !stale;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === ui.view));
-  setHTML($('#toolset'), TOOLS.map(([k, t], i) => `<button data-tool="${k}" title="快捷鍵 ${i + 1}"><i class="i-${k}"></i>${t}</button>`).join(''));
+  setHTML($('#toolset'), TOOLS.map(([k, t]) => `<button data-tool="${k}"><i class="i-${k}"></i>${t}</button>`).join(''));
   document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === ui.tool));
   document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed', b.dataset.scope === ui.scope));
-  setHTML($('#needs'), ['auto', ...Array(c.p.n).keys()].map(x => x === 'auto' ? '<button data-need="auto">照設定</button>' : `<button data-need="${x + 1}">${x + 1} 人</button>`).join(''));
-  $('#needs').hidden = ui.tool !== 'need';
-  document.querySelectorAll('[data-need]').forEach(b => b.setAttribute('aria-pressed', b.dataset.need === String(ui.need == null ? 'auto' : ui.need)));
+  setHTML($('#whos'), marking() ? c.nurses.map((n, i) => `<button data-who="${n.id}" style="--c:${tint(n)}" aria-pressed="${i === whoAt(c)}">${esc(n.name)}</button>`).join('') : '');
+  $('#whos').hidden = !marking(); $('#scope').hidden = edit; $('#done').hidden = !edit; document.body.classList.toggle('editing', edit);
   $('[data-act=undo]').disabled = !undo.length || !!ui.busy; $('[data-act=redo]').disabled = !redo.length || !!ui.busy;
   for(const b of [$('#solve'), $('#go')]) b.textContent = ui.busy ? '停止' : '開始排班';
-  hint(); tidy();
+  $('#hint').textContent = busy ? '排班中' : HINTS[ui.tool](); tidy();
 }
-function hint(t){ const who = marking() && ui.focus && ctx().cfg.ids.includes(ui.focus) && nurse(ui.focus).name; $('#hint').textContent = E.tidy(t || (who ? `正在標${who}的${ui.tool === 'off' ? '休假' : '指定上班'}：直接點日期，再點一次取消` : '') || TOOLS.find(x => x[0] === ui.tool)[2]); }
 let toastT; function hideToast(){ $('#toast').hidden = true; }
 function toast(msg, canUndo){ const t = $('#toast'); t.innerHTML = `<span>${esc(E.tidy(msg))}</span>${canUndo ? '<button data-act="undo">復原</button>' : ''}`; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(hideToast, canUndo ? 7000 : 4500); }
 
 /* ───── 開始排班：放在背景執行，畫面不會卡住 ───── */
 function autoSolve(again){
   if(ui.busy){ ui.busy.stop(); ui.busy = null; ui.report = null; render(); toast('已停止，班表沒有更動'); return; }
-  const c = ctx(); ui.report = null; hideToast(); if(dlg.open) dlg.close();
+  const c = ctx(); ui.report = null; ui.tool = 'swap'; hideToast(); if(dlg.open) dlg.close();
   // 同樣設定下看過的排法都記著，「換一種」才不會換回同一份
   const sig = JSON.stringify([c.k, c.p]), text = r => JSON.stringify(r); if(!ui.tried || ui.tried.sig !== sig) ui.tried = {sig, list: []};
   const seen = ui.tried.list; if(c.roster && !seen.includes(text(c.roster))) seen.push(text(c.roster));
@@ -984,7 +1121,7 @@ function autoSolve(again){
       w.onerror = () => { end(); ui.busy = null; done(E.run(job.p, job.names, job.opt)); };
       w.postMessage(job);
     } catch(e){ ui.busy = null; done(E.run(job.p, job.names, job.opt)); return; }
-    render(); hint('排班中，畫面上是目前找到的最好排法');
+    render();
   };
   start();
 }
@@ -992,40 +1129,57 @@ function autoSolve(again){
 /* ───── 點選與拖曳 ───── */
 const marksOf = (md, kind, id) => { md[kind] = md[kind] || {}; return md[kind][id] = md[kind][id] || {}; };
 function setMark(md, kind, id, d, m){ const o = marksOf(md, kind, id); if(m) o[d + 1] = m; else delete o[d + 1]; }
-/* 回傳這一格現在的狀態是不是「已標」，決定要標上還是取消 */
+/* 這一格是不是已經標了，決定再點是標上還是取消。t.bits：整天是 7，單診是那一診 */
 function isOn(c, t){
-  const bits = ui.scope === 'day' ? 7 : 1 << t.s, om = openMask(c, t.d);
-  if(ui.tool === 'off') return (c.p.off[t.i][t.d] & bits) === bits;
-  if(ui.tool === 'on') return !!(bits & om) && (c.p.on[t.i][t.d] & bits & om) === (bits & om);
-  if(ui.tool === 'close') return !(om & bits);
-  if(ui.tool === 'need') return ui.need != null && [0, 1, 2].every(s => !(bits & om & 1 << s) || c.p.need[t.d][s] === ui.need);
+  const om = openMask(c, t.d), b = t.bits & om;
+  return ui.tool === 'close' ? !b : !!b && (c.p[ui.tool][t.i][t.d] & b) === b;
 }
 function applyMark(t, add){
-  const c = ctx(), bits = ui.scope === 'day' ? 7 : 1 << t.s, md = editMonth(c.k), d = t.d, om = openMask(c, d);
-  if(ui.tool === 'off' || ui.tool === 'on'){
-    const id = c.nurses[t.i].id, other = ui.tool === 'off' ? 'on' : 'off', cur = c.p[ui.tool][t.i][d], b = ui.tool === 'on' ? bits & om : bits;
-    setMark(md, ui.tool, id, d, add ? cur | b : cur & ~bits);
-    if(add) setMark(md, other, id, d, c.p[other][t.i][d] & ~b);
-  } else if(ui.tool === 'close'){
+  const c = ctx(), {d, bits} = t, md = editMonth(c.k), om = openMask(c, d);
+  if(ui.tool === 'close'){
     const o = c.p.open[d].map((x, s) => bits >> s & 1 ? !add : x);
     md.open = md.open || {}; if(sameOpen(c, d, o)) delete md.open[d + 1]; else md.open[d + 1] = o;
   } else {
-    const n = c.p.need[d].map((x, s) => (bits >> s & 1) && c.p.open[d][s] ? (add ? ui.need : null) : x);
-    md.need = md.need || {}; if(n.every(x => x == null)) delete md.need[d + 1]; else md.need[d + 1] = n;
+    if(!(bits & om)) return;
+    const id = c.nurses[t.i].id, other = ui.tool === 'off' ? 'on' : 'off', cur = c.p[ui.tool][t.i][d], b = ui.tool === 'on' ? bits & om : bits;
+    setMark(md, ui.tool, id, d, add ? cur | b : cur & ~bits);
+    if(add) setMark(md, other, id, d, c.p[other][t.i][d] & ~b);
   }
   touched(md);
 }
+function needSet(d, s, v){
+  ui.report = null; change(() => { const c = ctx(), md = editMonth(c.k), n = c.p.need[d].slice(); if(s == null) n.fill(null); else n[s] = v === c.p.base[d][s] ? null : v;
+    md.need = md.need || {}; if(n.every(x => x == null)) delete md.need[d + 1]; else md.need[d + 1] = n; touched(md); });
+}
+function setTool(k, id){
+  if(ui.busy) return; if(id) ui.who = id; else if(ui.focus) ui.who = ui.focus;
+  ui.tool = k; if(k !== 'swap'){ ui.view = 'month'; ui.focus = null; } render();
+  if(narrow()) (k === 'swap' && ui.side === 'setup' ? $('#panel') : $('.tools')).scrollIntoView({block: 'start'});
+}
+/* 一次標整個月的同一個星期 */
+const weekDays = (c, w, b) => [...Array(c.p.days).keys()].filter(d => new Date(c.y, c.m - 1, d + 1).getDay() === w && openMask(c, d) & b);
+const weekOn = (c, w, b) => { const l = weekDays(c, w, b); return !!l.length && l.every(d => isOn(c, {d, i: whoAt(c), bits: b})); };
+function weekDlg(w){
+  const c = ctx(), n = c.nurses[whoAt(c)];
+  openDlg(`<h2>${spaced(n.name)}每週${WD[w]}${ui.tool === 'off' ? '休假' : '指定上班'}</h2><div class="pick4" style="--c:${tint(n)}">${[[7, '整天'], [1, '早診'], [2, '午診'], [4, '晚診']].map(([b, t]) => `<button class="btn" data-act="week-set" data-w="${w}" data-b="${b}" aria-pressed="${weekOn(c, w, b)}" ${weekDays(c, w, b).length ? '' : 'disabled'}>${t}</button>`).join('')}</div><div class="act"><button class="btn main" data-act="close">完成</button></div>`);
+}
+function weekSet(el){ const c = ctx(), w = +el.dataset.w, b = +el.dataset.b, add = !weekOn(c, w, b); ui.report = null; change(() => weekDays(c, w, b).forEach(d => applyMark({d, i: whoAt(c), bits: b}, add))); weekDlg(w); dlg.querySelector(`[data-b="${b}"]`).focus(); }
+const cellAt = el => ({d: +el.dataset.d, i: whoAt(ctx()), bits: el.dataset.s == null ? 7 : 1 << el.dataset.s});
 const targetAt = el => {
-  if(!el || !el.closest || el.closest('.dh, .ph')) return null; const seg = el.closest('.seg, .cnt [data-s], .cn'), col = el.closest('.col'), day = el.closest('[data-d]');
-  if(!day || !$('#board').contains(day)) return null;
-  const who = marking() && ui.focus ? ctx().cfg.ids.indexOf(ui.focus) : -1;   // 已經選好護理師，點那一天的任何地方都算
-  return {d: +day.dataset.d, i: who >= 0 ? who : col ? +col.dataset.i : null, s: seg ? +seg.dataset.s : 0};
+  if(!el || !el.closest || el.closest('.dh, .ph')) return null; const seg = el.closest('.seg'), col = el.closest('.col');
+  return col && $('#board').contains(col) ? {d: +col.dataset.d, i: +col.dataset.i, s: seg ? +seg.dataset.s : 0} : null;
 };
-const needsNurse = () => ['swap', 'off', 'on'].includes(ui.tool);
+/* 拖曳放開的位置：落在格子間隙、日期或人數上，就算給最靠近的那一位 */
+const dropAt = (el, x) => {
+  const t = targetAt(el); if(t) return t;
+  const day = el && el.closest && el.closest('#board .day[data-d]'), cols = day ? [...day.querySelectorAll('.col[data-i]')] : [];
+  const gap = c => { const r = c.getBoundingClientRect(); return Math.max(r.left - x, x - r.right, 0); };
+  return cols.length ? targetAt(cols.reduce((a, b) => gap(b) < gap(a) ? b : a)) : null;
+};
 function tapSwap(t){
   const c = ctx(); if(!c.roster){ toast('這個月還沒排班，先按「開始排班」'); return; }
   const om = openMask(c, t.d), bits = ui.scope === 'day' ? om : om & 1 << t.s;
-  if(!bits && !(c.roster[t.i][t.d])){ toast('這一診休診，要排班請先用「休診」工具改成開診'); return; }
+  if(!bits && !(c.roster[t.i][t.d])){ toast('這一診休診，要排班請先用「休診」改成開診'); return; }
   const r = clone(c.roster), cur = r[t.i][t.d];
   r[t.i][t.d] = ui.scope === 'day' ? (cur ? 0 : (bits & ~c.p.off[t.i][t.d]) || bits) : cur ^ (1 << t.s);
   askRoster(c, r, `${dayName(c, t.d)}${c.names[t.i]}${r[t.i][t.d] > cur ? '加班' : '拿掉班'}`);
@@ -1047,7 +1201,8 @@ function propose(c, a, b){
   const bit = ui.scope === 'day' ? 7 : 1 << a.s, r = clone(c.roster), X = (i, d) => r[i][d] & bit, put = (i, d, m) => { r[i][d] = r[i][d] & ~bit | m & bit; };
   const A = c.names[a.i], B = c.names[b.i], what = ui.scope === 'day' ? '' : SN[a.s] + '診'; let msg;
   if(a.d === b.d && a.i === b.i) return null;
-  if(a.d === b.d){ const x = X(a.i, a.d), y = X(b.i, a.d); if(x === y) return {same: `${B}同一時段也有班，不用換`}; put(a.i, a.d, y); put(b.i, a.d, x); msg = y ? `${A}與${B}交換${what}` : `${A}的${what || '班'}換給${B}`; }
+  if(a.d !== b.d && !(X(a.i, a.d) & openMask(c, b.d))) return {same: `${dayName(c, b.d)}${what}休診，要排班請先用「休診」改成開診`};
+  if(a.d === b.d){ const x = X(a.i, a.d), y = X(b.i, a.d); if(x === y) return {same: `${a.d + 1} 日${what}${A}和${B}都有班，沒有可以換的`}; put(a.i, a.d, y); put(b.i, a.d, x); msg = y ? `${A}與${B}交換${what}` : `${A}的${what || '班'}換給${B}`; }
   else if(a.i === b.i){ const x = X(a.i, a.d), y = X(a.i, b.d); put(a.i, a.d, y & openMask(c, a.d)); put(a.i, b.d, x & openMask(c, b.d)); msg = `${A}的${what || '班'}從 ${a.d + 1} 日搬到 ${b.d + 1} 日`; if(x === y) return {same: `${b.d + 1} 日本來就有同樣的班`}; }
   else {
     const y = X(b.i, b.d), v = X(b.i, a.d), u = X(a.i, b.d), x = X(a.i, a.d);
@@ -1057,27 +1212,41 @@ function propose(c, a, b){
   }
   return {r, msg, bad: freshBad(c, r).map(badText)};
 }
-let drag = null, lastType = 'mouse';
+let drag = null, lastType = 'mouse', hold = 0, dragEnd = -1e9;
+const startDrag = (t, e, touch) => { const c = ctx(); drag = {t, touch, x: e.clientX, y: e.clientY, has: c.roster && c.roster[t.i][t.d] & (ui.scope === 'day' ? 7 : 1 << t.s)}; };
 $('#board').addEventListener('pointerdown', e => {
-  lastType = e.pointerType; if(e.pointerType === 'touch' || e.button || ui.busy) return;
-  const t = targetAt(e.target); if(!t || (needsNurse() && t.i == null)) return; e.preventDefault();
-  const c = ctx();
-  if(ui.tool === 'swap'){ drag = {t, x: e.clientX, y: e.clientY, has: c.roster && c.roster[t.i][t.d] & (ui.scope === 'day' ? 7 : 1 << t.s)}; return; }
-  beginMark(t);
+  lastType = e.pointerType; clearTimeout(hold); if(e.button || ui.busy) return;
+  if(e.pointerType === 'touch'){   // 手指：按住 0.3 秒才開始拖，一般滑動仍然是捲動畫面
+    const t = !editing() && e.isPrimary && !drag && targetAt(e.target); if(!t) return;
+    holdFrom = [e.clientX, e.clientY];
+    hold = setTimeout(() => { hold = 0; startDrag(t, e, true); if(!drag.has){ drag = null; return; } if(navigator.vibrate) navigator.vibrate(15); moveDrag(e.clientX, e.clientY, true); }, 300); return;
+  }
+  if(editing()){ const cell = e.target.closest('[data-cell]'); if(cell){ e.preventDefault(); beginMark(cellAt(cell)); if(drag) drag.at = [e.clientX, e.clientY]; } return; }
+  const t = targetAt(e.target); if(!t) return; e.preventDefault(); startDrag(t, e);
 });
+let holdFrom = [0, 0];
+$('#board').addEventListener('touchmove', e => { if(drag && drag.touch && e.cancelable) e.preventDefault(); }, {passive: false});
+$('#board').addEventListener('contextmenu', e => { if(lastType === 'touch') e.preventDefault(); });
 function beginMark(t){
-  const c = ctx();
-  if((ui.tool === 'on' || ui.tool === 'need') && !(openMask(c, t.d) & (ui.scope === 'day' ? 7 : 1 << t.s))){ toast('這一診休診，要排班請先用「休診」工具改成開診'); return; }
-  drag = {t, paint: true, add: ui.tool === 'need' && ui.need == null ? false : !isOn(c, t), before: JSON.stringify(state), seen: new Set()}; ui.report = null; paintAt(t);
+  const c = ctx(); if(marking() && !(openMask(c, t.d) & t.bits)){ toast('這一診休診，請先用「休診」改成開診'); return; }
+  drag = {t, paint: true, add: !isOn(c, t), before: JSON.stringify(state), seen: new Set()}; ui.report = null; paintAt(t.d);
 }
-function paintAt(t){ const k = [t.d, needsNurse() ? t.i : '', ui.scope === 'day' ? '' : t.s].join(); if(drag.seen.has(k)) return; drag.seen.add(k); applyMark(t, drag.add); render(); }
+function paintAt(d){ if(drag.seen.has(d)) return; drag.seen.add(d); applyMark(Object.assign({}, drag.t, {d}), drag.add); render(); }
 function endPaint(){ if(JSON.stringify(state) !== drag.before){ undo.push(drag.before); if(undo.length > 60) undo.shift(); redo = []; save(); } drag = null; render(); }
 addEventListener('pointermove', e => {
-  if(!drag){ if(e.pointerType !== 'touch') hoverHint(e.target); return; }
-  const t = targetAt(document.elementFromPoint(e.clientX, e.clientY));
-  if(drag.paint){ if(t && (!needsNurse() || t.i === drag.t.i)) paintAt(t); return; }
-  if(!drag.has || (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6)) return;
-  drag.moved = true; const c = ctx(), g = $('#ghost'), k = t && t.i != null ? t.d + '-' + t.i : '';
+  if(hold && Math.hypot(e.clientX - holdFrom[0], e.clientY - holdFrom[1]) > 10){ clearTimeout(hold); hold = 0; }
+  if(!drag) return;
+  if(drag.paint){   // 拖得快時，沿路每 16px 補看一次，中間的日期才不會漏標
+    const [px, py] = drag.at || [e.clientX, e.clientY], n = Math.max(1, Math.ceil(Math.hypot(e.clientX - px, e.clientY - py) / 16)); drag.at = [e.clientX, e.clientY];
+    for(let q = 1; q <= n; q++){ const el = document.elementFromPoint(px + (e.clientX - px) * q / n, py + (e.clientY - py) * q / n), day = el && el.closest('.ed .day[data-d]'); if(day) paintAt(+day.dataset.d); }
+    return;
+  }
+  moveDrag(e.clientX, e.clientY);
+});
+function moveDrag(x, y, lift){
+  if(!lift && !drag.moved && Math.hypot(x - drag.x, y - drag.y) < 6) return;
+  if(!lift) drag.moved = true; if(!drag.has) return;
+  const t = dropAt(document.elementFromPoint(x, y), x), c = ctx(), g = $('#ghost'), k = t ? t.d + '-' + t.i : '';
   if(k !== drag.k){
     drag.k = k; document.querySelectorAll('.drop').forEach(x => x.classList.remove('drop')); drag.plan = k ? propose(c, drag.t, t) : null;
     if(k) document.querySelector(`.col[data-d="${t.d}"][data-i="${t.i}"]`).classList.add('drop');
@@ -1085,27 +1254,28 @@ addEventListener('pointermove', e => {
     g.style.setProperty('--c', tint(c.nurses[drag.t.i]));
     g.innerHTML = !q ? `${esc(c.names[drag.t.i])}，拖到要交換的人或日期` : q.same ? esc(q.same) : `${esc(q.msg)}${q.bad.length ? `<span class="no">不符合：${esc(q.bad.slice(0, 2).join('；'))}${q.bad.length > 2 ? `，另有 ${q.bad.length - 2} 項` : ''}</span>` : '<span class="ok">可以換</span>'}`;
   }
-  g.hidden = false; g.style.left = Math.max(4, Math.min(innerWidth - g.offsetWidth - 8, e.clientX + 16)) + 'px'; g.style.top = Math.min(innerHeight - g.offsetHeight - 8, e.clientY + 16) + 'px';
-});
-function cancelDrag(){ $('#ghost').hidden = true; document.querySelectorAll('.drop').forEach(x => x.classList.remove('drop')); if(drag && drag.paint) endPaint(); drag = null; }
+  g.hidden = false; g.style.left = Math.max(4, Math.min(innerWidth - g.offsetWidth - 8, x + 16)) + 'px';
+  g.style.top = Math.max(4, drag.touch ? y - g.offsetHeight - 36 : Math.min(innerHeight - g.offsetHeight - 8, y + 16)) + 'px';
+}
+function cancelDrag(){ clearTimeout(hold); hold = 0; $('#ghost').hidden = true; document.querySelectorAll('.drop').forEach(x => x.classList.remove('drop')); if(drag && drag.paint) endPaint(); drag = null; }
 addEventListener('pointerup', () => {
+  clearTimeout(hold); hold = 0;
   if(!drag) return; if(drag.paint){ endPaint(); return; }
   const g = drag; cancelDrag();
-  if(!g.moved){ tapSwap(g.t); return; }
-  if(g.plan && g.plan.r) askRoster(ctx(), g.plan.r, g.plan.msg);
+  if(g.touch) dragEnd = performance.now();
+  if(!g.moved){ if(!g.touch) tapSwap(g.t); return; }
+  /* 沒換成一定要說原因，不可以放開後毫無反應 */
+  if(!g.has) toast(ctx().roster ? '這一格沒有班，請從有顏色的色帶開始拖' : '這個月還沒排班，先按「開始排班」');
+  else if(!g.plan){ if(g.k !== g.t.d + '-' + g.t.i) toast('沒有換班：要放在另一位護理師或另一天的格子上'); }
+  else if(g.plan.same) toast(g.plan.same);
+  else askRoster(ctx(), g.plan.r, g.plan.msg);
 });
 addEventListener('pointercancel', cancelDrag); addEventListener('blur', cancelDrag);
 $('#board').addEventListener('click', e => {
-  if(lastType !== 'touch' || ui.busy) return; const t = targetAt(e.target); if(!t || (needsNurse() && t.i == null)) return;
-  if(ui.tool === 'swap') tapSwap(t); else { beginMark(t); if(drag) endPaint(); }
+  if(ui.busy) return;
+  if(editing()){ const cell = e.target.closest('[data-cell]'); if(cell && (lastType === 'touch' || !e.detail)){ beginMark(cellAt(cell)); if(drag) endPaint(); } return; }
+  if(lastType !== 'touch' || performance.now() - dragEnd < 500) return; const t = targetAt(e.target); if(t) tapSwap(t);
 });
-let hovered = '';
-function hoverHint(el){
-  if(ui.busy) return; const t = targetAt(el), k = t ? [t.d, t.i, t.s].join() : ''; if(k === hovered) return; hovered = k; if(!t){ hint(); return; }
-  const c = ctx(), [a, b] = c.cfg.times[t.s], b1 = 1 << t.s; let x = `${dayName(c, t.d)}${SN[t.s]}診 ${a} 至 ${b}`;
-  if(!c.p.open[t.d][t.s]) x += '，休診'; else if(t.i != null) x += `，${c.names[t.i]}${c.roster ? (c.roster[t.i][t.d] & b1 ? '上班' : '沒有班') : ''}${c.p.off[t.i][t.d] & b1 ? '（休假）' : c.p.on[t.i][t.d] & b1 ? '（指定上班）' : ''}`;
-  hint(x);
-}
 
 /* ───── 對話框 ───── */
 const dlg = $('#dlg');
@@ -1113,7 +1283,7 @@ function openDlg(h, wide){ dlg.className = wide ? 'wide' : ''; dlg.innerHTML = `
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 function dayDlg(d){
   const c = ctx(), info = c.cal.days[d];
-  let h = `<h2>${dayName(c, d)}${info.name ? '　' + esc(info.name) : ''}</h2><table class="dayt"><tr><th></th>${[0, 1, 2].map(s => `<th>${SN[s]}診<br><span class="nb">${c.cfg.times[s].join(' 至 ')}</span></th>`).join('')}</tr>`;
+  let h = `<h2>${dayName(c, d)}${info.name ? '　' + esc(info.name) : ''}</h2><table class="dayt"><tr><th></th>${[0, 1, 2].map(s => `<th>${SN[s]}診</th>`).join('')}</tr>`;
   h += `<tr><td>開診</td>${[0, 1, 2].map(s => `<td><button class="btn" aria-pressed="${c.p.open[d][s]}" data-day="open" data-d="${d}" data-s="${s}">${c.p.open[d][s] ? '開診' : '休診'}</button></td>`).join('')}</tr>`;
   h += `<tr><td>人數</td>${[0, 1, 2].map(s => `<td><select aria-label="${SN[s]}診人數" data-day="need" data-d="${d}" data-s="${s}" ${c.p.open[d][s] ? '' : 'disabled'}><option value="">照設定（${c.p.base[d][s]} 人）</option>${c.nurses.map((_, i) => `<option value="${i + 1}" ${c.p.need[d][s] === i + 1 ? 'selected' : ''}>${i + 1} 人</option>`).join('')}</select></td>`).join('')}</tr>`;
   c.nurses.forEach((n, i) => { h += `<tr style="--c:${tint(n)}"><td><b>${esc(n.name)}</b></td>${[0, 1, 2].map(s => { const b = 1 << s, w = !!(c.roster && c.roster[i][d] & b), o = c.p.open[d][s], mk = c.p.off[i][d] & b ? 'off' : c.p.on[i][d] & b ? 'on' : '';
@@ -1135,7 +1305,7 @@ function dayEdit(el){
 }
 function ledgerDlg(id){
   const c = ctx(), n = nurse(id), now = balance(id, c.k), log = state.ledger.filter(l => l.id === id).slice().reverse();
-  openDlg(`<h2>${esc(n.name)}的累計時數</h2><p>到 ${c.y} 年 ${c.m} 月為止，累計 ${signed(now)} 小時。只供查看，不會影響排班。</p>
+  openDlg(`<h2>${esc(n.name)}的累計時數</h2><p>到 ${c.y} 年 ${c.m} 月為止，累計 ${signed(now)} 小時</p>
     <div class="row"><label for="lv">改成</label><input id="lv" type="number" inputmode="decimal" step="0.5" value="${now}"><span>小時</span></div>
     <div class="row"><label for="lr">原因（可以不填）</label><input id="lr" type="text" maxlength="60" style="flex:1"></div><p class="err-t" id="lerr"></p>
     ${log.length ? `<h3>調整紀錄</h3><table><tr><th>調整日期</th><th>月份</th><th>調整前</th><th>調整後</th><th>原因</th></tr>${log.map(l => `<tr><td>${esc(l.date)}</td><td>${esc(l.month)}</td><td>${signed(l.before)}</td><td>${signed(l.after)}</td><td>${esc(l.reason || '')}</td></tr>`).join('')}</table>` : ''}
@@ -1151,10 +1321,9 @@ let draft = null;
 function settingsDlg(){
   const c = ctx(); draft = draft || {times: clone(c.cfg.times), std: c.p.std};
   const g = draft;
-  openDlg(`<h2>其他設定</h2><p>套用到 ${c.y} 年 ${c.m} 月與之後還沒排的月份，其他排好的月份不會變。</p>
-    <h3>診次時間</h3>${[0, 1, 2].map(s => `<div class="row"><label for="ta${s}">${SN[s]}診</label><input id="ta${s}" data-g="t0" data-x="${s}" type="time" value="${g.times[s][0]}"><label for="tb${s}">至</label><input id="tb${s}" data-g="t1" data-x="${s}" type="time" value="${g.times[s][1]}"></div>`).join('')}
+  openDlg(`<h2>其他設定</h2><h3>診次時間</h3>${[0, 1, 2].map(s => `<div class="row"><label for="ta${s}">${SN[s]}診</label><input id="ta${s}" data-g="t0" data-x="${s}" type="time" value="${g.times[s][0]}"><label for="tb${s}">至</label><input id="tb${s}" data-g="t1" data-x="${s}" type="time" value="${g.times[s][1]}"></div>`).join('')}
     <h3>${c.m} 月標準上班天數</h3><div class="row"><label for="gstd">天數</label><input id="gstd" data-g="std" type="number" inputmode="numeric" min="0" max="31" value="${g.std}"><span>天，${c.cal.known ? `政府辦公日曆是 ${c.cal.work} 天` : `週一至週五共 ${c.cal.work} 天`}</span><button class="btn" data-act="std-reset">還原</button></div>
-    <h3>備份</h3><p>資料只存在這台電腦的這個瀏覽器。換電腦或清除瀏覽資料之前，先匯出備份。</p><div class="row"><button class="btn" data-act="export">匯出備份</button><button class="btn" data-act="import">匯入備份</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+    <h3>備份</h3><div class="row"><button class="btn" data-act="export">匯出備份</button><button class="btn" data-act="import">匯入備份</button><input id="file" type="file" accept=".json,application/json" hidden></div>
     <p class="err-t" id="gerr"></p><div class="act"><button class="btn" data-act="close">取消</button><button class="btn main" data-act="settings-save">儲存設定</button></div>`);
 }
 function draftInput(el){ const g = draft, x = +el.dataset.x, v = el.value; ({std: () => g.std = v, t0: () => g.times[x][0] = v, t1: () => g.times[x][1] = v})[el.dataset.g](); }
@@ -1189,7 +1358,7 @@ function setCount(x){
 let nameBefore = null;
 function nameInput(el){
   const n = nurse(el.dataset.name); if(nameBefore == null) nameBefore = JSON.stringify(state);
-  n.name = el.value.trim() || codeName(n); save(); const c = ctx(); setHTML($('#board'), ui.view === 'month' ? monthHTML(c, problemsMap(c)) : personHTML(c, problemsMap(c)));
+  n.name = el.value.trim() || codeName(n); save(); const c = ctx(); setHTML($('#board'), boardHTML(c, problemsMap(c)));
   document.querySelectorAll(`[data-nm="${n.id}"]`).forEach(x => { x.textContent = n.name; });
 }
 function nameDone(){ if(nameBefore != null && nameBefore !== JSON.stringify(state)){ undo.push(nameBefore); redo = []; $('[data-act=undo]').disabled = false; } nameBefore = null; }
@@ -1198,7 +1367,6 @@ function cfgEdit(el){
   if(el.dataset.cfg === 'min') return configure({min: +el.value, wneed: DEF().wneed});
   const g = ctx().cfg, q = clone(g.wneed); q[+el.dataset.w][+el.dataset.s] = +el.value === g.min ? null : +el.value; configure({wneed: q});
 }
-const pickTool = (tool, scope) => { ui.tool = tool; if(scope) ui.scope = scope; ui.focus = null; ui.view = 'month'; render(); $('#board').scrollIntoView({block: 'nearest'}); };
 
 /* ───── 代表色、使用說明、改版內容 ───── */
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -1211,9 +1379,9 @@ const apart = (a, b) => { const x = lab(a), y = lab(b); return Math.hypot(x[0] -
 const spaced = s => esc(s) + (/[A-Za-z0-9]$/.test(s) ? ' ' : '');   // 英數後面接中文，中間空半格
 function colorDlg(id, msg){
   const c = ctx(), me = nurse(id), mine = tint(me).toLowerCase();
-  openDlg(`<h2>${spaced(me.name)}的代表色</h2><p>${msg || '選別人正在用的顏色，兩個人會對調。'}</p>
+  openDlg(`<h2>${spaced(me.name)}的代表色</h2>${msg ? `<p>${msg}</p>` : ''}
     <div class="pal">${COLORS.map((q, i) => { const o = c.nurses.find(n => n.id !== id && tint(n).toLowerCase() === q.toLowerCase()); return `<button data-act="color-set" data-id="${id}" data-c="${q}" style="--c:${q}" aria-pressed="${q.toLowerCase() === mine}">${CNAME[i]}${o ? '<br>' + esc(short(o.name)) + ' 使用中' : ''}</button>`; }).join('')}</div>
-    <div class="row"><label for="own">自訂顏色</label><input id="own" type="color" data-own="${id}" value="${mine}"><span>太淺的顏色會自動調深，色帶上的白字才看得清楚。</span></div>
+    <div class="row"><label for="own">自訂顏色</label><input id="own" type="color" data-own="${id}" value="${mine}"></div>
     <div class="act"><button class="btn main" data-act="close">完成</button></div>`);
 }
 function colorSet(id, hex){
@@ -1224,28 +1392,44 @@ function colorSet(id, hex){
   colorDlg(id, [other ? `已經和${spaced(other.name)}對調。` : '', fit !== hex.toLowerCase() ? '這個顏色太淺，已經調深。' : '', near ? `和${spaced(near.name)}的顏色很接近，建議換一個。` : ''].join('') || '已經換色。');
 }
 function helpDlg(){
-  const k = (cls, t, d) => `<dt class="${cls}" style="--c:${COLORS[0]}">${t}</dt><dd>${d}</dd>`, touch = TOOLS[0][2].startsWith('點');
-  openDlg(`<div class="help"><h2>使用說明</h2><p>第一次使用，照這 4 步就能排出一個月的班表。</p>
+  const k = (cls, t, d) => `<dt class="${cls}" style="--c:${COLORS[0]}">${t}</dt><dd>${d}</dd>`;
+  const how = (x, li) => `<section class="how"><header><i class="i-${x}"></i><b>${TOOLS.find(q => q[0] === x)[1]}</b><button class="btn" data-act="try" data-x="${x}">試試看</button></header><ul>${li.map(q => `<li>${q}</li>`).join('')}</ul></section>`;
+  openDlg(`<div class="help"><h2>使用說明</h2>
     <ol><li><b>選月份。</b>用左上角的箭頭切換。</li>
-      <li><b>看過「排班設定」。</b>依序是開診時段、護理師、每診人數、預約不上班與排法，不改就用預設值。</li>
-      <li><b>按「開始排班」。</b>排好後會自動切到「時數與檢查」。不滿意就按「換一種排法」，想留下來比較就按「暫存這一份」。</li>
-      <li><b>按「輸出」。</b>可以存成圖檔或試算表${WEB || touch ? '' : '，也可以列印'}。</li></ol>
+      <li><b>完成「排班設定」的 5 項。</b>每一項確認後按「完成」就會收起來，不改就用預設值。</li>
+      <li><b>按「開始排班」。</b>不滿意就按「換一種排法」，想留下來比較就按「暫存」。</li>
+      <li><b>按「輸出」。</b>可以存成圖檔或試算表${WEB || touchOnly ? '' : '，也可以列印'}。</li></ol>
+    <h3>月曆上方的 5 種工具</h3>
+    <p>選了工具，月曆會換成可以點的按鈕。改好按「完成」就回到班表${touchOnly ? '' : '，也可以按鍵盤的 Esc。數字鍵 1 至 5 可以直接切換工具'}。</p>
+    ${how('swap', touchOnly ? ['點一下色帶是拿掉班，點空白處是加班。', '「整天」與「單診」決定一次改多少。', '按住色帶不放，等出現提示再拖到另一位護理師或另一天，就會換班。'] : ['把色帶拖到同一天沒班的護理師，班就換給對方；拖到別人另一天的班，兩個人就會互換。', '同一天兩個人都有班時，沒有可以換的，畫面會說明。用手指操作時，先按住色帶再拖。', '點一下色帶是拿掉班，點空白處是加班。', '「整天」與「單診」決定一次改多少。'])}
+    ${how('off', ['先選護理師，再點月曆：點日期是整天休假，點早、午、晚是休那一診。再點一次就取消。', ...(touchOnly ? [] : ['按住滑鼠拖過去，可以連續標好幾天。']), '點最上面的星期，可以一次標好整個月的同一個星期，例如每週三晚診。', '小色塊代表其他也休假的人；出現紅框，代表可以上班的人不夠。'])}
+    ${how('on', ['點法和預約休假相同。標了指定上班，排班時一定會排這個人。', '同一診只能擇一，後標的會取代先標的。'])}
+    ${how('close', ['點日期是整天休診，點早、午、晚是那一診休診，深色就是休診。再點一次恢復開診。', '國定假日預設休診，點一下就能改成開診。', '每週固定的開診時段，到「排班設定」第 1 項修改。'])}
+    ${how('need', ['按 − 與 ＋ 調整那一診要幾個人。金框代表另外調整過，按「還原」恢復。', '每週固定的人數，到「排班設定」第 3 項修改。'])}
+    <h3>儲存、還原與清除</h3>
+    <ul><li><b>儲存本月排班條件：</b>記住這個月的開診時段、人數、預約休假、指定上班與排法。之後改亂了，按上方的「還原」就會回到儲存的內容。</li>
+      <li><b>暫存：</b>留下整份班表。同一個月可以留好幾份，載入時連同當時的條件一起換回來。</li>
+      <li><b>清除班表：</b>可以選「保留排班條件」，只清掉班表；或選「重新設定排班條件」，連開診、人數、預約與排法都回到預設值。姓名與代表色會保留。</li>
+      <li><b>復原：</b>按上方的復原箭頭，最多可以往回 60 步。清除班表也能復原。</li></ul>
     <h3>畫面怎麼看</h3>
-    <p>月曆每一格是一天，由上到下是早、午、晚診，每位護理師一個直欄。有顏色的地方就是上班，最右邊的數字是上班人數。</p>
-    <dl>${k('k1', 'A', '上班，顏色是這位護理師的代表色')}${k('k2', '空白', '有開診，這位護理師沒有上班')}${k('k3', '休診', '診所沒有開診，不會排人')}${k('k4', '', '預約不上班')}${k('k8', '', '右上角有白點，是指定上班')}${k('k7', '', '違反規則，詳細內容在「時數與檢查」')}${k('k5', '缺1', '這一診少 1 個人')}${k('k6', '3', '金框是另外指定的人數')}</dl>
-    <h3>排好以後怎麼改</h3>
-    <ul>${touch ? '<li><b>換班：</b>點一下色帶是拿掉，點空格是加班。跟別人交換請在電腦上拖曳。</li>' : '<li><b>換班：</b>把色帶拖到另一位護理師或另一天，就會交換或搬過去。點一下是加班或拿掉。</li>'}
-      <li><b>預約休假、指定上班、休診、人數：</b>先選上方的工具，再點月曆。旁邊的「整天」與「單診」決定一次改多少。</li>
-      <li><b>改單日的細節：</b>點日期，可以逐診開關、指定人數、標示預約。</li>
-      <li><b>改錯了：</b>按上方的復原箭頭，最多可以往回 60 步。</li></ul>
+    <p>每一格是一天，由上到下是早、午、晚診，每位護理師一個直欄。最右邊的數字是上班人數。點日期可以逐診修改。</p>
+    <dl>${k('k1', '1', '上班，顏色是這位護理師的代表色')}${k('k2', '', '有開診，這位護理師沒有上班')}${k('k3', '休診', '診所沒有開診，不會排人')}${k('k4', '', '預約休假')}${k('k8', '', '右上角有白點，是指定上班')}${k('k7', '', '違反規則，詳細內容在「時數與檢查」')}${k('k5', '缺1', '這一診少 1 個人')}${k('k6', '3', '金框是另外調整的人數')}</dl>
+    <h3>時數</h3>
+    <ul><li><b>本月：</b>實際排班時數減掉標準時數。正數是多上，負數是少上。輸出的班表也會列出。</li>
+      <li><b>累計：</b>加上之前每個月的結果。點一下可以修改或歸零，只供查看，不影響排班。</li>
+      <li>點護理師的名字，月曆只會突顯這個人的班。</li></ul>
+    <h3>排法</h3>
+    <ul><li><b>整日班為主：</b>早、午、晚同一人上完，上班天數最少。</li><li><b>盡量避免整日班：</b>一天最多上兩診。</li><li><b>盡量避免早晚班：</b>少排中間空一個午診的班，優先於上班天數與工時。只有午診休診，或午診人數比早診、晚診少的日子，可能避不開，排完會列出日期。</li><li><b>時數不足時多排 1 人：</b>補足每人時數，有些診次會多 1 個人。</li></ul>
     <h3>設計邏輯</h3>
-    <ul><li><b>先守法，再求平均。</b>自動排班一定遵守勞基法與每診人數，再依序比較月工時、您選的排法、每個人的工時差距，最後平均晚診與週六班。</li>
-      <li><b>排不出來會說原因。</b>人力不夠時會留下缺口，並寫出是休假、工時還是人數造成的，不會偷偷違規把班補滿。</li>
-      <li><b>手動調整由您決定。</b>違反勞基法時會先跳出詢問，列出是哪一條，確認後照您的意思改，並持續用紅框提醒。</li>
-      <li><b>改設定不會動到已經排好的其他月份。</b>這個月的班表改過設定後，要重新排班才會套用。</li></ul>
+    <ul><li><b>先守法，再求平均。</b>自動排班遵守勞基法與每診人數，再依序比較月工時、排法、每個人的工時差距，最後平均晚診與週六班。</li>
+      <li><b>排不出來會說原因。</b>人力不夠時會留下缺口，並寫出原因，不會違規把班補滿。</li>
+      <li><b>手動調整由您決定。</b>違反勞基法時會先詢問，確認後照您的意思改，並用紅框提醒。</li>
+      <li><b>改條件不會動到已經排好的其他月份。</b>這個月的條件改過，要重新排班才會套用。</li>
+      <li><b>連續上班天數會接著上個月算。</b>上個月沒有班表時，從 1 日開始算。</li>
+      <li><b>國定假日有開診，</b>上班的人要另外加給工資。</li></ul>
     <h3>資料存在哪裡</h3>
-    <p>班表只存在您正在用的這個瀏覽器，不會傳給別人，也不會自動出現在另一台電腦。換電腦或清除瀏覽資料之前，請到「其他設定」匯出備份。</p>
-    <div class="act stick"><button class="btn main" data-act="close">開始使用</button></div></div>`, false);
+    <p>只存在您正在用的這個瀏覽器，不會傳給別人，也不會出現在另一台電腦。換電腦或清除瀏覽資料之前，請到「其他設定」匯出備份。</p>
+    <div class="act stick"><button class="btn main" data-act="close">關閉</button></div></div>`, false);
   dlg.scrollTop = 0; $('.stick .btn').focus({preventScroll: true});
 }
 function changesDlg(){ openDlg(`<div class="help"><h2>改版內容</h2>${CHANGES.map(([v, t, li], i) => `<h3>第 ${v} 版${i ? '' : '（目前使用中）'}</h3><p>${t}</p><ul>${li.map(x => '<li>' + x + '</li>').join('')}</ul>`).join('')}</div><div class="act"><button class="btn main" data-act="close">關閉</button></div>`); dlg.scrollTop = 0; }
@@ -1253,15 +1437,15 @@ function changesDlg(){ openDlg(`<div class="help"><h2>改版內容</h2>${CHANGES
 /* ───── 暫存：同一個月可以留好幾份，比較後再決定 ───── */
 function savesDlg(msg){
   const c = ctx(), list = state.saves[c.k] || []; let k = 1; while(list.some(x => x.name === '排法 ' + k)) k++;
-  openDlg(`<h2>${c.y} 年 ${c.m} 月的暫存班表</h2><p>${msg || '暫存的班表留在這台電腦，載入時會連同當時的設定與預約一起換回來。'}</p>
+  openDlg(`<h2>${c.y} 年 ${c.m} 月的暫存班表</h2>${msg ? `<p>${msg}</p>` : ''}
     ${c.roster ? `<div class="row"><label for="svn">把目前的班表存成</label><input id="svn" type="text" maxlength="20" autocomplete="off" value="排法 ${k}"><button class="btn main" data-act="save-add">暫存</button></div>` : ''}
     ${list.length ? list.map(x => `<div class="saved"><div><b>${esc(x.name)}</b><small>${esc(x.at)}　${esc(x.sum)}</small></div><button class="btn" data-act="save-load" data-id="${x.id}">載入</button><button class="btn" data-act="save-del" data-id="${x.id}">刪除</button></div>`).join('') : `<p class="empty">${c.roster ? '還沒有暫存。' : '這個月還沒排班，排好就能暫存。'}</p>`}
     <div class="act"><button class="btn" data-act="close">關閉</button></div>`);
 }
 function saveAdd(){
-  const c = ctx(), name = $('#svn').value.trim() || '未命名', t = new Date(), g = groupList(problemsMap(c).list), law = g.filter(q => E.LAW.includes(q.rule)).length, q = mixOf(c);
-  const sum = `整日班 ${q.full}、早晚班 ${q.split}，${c.stats.map((x, i) => `${bare(c.names[i])} ${signed(x.diff)}`).join('、')} 小時，${law ? `違反勞基法 ${law} 處` : g.length ? `和設定不同 ${g.length} 處` : '符合規則'}`;
-  (state.saves[c.k] = state.saves[c.k] || []).push({id: 's' + Date.now().toString(36), name, at: `${t.getMonth() + 1} 月 ${t.getDate()} 日 ${pad(t.getHours())}:${pad(t.getMinutes())}`, sum, md: clone(c.md)});
+  const c = ctx(), name = $('#svn').value.trim() || '未命名', g = groupList(problemsMap(c).list), law = g.filter(q => E.LAW.includes(q.rule)).length, q = mixOf(c);
+  const sum = `整日班 ${q.full}、早晚班 ${q.split}，${c.stats.map((x, i) => `${call(c.names[i])} ${signed(x.diff)}`).join('、')} 小時，${law ? `違反勞基法 ${law} 處` : g.length ? `和設定不同 ${g.length} 處` : '符合規則'}`;
+  (state.saves[c.k] = state.saves[c.k] || []).push({id: 's' + Date.now().toString(36), name, at: nowText(), sum, md: clone(c.md)});
   savesDlg(save() ? `已暫存「${esc(name)}」。` : '存不進這台電腦的瀏覽器，請先刪除舊的暫存。');
 }
 function saveLoad(id){ const c = ctx(), x = state.saves[c.k].find(q => q.id === id); ui.report = null; ui.side = 'result'; dlg.close(); if(change(() => { state.months[c.k] = clone(x.md); })) toast(`已載入「${x.name}」`, true); else { render(); toast('目前就是這一份'); } }
@@ -1277,7 +1461,7 @@ function csvText(){
   for(let d = 0; d < c.p.days; d++) rows.push([`${c.y}/${c.m}/${d + 1}`, WD[new Date(c.y, c.m - 1, d + 1).getDay()],
     ...[0, 1, 2].map(s => { const who = c.names.filter((_, i) => c.roster[i][d] >> s & 1); return who.join('、') || (c.p.open[d][s] ? '' : '休診'); }), dayNote(c, d),
     ...c.roster.map((r, i) => r[d] ? SN.filter((_, s) => r[d] >> s & 1).join('') : c.p.off[i][d] & openMask(c, d) ? '預約休' : '休')]);
-  rows.push([], ['護理師', '實際工時', '標準工時', '當月正負', '累計正負', '上班天數', '平日休', '晚診次數']);
+  rows.push([], ['護理師', '實際工時', '標準工時', '本月 +/− 時數', '累計 +/− 時數', '上班天數', '平日休', '晚診次數']);
   c.nurses.forEach((n, i) => { const s = c.stats[i]; rows.push([n.name, s.hours, E.target(c.p), s.diff, balance(n.id, c.k), s.days, s.offOpen, s.evenings]); });
   return '\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n');
 }
@@ -1290,7 +1474,7 @@ function sheetSVG(withStats){
   T(L, 56, `${c.y} 年 ${c.m} 月護理師班表`, `font-size="25" font-weight="700" fill="${ink}"`);
   T(W - R, 40, '木子澄安診所', `font-size="15" font-weight="700" text-anchor="end" fill="#3E6A7C"`);
   T(W - R, 60, SN.map((s, i) => `${s}診 ${c.cfg.times[i].join(' 至 ')}`).join('　'), `font-size="13" text-anchor="end" fill="${mut}"`);
-  const statH = withStats && c.stats ? 34 + c.p.n * 22 : 0, y0 = 94, gap = 5, rowH = (H - y0 - 28 - statH) / weeks;
+  const statH = withStats && c.stats ? 108 : 0, y0 = 94, gap = 5, rowH = (H - y0 - 28 - statH) / weeks;
   let x = L + gut; [1, 2, 3, 4, 5, 6, 0].forEach((w, q) => { T(x + cw(q) / 2, 88, WD[w], `font-size="13" font-weight="600" text-anchor="middle" fill="${mut}"`); x += cw(q); });
   const tot = c.p.hours[0] + c.p.hours[1] + c.p.hours[2], tp = [0, c.p.hours[0], c.p.hours[0] + c.p.hours[1], tot];
   for(let w = 0; w < weeks; w++){
@@ -1320,18 +1504,25 @@ function sheetSVG(withStats){
       });
     }
   }
-  if(statH){
-    const y = H - 24 - statH + 14, cols = [0, 150, 260, 370, 480, 590, 700, 810], hd = ['護理師', '實際工時', '標準工時', '當月正負', '累計正負', '上班天數', '平日休', '晚診次數'];
-    hd.forEach((t, k) => T(L + gut + cols[k], y + 8, t, `font-size="13" font-weight="600" fill="${mut}"`));
-    c.nurses.forEach((n, i) => { const s = c.stats[i], yy = y + 30 + i * 22; out.push(`<rect x="${L + 4}" y="${yy - 11}" width="12" height="12" rx="3" fill="${tint(n)}"/>`); [n.name, s.hours, E.target(c.p), signed(s.diff), signed(balance(n.id, c.k)), s.days, s.offOpen, s.evenings].forEach((t, k) => T(L + gut + cols[k], yy, t, `font-size="14" fill="${ink}"`)); });
+  if(statH){   // 每人一張卡，最大的字是本月 +/− 時數
+    const y = H - 20 - statH, cwid = (W - L - R - (c.p.n - 1) * 8) / c.p.n;
+    T(L, y + 14, `本月 +/− 時數（標準 ${E.target(c.p)} 小時）`, `font-size="14" font-weight="700" fill="${ink}"`);
+    c.nurses.forEach((n, i) => {
+      const s = c.stats[i], X = L + i * (cwid + 8), by = y + 23;
+      out.push(`<rect x="${X + .5}" y="${by + .5}" width="${cwid - 1}" height="81" rx="5" fill="#fff" stroke="${tint(n)}"/>`);
+      T(X + 15, by + 20, n.name, `font-size="15" font-weight="700" fill="${ink}"`);
+      T(X + 15, by + 45, `${signed(s.diff)} 小時`, `font-size="22" font-weight="700" fill="${s.diff < 0 ? '#B3261E' : ink}"`);
+      T(X + 15, by + 61, `實際 ${s.hours}　累計 ${signed(balance(n.id, c.k))}`, `font-size="12" fill="${mut}"`);
+      T(X + 15, by + 76, `上班 ${s.days} 天　晚診 ${s.evenings}`, `font-size="12" fill="${mut}"`);
+    });
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif" role="img" aria-label="${c.y} 年 ${c.m} 月護理師班表"><rect width="${W}" height="${H}" fill="#fff"/>${out.join('')}</svg>`;
 }
-let withStats = false;
+let withStats = true;
 function outputDlg(){
   const c = ctx(); if(!c.roster){ toast('這個月還沒排班，先按「開始排班」'); return; }
   const n = groupList(problemsMap(c).list).length;
-  openDlg(`<h2>輸出班表</h2>${n ? `<p class="bad-t">這份班表還有 ${n} 個地方違反規則或和設定不同。</p>` : ''}<div class="row"><label class="ck"><input type="checkbox" id="ws" ${withStats ? 'checked' : ''}>附上每人時數統計</label></div><div class="sheet">${sheetSVG(withStats)}</div><div class="act"><button class="btn" data-act="close">關閉</button><button class="btn" data-act="csv">存成試算表</button><button class="btn" data-act="png">存成圖檔</button>${WEB ? '' : '<button class="btn main" data-act="print">列印 A4 橫式</button>'}</div>`, true);
+  openDlg(`<h2>輸出班表</h2>${n ? `<p class="bad-t">這份班表還有 ${n} 個地方違反規則或和設定不同。</p>` : ''}<div class="row"><label class="ck"><input type="checkbox" id="ws" ${withStats ? 'checked' : ''}>附上每人本月 +/− 時數</label></div><div class="sheet">${sheetSVG(withStats)}</div><div class="act"><button class="btn" data-act="close">關閉</button><button class="btn" data-act="csv">存成試算表</button><button class="btn" data-act="png">存成圖檔</button>${WEB ? '' : '<button class="btn main" data-act="print">列印 A4 橫式</button>'}</div>`, true);
 }
 async function webSave(blob, name){
   const dl = window.claude && await window.claude.use('downloads'); if(!dl){ toast('這個畫面不能存檔，請改用電腦瀏覽器打開連結'); return; }
@@ -1358,8 +1549,9 @@ const ACT = {
   wk: el => { const q = clone(ctx().cfg.week), w = +el.dataset.w, x = +el.dataset.s; q[w][x] = !q[w][x]; configure({week: q}); },
   wkday: el => { const q = clone(ctx().cfg.week), w = +el.dataset.w; q[w] = Array(3).fill(!q[w].some(Boolean)); configure({week: q}); },
   'open-reset': () => { change(() => { const md = editMonth(curKey()); delete md.open; touched(md); }); }, 'need-reset': () => { change(() => { const md = editMonth(curKey()); delete md.need; touched(md); }); },
-  'pick-close': () => pickTool('close', 'one'), 'pick-need': () => { ui.need = Math.min(3, ctx().p.n); pickTool('need', 'one'); },
-  'pick-off': el => { const on = ui.tool === 'off' && ui.focus === el.dataset.id; ui.tool = on ? 'swap' : 'off'; ui.focus = on ? null : el.dataset.id; render(); },
+  pick: el => setTool(el.dataset.x, el.dataset.id), done: () => setTool('swap'), try: el => { dlg.close(); setTool(el.dataset.x); }, week: el => weekDlg(+el.dataset.w), 'week-set': weekSet,
+  step: el => { const d = +el.dataset.d, s = +el.dataset.s; needSet(d, s, loOf(ctx(), d, s) + +el.dataset.x); }, 'need-back': el => needSet(+el.dataset.d, null),
+  fold: el => toggleFold(+el.dataset.x), 'fold-all': () => setFold(foldOf().length === 5 ? [] : [1, 2, 3, 4, 5]), cond: condSave, 'cond-back': condBack, 'clear-ask': clearDlg, clear: el => clearRoster(el.dataset.x === 'reset'),
   count: el => setCount(+el.dataset.x), 'nurse-del': el => setNurses(ctx().cfg.ids.filter(id => id !== el.dataset.id), []),
   csv: () => download(new Blob([csvText()], {type: 'text/csv;charset=utf-8'}), `護理師班表_${curKey()}.csv`), output: outputDlg,
   settings: () => { draft = null; settingsDlg(); }, close: () => dlg.close(), day: el => dayDlg(+el.dataset.d), focus: el => { ui.focus = ui.focus === el.dataset.id ? null : el.dataset.id; render(); },
@@ -1371,8 +1563,8 @@ const ACT = {
 document.addEventListener('click', e => {
   const el = e.target.closest('button'); if(!el) return; const a = el.dataset;
   if(ui.busy && a.act !== 'solve') return;
-  if(a.act) ACT[a.act](el); else if(a.side){ ui.side = a.side; render(); } else if(a.view){ ui.view = a.view; render(); } else if(a.tool){ ui.tool = a.tool; render(); } else if(a.scope){ ui.scope = a.scope; render(); }
-  else if(a.need){ ui.need = a.need === 'auto' ? null : +a.need; render(); } else if(a.day) dayEdit(el);
+  if(a.act) ACT[a.act](el); else if(a.side){ ui.side = a.side; render(); } else if(a.view){ ui.view = a.view; if(a.view === 'person') ui.tool = 'swap'; render(); } else if(a.tool) setTool(a.tool === ui.tool ? 'swap' : a.tool); else if(a.who){ ui.who = a.who; render(); } else if(a.scope){ ui.scope = a.scope; render(); }
+  else if(a.day) dayEdit(el);
 });
 document.addEventListener('change', e => { const el = e.target; if(el.dataset.own) colorSet(el.dataset.own, el.value); else if(el.dataset.day) dayEdit(el); else if(el.dataset.pref) prefEdit(el); else if(el.dataset.cfg) cfgEdit(el); else if(el.dataset.name) nameDone(); else if(el.id === 'ws'){ withStats = el.checked; outputDlg(); } else if(el.id === 'file' && el.files[0]) importFile(el.files[0]); });
 document.addEventListener('input', e => { if(e.target.dataset.g && draft) draftInput(e.target); else if(e.target.dataset.name) nameInput(e.target); });
@@ -1381,8 +1573,8 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target.matches('input')){ if(e.target.id === 'lv' || e.target.id === 'lr') $('[data-act=ledger-save]').click(); else if(e.target.id === 'svn') saveAdd(); else if(e.target.dataset.g) settingsSave(); else if(e.target.dataset.name) e.target.blur(); return; }
   if(dlg.open || e.target.matches('input, select')) return;
   if(e.ctrlKey || e.metaKey){ const k = e.key.toLowerCase(); if(k === 'z'){ e.preventDefault(); e.shiftKey ? ACT.redo() : ACT.undo(); } else if(k === 'y'){ e.preventDefault(); ACT.redo(); } return; }
-  if(/^[1-5]$/.test(e.key) && !ui.busy){ ui.tool = TOOLS[+e.key - 1][0]; render(); }
-  if(e.key === 'Escape'){ if(drag && !drag.paint) cancelDrag(); else if(ui.focus){ ui.focus = null; render(); } }
+  if(/^[1-5]$/.test(e.key)) setTool(TOOLS[+e.key - 1][0]);
+  if(e.key === 'Escape'){ if(drag && !drag.paint) cancelDrag(); else if(editing()) setTool('swap'); else if(ui.focus){ ui.focus = null; render(); } }
 });
 addEventListener('storage', e => { if(e.key === KEY && !ui.busy){ state = load(); undo = []; redo = []; render(); } });   // 另一個視窗改過就跟著更新
 $('#rev').textContent = `第 ${VERSION} 版　${APP_REVISION}`;
